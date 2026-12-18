@@ -1,0 +1,50 @@
+name: Tailor Hub cPanel
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Check and test
+        run: |
+          python -m pip install --no-index --find-links=wheels -r requirements.txt
+          python manage.py check
+          python manage.py makemigrations --check --dry-run
+          python manage.py test --noinput
+          python -m unittest discover -s deploy/cpanel -p 'test_*.py'
+      - name: Build hosted MariaDB package
+        run: python deploy/cpanel/build.py --mariadb
+      - name: Check that a merged pull request introduced this commit
+        if: github.event_name == 'push'
+        id: merge
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" |
+            python deploy/cpanel/merged_pr.py >> "$GITHUB_OUTPUT"
+      - name: Publish release for cPanel
+        if: github.event_name == 'push' && steps.merge.outputs.approved == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tailorhub-${{ github.sha }}-${{ github.run_attempt }}
+          path: dist/TailorHub-cPanel-MariaDB.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
