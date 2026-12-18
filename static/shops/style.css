@@ -390,15 +390,20 @@ input:focus, select:focus, textarea:focus {
     .measurements { margin-top: 18px; }
     .measurements .customer-tabs { padding-inline: 18px; }
     .size-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .auth { grid-template-columns: 100%; grid-template-rows: auto 1fr; }
+    .auth { position: relative; grid-template-columns: 100%; grid-template-rows: auto 1fr; }
     .studio {
-        display: flex; justify-content: space-between; align-items: center;
-        padding: 16px 7%; border-right: 0; border-bottom: 1px solid #e6dcc7;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 16px 7% 0; border-right: 0; border-bottom: 1px solid #e6dcc7;
     }
-    .artwork { padding: 0; }
-    .artwork p, .ruler { display: none; }
-    .artwork img { width: clamp(96px, 27vw, 160px); margin: 0; }
-    .auth-panel { padding: 38px 7% 50px; }
+    .studio .brand { min-height: 42px; }
+    .artwork {
+        display: flex; align-items: center; justify-content: space-between;
+        width: 100%; text-align: left; padding: 12px 0 14px;
+    }
+    .artwork p { font-size: clamp(1.45rem, 7.6vw, 2.9rem); font-weight: 590; line-height: 1.08; }
+    .artwork img { width: min(39%, 202px); margin: 0; }
+    .ruler { height: 11px; background-size: 100% 5px, auto; }
+    .auth-panel { position: static; padding: 28px 7% 42px; }
     .profile-link span + span { display: none; }
     .account-links { gap: 5px; }
     .bar-inner { flex-wrap: wrap; padding: 14px 0 10px; gap: 10px; }
@@ -506,8 +511,9 @@ html:lang(am) .card-heading a { flex: none; }
     .bar-inner nav a { padding-inline: 7px; }
 }
 @media (max-width: 835px) {
-    .auth-panel .language-switch { top: 12px; }
-    .auth-panel:has(.language-switch) { padding-top: 68px; }
+    .auth-panel .language-switch { top: 16px; }
+    .auth-panel:has(.language-switch) { padding-top: 28px; }
+    html:lang(am) .artwork p { font-size: clamp(1.1rem, 6vw, 2.35rem); }
     .bar-inner nav a { flex: 1 1 auto; white-space: nowrap; }
 }
 @media (min-width: 1321px) {

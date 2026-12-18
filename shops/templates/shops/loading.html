@@ -1,0 +1,6 @@
+{% load static i18n %}
+<link rel="stylesheet" href="{% static 'shops/loading.css' %}?v=2">
+<script defer src="{% static 'shops/loading.js' %}?v=2"
+        data-loading="{% translate 'Loading…' %}"
+        data-wait="{% translate 'Please wait…' %}"
+        data-stop="{% translate 'Stop waiting' %}"></script>

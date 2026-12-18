@@ -14,7 +14,7 @@
         {% if shop.expires_on %}Valid through {{ shop.expires_on|ethiopian_date }}{% else %}No expiry{% endif %}
     </p>
     <p>Check the shop and the intended computer before issuing. The file works offline and cannot be revoked remotely.</p>
-    <form method="post">
+    <form method="post" data-download>
         {% csrf_token %}
         <fieldset class="module aligned">
             {{ form.non_field_errors }}

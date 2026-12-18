@@ -1,0 +1,67 @@
+/* Keep the target's dimensions and accessible name while its request is in flight. */
+:is(button, a.button)[aria-busy="true"] {
+    position: relative;
+    cursor: progress;
+    color: transparent !important;
+    text-shadow: none;
+    text-decoration: none;
+    --th-ring: #246453;
+}
+:is(button, a.button)[aria-busy="true"] > * { opacity: 0; }
+:is(button, a.button).primary[aria-busy="true"],
+#container .button[aria-busy="true"], #logout-form button[aria-busy="true"] { --th-ring: white; }
+:is(button, a.button).danger[aria-busy="true"] { --th-ring: #a13624; }
+:is(button, a.button)[aria-busy="true"]::after,
+.th-request span:not(.th-inline)::before {
+    content: "";
+    box-sizing: border-box;
+    width: 1.2em; height: 1.2em;
+    border-radius: 50%;
+    border: 2px solid var(--th-ring, #ffdb9e);
+    border-right-color: transparent;
+    animation: th-spin .7s linear infinite;
+}
+:is(button, a.button)[aria-busy="true"]::after { position: absolute; inset: 0; margin: auto; }
+
+/* Cover the viewport immediately, including the area outside the active form. */
+html.th-busy { overflow: hidden; }
+.th-request:not([open]) { display: none; }
+.th-request[open] {
+    position: fixed; inset: 0; z-index: 10000;
+    width: 100%; height: 100%; max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0;
+    overflow: hidden; overscroll-behavior: contain; touch-action: none;
+    background: rgb(13 44 36 / 14%); cursor: progress;
+}
+.th-request::backdrop { background: transparent; }
+.th-request[open]::before {
+    content: ""; display: block; height: 3px;
+    background: linear-gradient(90deg, #246453 0 72%, #d69a58);
+    transform-origin: left;
+    animation: th-progress 6s cubic-bezier(.12, .75, .17, 1) forwards;
+}
+.th-request span.th-inline {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
+.th-request span:not(.th-inline) {
+    position: fixed; inset: auto 0 calc(20px + env(safe-area-inset-bottom));
+    display: flex; align-items: center; gap: 10px;
+    width: max-content; max-width: 90%; margin: 0 auto;
+    padding: 10px 18px; border-radius: 30px;
+    font: 600 .93rem/1.5 "DM Sans", "Noto Sans Ethiopic", sans-serif;
+    background: #17483d; color: white; box-shadow: 0 4px 18px #10332a30;
+    animation: th-appear .14s .15s both;
+}
+.th-request button {
+    padding: 8px 10px; border: 0; border-radius: 16px;
+    font: inherit; background: #fff6dd; color: #17483d; cursor: pointer;
+}
+@keyframes th-spin { to { transform: rotate(1turn); } }
+@keyframes th-progress { from { transform: scaleX(.08); } to { transform: scaleX(.94); } }
+@keyframes th-appear { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) {
+    .th-request[open]::before, .th-request span:not(.th-inline),
+    .th-request span:not(.th-inline)::before, :is(button, a.button)[aria-busy="true"]::after {
+        animation: none;
+    }
+}

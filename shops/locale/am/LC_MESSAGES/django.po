@@ -13,6 +13,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
+#: shops/templates/shops/loading.html
+msgid "Loading…"
+msgstr "በመጫን ላይ…"
+
+#: shops/templates/shops/loading.html
+msgid "Please wait…"
+msgstr "እባክዎ ይጠብቁ…"
+
+#: shops/templates/shops/loading.html
+msgid "Stop waiting"
+msgstr "መጠበቅ አቁም"
+
 #: shops/forms.py:16
 msgid "Enter your username"
 msgstr "የተጠቃሚ ስምዎን ያስገቡ"
