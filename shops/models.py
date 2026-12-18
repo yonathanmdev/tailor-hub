@@ -88,6 +88,38 @@ class Shop(models.Model):
         return self.name
 
 
+class BranchNameConstraint(models.UniqueConstraint):
+    """Recognize the equivalent generated-column index installed by 0014."""
+
+    def deconstruct(self):
+        # SQL and migration state are identical to the original constraint.
+        _, args, kwargs = super().deconstruct()
+        return "django.db.models.UniqueConstraint", args, kwargs
+
+    def _check(self, model, connection):
+        issues = super()._check(model, connection)
+        if (connection.vendor != "mysql" or not connection.mysql_is_mariadb
+                or not any(issue.id == "models.W044" for issue in issues)):
+            return issues
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                SELECT s.COLUMN_NAME, c.GENERATION_EXPRESSION
+                  FROM information_schema.STATISTICS s
+                  JOIN information_schema.COLUMNS c
+                    ON c.TABLE_SCHEMA=s.TABLE_SCHEMA AND c.TABLE_NAME=s.TABLE_NAME
+                   AND c.COLUMN_NAME=s.COLUMN_NAME
+                 WHERE s.TABLE_SCHEMA=DATABASE() AND s.TABLE_NAME=%s AND s.INDEX_NAME=%s
+                   AND s.NON_UNIQUE=0 AND s.SUB_PART IS NULL
+                 ORDER BY s.SEQ_IN_INDEX
+            """, [model._meta.db_table, self.name])
+            rows = cursor.fetchall()
+        if [row[0] for row in rows] == ["name_lower", "shop_id"]:
+            expression = (rows[0][1] or "").lower().replace("`", "").replace(" ", "")
+            if expression in ("lcase(name)", "lower(name)"):
+                return [issue for issue in issues if issue.id != "models.W044"]
+        return issues
+
+
 class Branch(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     shop = models.ForeignKey(Shop, on_delete=models.PROTECT, related_name="branches")
@@ -99,7 +131,7 @@ class Branch(models.Model):
     class Meta:
         ordering = ["name"]
         constraints = [
-            models.UniqueConstraint(Lower("name"), "shop", name="unique_branch_in_shop")
+            BranchNameConstraint(Lower("name"), "shop", name="unique_branch_in_shop")
         ]
 
     def clean(self):

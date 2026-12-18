@@ -1,0 +1,28 @@
+#!/bin/sh
+# Generate from the staged sources only. Never stage unrelated working changes.
+set -eu
+if git diff --cached --quiet -- shops/models.py shops/models shops/migrations; then
+    exit 0
+fi
+python="${TAILOR_PYTHON:-$PWD/.venv/bin/python}"
+if [ ! -x "$python" ]; then python=python; fi
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+git checkout-index -a --prefix="$tmp/"
+(
+    cd "$tmp"
+    "$python" manage.py makemigrations shops --noinput --no-header
+    "$python" manage.py makemigrations --check --dry-run --noinput
+    "$python" manage.py migrate --noinput --verbosity 0
+)
+for src in "$tmp"/shops/migrations/[0-9]*.py; do
+    path=${src#"$tmp/"}
+    if git ls-files --error-unmatch -- "$path" >/dev/null 2>&1; then continue; fi
+    if [ -e "$path" ] || [ -L "$path" ] || grep -Eq 'migrations\.(DeleteModel|RemoveField)\(' "$src"; then
+        echo "Review $path manually before committing. No existing file was overwritten." >&2
+        exit 1
+    fi
+    cp -n "$src" "$path"
+    git add -- "$path"
+    echo "Staged $path. Review with git show after commit."
+done
