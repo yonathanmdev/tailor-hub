@@ -8,10 +8,11 @@
     <meta name="theme-color" content="#17483d">
     <title>{% block title %}{{ title }}{% endblock %} · Tailor Hub</title>
     <link rel="icon" href="{% static 'shops/mark.svg' %}">
-    <link rel="stylesheet" href="{% static 'shops/style.css' %}">
+    <link rel="stylesheet" href="{% static 'shops/style.css' %}?v=2">
     <link rel="stylesheet" href="{% static 'shops/calendar.css' %}">
     <link rel="stylesheet" href="{% static 'shops/order_status.css' %}">
-    <script defer src="{% static 'shops/app.js' %}?v=14"></script>
+    {% include "shops/loading.html" %}
+    <script defer src="{% static 'shops/app.js' %}?v=15"></script>
     <script defer src="{% static 'shops/calendar.js' %}"></script>
     {% block extra_head %}{% endblock %}
 </head>

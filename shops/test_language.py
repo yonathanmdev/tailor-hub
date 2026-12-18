@@ -33,6 +33,19 @@ class LanguageTests(TestCase):
         self.assert_language(self.client.get(reverse("register")), "am")
         self.assertContains(self.switch("en", login), "Welcome back")
 
+    def test_auth_tagline_and_loading_feedback_follow_the_shop_language(self):
+        for language, shop, tagline, loading, wait in (
+            ("en", "Your shop,", "in good order.", "Loading…", "Please wait…"),
+            ("am", "ሱቅዎን", "በቀላሉ ያስተዳድሩ።", "በመጫን ላይ…", "እባክዎ ይጠብቁ…"),
+        ):
+            self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = language
+            for name in ("login", "register", "password_reset"):
+                with self.subTest(language=language, page=name):
+                    page = self.client.get(reverse(name))
+                    self.assertContains(page, f"<p>{shop}<br><em>{tagline}</em></p>", html=True, count=1)
+                    self.assertContains(page, f'data-loading="{loading}"', count=1)
+                    self.assertContains(page, f'data-wait="{wait}"', count=1)
+
     def test_amharic_form_labels_and_validation(self):
         url = reverse("register")
         page = self.switch("am", url)
@@ -69,6 +82,7 @@ class LanguageTests(TestCase):
             with self.subTest(name=name):
                 page = self.client.get(reverse(name))
                 self.assert_language(page, "en")
+                self.assertContains(page, 'data-loading="Loading…"', count=1)
                 self.assertNotContains(page, "አማርኛ")
                 if name == "admin:register_shop":
                     self.assertContains(page, "Create and approve shop")
