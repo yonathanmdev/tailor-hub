@@ -1,0 +1,50 @@
+name: Deploy merged Tailor Hub release
+on:
+  workflow_run:
+    workflows: ["Tailor Hub cPanel"]
+    branches: [main]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  notify:
+    if: >-
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.path == '.github/workflows/cpanel.yml'
+    permissions:
+      pull-requests: read
+      contents: read
+      id-token: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Verify the merge and request deployment of this exact revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISION: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = yonathanmdev/tailor-hub
+          if [[ "$REVISION" != "$GITHUB_SHA" ]]; then echo "Superseded"; exit 0; fi
+          pulls=$(gh api "repos/$GITHUB_REPOSITORY/commits/$REVISION/pulls")
+          if ! jq -e --arg sha "$REVISION" --arg repo "$GITHUB_REPOSITORY" \
+            'any(.[]; .merged_at and .base.ref=="main" and .base.repo.full_name==$repo and .merge_commit_sha==$sha)' <<< "$pulls" >/dev/null; then
+            echo "Direct push, no deployment"
+            exit 0
+          fi
+          for attempt in {1..6}; do
+            jwt=$(curl -fsS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+              "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=tailorhub.ltbdev.com" | jq -er .value)
+            echo "::add-mask::$jwt"
+            if result=$(printf '%s' "$jwt" | curl -fsS --connect-timeout 10 --max-time 100 \
+              -H 'Content-Type: application/jwt' --data-binary @- https://tailorhub.ltbdev.com/_deploy/); then
+              if [[ "$result" == "$REVISION" ]]; then echo "Active $REVISION"; exit 0; fi
+            fi
+            sleep 15
+          done
+          echo "::error::cPanel did not confirm this release. Check the private deployment log."
+          exit 1

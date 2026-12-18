@@ -23,3 +23,10 @@ os.environ["DJANGO_DEBUG"] = "0"
 os.environ["DJANGO_HTTPS"] = "1"
 
 from config.wsgi import application
+
+# The release endpoint is only available in the managed cPanel installation.
+if root.parent.name == "releases" and root.parent.parent.name == ".tailor-deploy":
+    from django.urls import path
+    from config.urls import urlpatterns
+    from config.release_hook import release
+    urlpatterns.insert(0, path("_deploy/", release))
