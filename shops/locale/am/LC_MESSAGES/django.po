@@ -21,6 +21,10 @@ msgstr "በመጫን ላይ…"
 msgid "Please wait…"
 msgstr "እባክዎ ይጠብቁ…"
 
+#: shops/templates/shops/loading.html
+msgid "Stop waiting"
+msgstr "መጠበቅ አቁም"
+
 #: shops/forms.py:16
 msgid "Enter your username"
 msgstr "የተጠቃሚ ስምዎን ያስገቡ"

@@ -83,8 +83,8 @@ if (copyCode && navigator.clipboard) {
     copyCode.hidden = false;
     const label = copyCode.textContent;
     copyCode.addEventListener("click", async () => {
-        if (copyCode.hasAttribute("aria-busy")) return;
-        copyCode.setAttribute("aria-busy", "true");
+        const finish = beginPageAction(copyCode);
+        if (!finish) return;
         try {
             await navigator.clipboard.writeText(document.getElementById("device-id").textContent);
             copyCode.textContent = copyCode.dataset.done;
@@ -93,7 +93,7 @@ if (copyCode && navigator.clipboard) {
             // Manual selection remains available if clipboard access is denied.
             copyCode.hidden = true;
         } finally {
-            copyCode.removeAttribute("aria-busy");
+            finish();
         }
     });
 }
