@@ -1,0 +1,28 @@
+{% extends "admin/index.html" %}
+{% block content %}
+<section class="shop-review" aria-label="Shop registration">
+    <a href="{% url 'admin:shops_shop_changelist' %}?status__exact=pending">
+        <strong>{{ pending_count }}</strong> shop{{ pending_count|pluralize }} pending approval
+    </a>
+    <a class="button" href="{% url 'admin:register_shop' %}">Register shop with owner</a>
+</section>
+<section class="module" aria-label="Shop password recovery">
+    <h2>Shop password recovery</h2>
+    <p>
+        {% if email_configured %}Email settings loaded.
+        {% else %}Email delivery is off. Check the SMTP settings and restart Tailor Hub.{% endif %}
+        {% if recovery_accounts.total %}
+            <strong>{{ recovery_accounts.verified }} of {{ recovery_accounts.total }}</strong> active shop accounts have a verified recovery email.
+        {% else %}
+            No active shop accounts. Check the status and expiry in
+            <a href="{% url 'admin:shops_shop_changelist' %}">Shops</a>, then check
+            <a href="{% url 'admin:shops_user_changelist' %}">Users</a> for an active owner or staff login.
+        {% endif %}
+    </p>
+    {% if not recovery_accounts.verified %}
+        <p>Owners and staff must sign in to the shop and verify their email under <strong>My profile → Add email</strong>.
+        The Super Admin account uses local password recovery.</p>
+    {% endif %}
+</section>
+{{ block.super }}
+{% endblock %}

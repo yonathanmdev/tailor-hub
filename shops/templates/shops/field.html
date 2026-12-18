@@ -1,0 +1,25 @@
+{% load i18n %}
+<div class="field">
+    <label for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required %} <span>{% translate "(optional)" %}</span>{% endif %}</label>
+    <div class="input-group{% if symbol %} with-icon{% endif %}{% if field.field.widget.input_type == 'password' %} secret{% endif %}">
+        {% if symbol %}{% include "shops/icon.html" with name=symbol %}{% endif %}
+        {{ field }}
+        {% if field.field.widget.input_type == 'password' %}
+        {% translate "Show password" as show_password %}
+        <button type="button" hidden data-password class="icon-button"
+                aria-label="{{ show_password }}" aria-controls="{{ field.id_for_label }}"
+                data-show="{{ show_password }}" data-hide="{% translate 'Hide password' %}">
+            {% include "shops/icon.html" with name="eye" %}
+            {% include "shops/icon.html" with name="eye-off" %}
+        </button>
+        {% endif %}
+    </div>
+    {% if field.name == 'password1' or field.name == 'new_password1' %}
+        <small id="{{ field.id_for_label }}_helptext">{% translate "Use at least 8 characters. Avoid common or all-number passwords." %}</small>
+    {% elif field.name == 'username' and field.help_text %}
+        <small id="{{ field.id_for_label }}_helptext">{% translate "Choose a unique sign-in name." %}</small>
+    {% elif field.help_text %}
+        <small class="sr-only" id="{{ field.id_for_label }}_helptext">{{ field.help_text }}</small>
+    {% endif %}
+    {{ field.errors }}
+</div>

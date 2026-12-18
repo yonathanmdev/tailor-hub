@@ -1,0 +1,69 @@
+@import url("ethiopic.css");
+
+/* Keep Django's responsive layout and theme toggle. */
+@font-face {
+    font-family: "DM Sans";
+    src: url("fonts/dm-sans.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: Fraunces;
+    src: url("fonts/fraunces.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+:root, html[data-theme] {
+    --font-family-primary: "DM Sans", "Noto Sans Ethiopic", system-ui, sans-serif;
+    --header-bg: #17483d;
+    --header-branding-color: #fff6dd;
+    --primary: #26634f;
+    --secondary: #17483d;
+    --breadcrumbs-bg: #225848;
+    --breadcrumbs-fg: #f6efde;
+    --breadcrumbs-link-fg: #fff;
+    --button-hover-bg: #26634f;
+    --default-button-bg: #17483d;
+    --default-button-hover-bg: #26634f;
+    --object-tools-hover-bg: #17483d;
+}
+html[data-theme="light"] {
+    --link-fg: #185746;
+    --link-hover-color: #99451d;
+    --darkened-bg: #faf9f5;
+    --selected-row: #f6efde;
+}
+#branding #site-name a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 540 1.3rem/1.2 Fraunces, "Noto Sans Ethiopic", Georgia, serif;
+    letter-spacing: -.03em;
+}
+#site-name a::before {
+    content: "";
+    width: 34px;
+    height: 34px;
+    background: url("mark.svg") center / contain no-repeat;
+}
+body.login #container { border-radius: 14px; }
+body.login #content { padding: 24px; }
+body.login .submit-row input { width: 100%; min-height: 44px; }
+body.login .form-row input { min-height: 44px; font-size: 1rem; }
+
+/* Shop registration shortcuts on the admin home page. */
+.shop-review {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--darkened-bg);
+}
+.shop-review a { font-size: .95rem; }
+.shop-review strong { font-size: 1.25rem; margin-right: 4px; }
+.shop-review a.button { padding: 10px 14px; color: white; }

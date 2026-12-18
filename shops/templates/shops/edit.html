@@ -1,0 +1,110 @@
+{% extends "shops/base.html" %}
+{% load i18n %}
+{% block content %}
+<div class="edit-page">
+    {% if customer_id %}{% url 'customer_detail' customer_id as back_url %}{% else %}{% url cancel|default:'dashboard' as back_url %}{% endif %}
+    <a class="back-link" href="{{ back_url }}">
+        {% include "shops/icon.html" with name="back" %}
+        {% if cancel == 'team' %}{% translate "Team" %}
+        {% elif cancel == 'branch_list' %}{% translate "Branches" %}
+        {% elif customer_id %}{% translate "Customer details" %}
+        {% elif cancel == 'customer_list' %}{% translate "Customers" %}
+        {% elif cancel == 'profile' %}{% translate "My profile" %}
+        {% else %}{% translate "Overview" %}{% endif %}
+    </a>
+    <section class="card editor">
+        <p class="eyebrow">{{ user.shop.name }}</p>
+        <h1>{{ title }}</h1>
+        {% if subtitle %}<p class="subtitle">{{ subtitle }}</p>{% endif %}
+        {% if show_profile %}
+            <p class="subtitle">@{{ user.username }} · {% if user.is_owner %}{% translate "Owner" %}{% else %}{% translate "Staff" %}{% endif %} · {{ user.branch.name }}</p>
+        {% elif member %}
+            <p class="subtitle">@{{ member.username }} &nbsp; {% include "shops/status.html" %}</p>
+        {% endif %}
+        <form method="post" class="stack">
+            {% csrf_token %}
+            {% if retry_seconds %}
+                <ul class="errorlist nonfield">
+                    {% for error in form.non_field_errors %}
+                        <li{% if forloop.last %} data-retry-seconds="{{ retry_seconds }}" data-retry-label="{% translate 'Try again in' %}"{% endif %}>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                {{ form.non_field_errors }}
+            {% endif %}
+            {% for field in form %}
+                {% include "shops/field.html" %}
+            {% endfor %}
+            <div class="actions">
+                <button class="button primary">{% if submit %}{{ submit }}{% else %}{% translate "Save changes" %}{% endif %}</button>
+                <a class="button secondary" href="{{ back_url }}">{% translate "Cancel" %}</a>
+            </div>
+        </form>
+        {% if user.is_owner and request.resolver_match.url_name == 'shop_edit' %}
+            <div class="other-actions">
+                <a class="button secondary" href="{% url 'size_charts' %}">
+                    {% include "shops/icon.html" with name="ruler" %}{% translate "Size charts" %}
+                </a>
+            </div>
+        {% endif %}
+        {% if show_profile %}
+            {% if user.branch_id %}
+                <section class="recovery">
+                    <h2>{% translate "Password recovery" %}</h2>
+                    {% if channels %}
+                        <p class="subtitle">{% translate "Choose how to receive a code if you forget your password." %}</p>
+                    {% else %}
+                        <p class="subtitle">{% translate "Code delivery is unavailable on this installation." %}</p>
+                    {% endif %}
+                    {% if user.recovery_email %}
+                        <div class="recovery-method">
+                            <p><strong>{% translate "Verified email" %}</strong><br><bdi>{{ user.recovery_email }}</bdi></p>
+                            <div class="actions">
+                                {% if "email" in channels %}
+                                    <a href="{% url 'recovery_contact' 'email' %}">{% translate "Change email" %}</a>
+                                {% endif %}
+                                <a class="danger" href="{% url 'recovery_remove' 'email' %}">{% translate "Remove email" %}</a>
+                            </div>
+                        </div>
+                    {% elif "email" in channels %}
+                        <a class="button secondary" href="{% url 'recovery_contact' 'email' %}">{% translate "Add email" %}</a>
+                    {% endif %}
+                    {% if user.recovery_phone %}
+                        <div class="recovery-method">
+                            <p><strong>{% translate "Verified phone" %}</strong><br><bdi>{{ user.recovery_phone }}</bdi></p>
+                            <div class="actions">
+                                {% if "sms" in channels %}
+                                    <a href="{% url 'recovery_contact' 'sms' %}">{% translate "Change phone" %}</a>
+                                {% endif %}
+                                <a class="danger" href="{% url 'recovery_remove' 'sms' %}">{% translate "Remove phone" %}</a>
+                            </div>
+                        </div>
+                    {% elif "sms" in channels %}
+                        <a class="button secondary" href="{% url 'recovery_contact' 'sms' %}">{% translate "Add phone" %}</a>
+                    {% endif %}
+                </section>
+            {% endif %}
+            <div class="other-actions">
+                <a href="{% url 'password_change' %}">{% translate "Change password" %}</a>
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button class="text-button">{% translate "Sign out" %}</button>
+                </form>
+            </div>
+        {% endif %}
+        {% if member %}
+            <div class="other-actions">
+                <a href="{% url 'member_password' member.pk %}">{% translate "Reset password" %}</a>
+                <form method="post" action="{% url 'member_status' member.pk %}">
+                    {% csrf_token %}
+                    {% if member.is_active %}
+                        <button name="active" value="0" class="text-button danger">{% translate "Deactivate account" %}</button>
+                    {% else %}
+                        <button name="active" value="1" class="text-button">{% translate "Reactivate account" %}</button>
+                    {% endif %}
+                </form>
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

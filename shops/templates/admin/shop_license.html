@@ -1,0 +1,30 @@
+{% extends "admin/base_site.html" %}
+{% load ethiopian %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+    <a href="{% url 'admin:index' %}">Home</a> ›
+    <a href="{% url 'admin:shops_shop_changelist' %}">Shops</a> ›
+    <a href="{% url 'admin:shops_shop_change' shop.pk %}">{{ shop.name }}</a> › Offline license
+</div>
+{% endblock %}
+{% block content %}
+<div id="content-main">
+    <p><strong>{{ shop.get_plan_display }}</strong> · {{ shop.branch_limit|default_if_none:"Unlimited" }} branches ·
+        {{ shop.user_limit|default_if_none:"Unlimited" }} active users ·
+        {% if shop.expires_on %}Valid through {{ shop.expires_on|ethiopian_date }}{% else %}No expiry{% endif %}
+    </p>
+    <p>Check the shop and the intended computer before issuing. The file works offline and cannot be revoked remotely.</p>
+    <form method="post">
+        {% csrf_token %}
+        <fieldset class="module aligned">
+            {{ form.non_field_errors }}
+            <div class="form-row">
+                {{ form.device.errors }}
+                {{ form.device.label_tag }} {{ form.device }}
+                <div class="help">Copy the device code displayed by the installed Tailor Hub application.</div>
+            </div>
+        </fieldset>
+        <div class="submit-row"><input type="submit" class="default" value="Download license"></div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "shops/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Branches" %}{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">{{ user.shop.name }}</p>
+        <h1>{% translate "Branches" %}</h1>
+    </div>
+    <a class="button primary" href="{% url 'branch_add' %}">{% include "shops/icon.html" with name="plus" %}{% translate "Add branch" %}</a>
+</div>
+<section class="card directory">
+    {% for branch in page %}
+        <a class="row" href="{% url 'branch_edit' branch.pk %}">
+            <span class="avatar location">{% include "shops/icon.html" with name="branch" %}</span>
+            <span class="row-text">
+                <strong>{{ branch.name }}</strong>
+                <small>{% blocktranslate count count=branch.member_count %}{{ count }} member{% plural %}{{ count }} members{% endblocktranslate %}{% if branch.address %} · {{ branch.address }}{% endif %}{% if branch.phone %} · {{ branch.phone }}{% endif %}</small>
+            </span>
+            <span class="edit-link">{% include "shops/icon.html" with name="edit" %}<span>{% translate "Edit" %}</span></span>
+        </a>
+    {% endfor %}
+</section>
+{% include "shops/pagination.html" %}
+{% endblock %}

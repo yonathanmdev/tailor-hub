@@ -1,0 +1,14 @@
+{% load i18n %}
+<div class="custom-row">
+    <label>{% translate "Measurement name" %}
+        <input name="custom_name" maxlength="60" value="{{ row.name }}" placeholder="{% translate 'e.g. Pocket width' %}">
+    </label>
+    <label>{% translate "Value" %}
+        <span class="input-group">
+            <input type="number" inputmode="decimal" name="custom_value" value="{{ row.value }}" min="0.01" max="999.99" step="0.01">
+            <span data-size-unit aria-hidden="true"></span>
+        </span>
+    </label>
+    <button type="button" class="text-button danger" data-remove-custom hidden>{% translate "Remove" %}</button>
+    {% if row.error %}<p class="errorlist" role="alert">{{ row.error }}</p>{% endif %}
+</div>

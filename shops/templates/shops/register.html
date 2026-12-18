@@ -1,0 +1,37 @@
+{% extends "shops/auth.html" %}
+{% load i18n %}
+{% block title %}{% if admin_registration %}Register shop with owner{% else %}{% translate "Register a shop" %}{% endif %}{% endblock %}
+{% block form_class %}wide{% endblock %}
+{% block form_content %}
+{% if admin_registration %}
+    <p class="eyebrow">Super Admin</p>
+    <h1>Register a shop</h1>
+    <p class="subtitle">This creates an active shop, its first branch and the owner's sign-in.</p>
+{% else %}
+    <h1>{% translate "Register your shop" %}</h1>
+    <p class="subtitle">{% translate "Set up your first branch and owner account. The Super Admin will review your registration before you can sign in." %}</p>
+{% endif %}
+<form method="post" class="stack">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="pair">
+        {% include "shops/field.html" with field=form.shop_name %}
+        {% include "shops/field.html" with field=form.branch_name %}
+    </div>
+    <div class="pair">
+        {% include "shops/field.html" with field=form.full_name %}
+        {% include "shops/field.html" with field=form.username %}
+    </div>
+    {% include "shops/field.html" with field=form.password1 %}
+    {% include "shops/field.html" with field=form.password2 %}
+    <button class="button primary">
+        {% if admin_registration %}Create and approve shop{% else %}{% translate "Submit for approval" %}{% endif %}
+        {% include "shops/icon.html" with name="arrow" %}
+    </button>
+</form>
+{% if admin_registration %}
+    <p class="alternative"><a href="{% url 'admin:index' %}">Back to administration</a></p>
+{% else %}
+    <p class="alternative">{% translate "Already have an account?" %} <a href="{% url 'login' %}">{% translate "Sign in" %}</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "shops/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Team" %}{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">{{ user.shop.name }}</p>
+        <h1>{% translate "Team" %}</h1>
+    </div>
+    <a class="button primary" href="{% url 'member_add' %}">{% include "shops/icon.html" with name="plus" %}{% translate "Add member" %}</a>
+</div>
+<section class="card directory">
+    {% for member in page %}
+        <a class="row" href="{% if member.is_owner %}{% url 'profile' %}{% else %}{% url 'member_edit' member.pk %}{% endif %}">
+            <span class="avatar">{{ member.full_name|first|upper }}</span>
+            <span class="row-text">
+                <strong>{{ member.full_name }} <span class="handle">@{{ member.username }}</span></strong>
+                <small>{% if member.is_owner %}{% translate "Owner" %}{% else %}{% translate "Staff" %}{% endif %} · {{ member.branch.name }}</small>
+            </span>
+            {% include "shops/status.html" %}
+            <span class="edit-link">{% include "shops/icon.html" with name="edit" %}<span>{% translate "Edit" %}</span></span>
+        </a>
+    {% endfor %}
+</section>
+{% include "shops/pagination.html" %}
+{% endblock %}

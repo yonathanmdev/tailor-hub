@@ -1,0 +1,81 @@
+{% extends "shops/base.html" %}
+{% load i18n %}
+{% block content %}
+<div class="edit-page">
+    {% if order_id %}
+        {% url 'order_detail' order_id as back_url %}
+    {% else %}
+        {% url 'customer_detail' customer.pk as back_url %}
+    {% endif %}
+    <a class="back-link" href="{{ back_url }}">{% include "shops/icon.html" with name="back" %}{{ customer.full_name }}</a>
+    <section class="card editor">
+        <p class="eyebrow">{{ customer.branch.name }}{% if order_id %} · {{ form.instance.number }}{% endif %}</p>
+        <h1>{{ title }}</h1>
+        <p class="byline">{% include "shops/icon.html" with name="person" %}{{ customer.full_name }}{% if customer.phone %} · {{ customer.phone }}{% endif %}</p>
+        <form method="post" class="stack order-form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="pair">
+                {% include "shops/field.html" with field=form.garment %}
+                {% include "shops/field.html" with field=form.ordered_on %}
+            </div>
+            {% if form.assigned_to %}
+                {% include "shops/field.html" with field=form.assigned_to %}
+            {% endif %}
+            <div data-order-measurements>
+                {{ form.measurement_options|json_script:"order-measurements" }}
+                <noscript>
+                    <button class="button secondary" name="show_measurements" value="1" formnovalidate>
+                        {% translate "Show measurements for this garment" %}
+                    </button>
+                </noscript>
+                {% include "shops/field.html" with field=form.measurement %}
+                <p class="fitting-help" aria-live="polite" data-measurement-help
+                   data-choose="{% translate 'Select a garment to see its measurements.' %}"
+                   data-empty="{% translate 'No measurements saved for this garment. You can continue without measurements.' %}">{% translate "The order keeps a copy of the selected sizes and measurement notes." %}</p>
+            </div>
+            {% include "shops/field.html" with field=form.fabric %}
+            <div class="pair">
+                {% include "shops/field.html" with field=form.quantity %}
+                {% include "shops/field.html" with field=form.unit_price %}
+            </div>
+            <div class="order-total" hidden data-order-preview>
+                <strong>{% translate "Total" %}</strong>
+                <span><output for="id_quantity id_unit_price"></output> {% translate "ETB" %}</span>
+            </div>
+            <div>
+                {% include "shops/field.html" with field=form.deposit %}
+                <p class="fitting-help" id="id_deposit_help">
+                    {% if form.deposit.field.disabled %}
+                        {% translate "The deposit cannot be changed on a cancelled order." %}
+                    {% else %}
+                        {% translate "Enter the total deposit received so far. Leave blank for no deposit." %}
+                    {% endif %}
+                </p>
+            </div>
+            {% if not form.deposit.field.disabled %}
+                <div class="order-total" hidden data-balance-preview{% if form.instance.status == 'delivered' %} data-paid-in-full{% endif %}>
+                    <strong>{% translate "Balance due" %}</strong>
+                    <span><output for="id_quantity id_unit_price id_deposit"></output> {% translate "ETB" %}</span>
+                </div>
+            {% endif %}
+            <fieldset class="size-group order-dates" aria-describedby="order-dates-help">
+                <legend>{% translate "Fitting and pickup" %}</legend>
+                <p class="fitting-help" id="order-dates-help">{% translate "If no fitting is needed, enter only the date the customer will collect the finished garment." %}</p>
+                <p class="fitting-help">{% blocktranslate with days=form.instance.APPOINTMENT_BACKDATE_DAYS %}You can backdate a fitting by up to {{ days }} days. Choose a day on or after the order date.{% endblocktranslate %}</p>
+                <div class="pair">
+                    {% include "shops/field.html" with field=form.appointment_on %}
+                    {% include "shops/field.html" with field=form.appointment_time %}
+                </div>
+                {% include "shops/field.html" with field=form.delivery_on %}
+                <p class="fitting-help">{% translate "Use Ethiopian dates and local time in Addis Ababa." %}</p>
+            </fieldset>
+            {% include "shops/field.html" with field=form.notes %}
+            <div class="actions">
+                <button class="button primary">{% if order_id %}{% translate "Save changes" %}{% else %}{% translate "Save order" %}{% endif %}</button>
+                <a class="button secondary" href="{{ back_url }}">{% translate "Cancel" %}</a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

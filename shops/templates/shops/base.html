@@ -1,0 +1,72 @@
+{% load static i18n %}
+<!doctype html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17483d">
+    <title>{% block title %}{{ title }}{% endblock %} · Tailor Hub</title>
+    <link rel="icon" href="{% static 'shops/mark.svg' %}">
+    <link rel="stylesheet" href="{% static 'shops/style.css' %}">
+    <link rel="stylesheet" href="{% static 'shops/calendar.css' %}">
+    <link rel="stylesheet" href="{% static 'shops/order_status.css' %}">
+    <script defer src="{% static 'shops/app.js' %}?v=14"></script>
+    <script defer src="{% static 'shops/calendar.js' %}"></script>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+{% block layout %}
+    <header class="topbar">
+        <div class="wrap bar-inner">
+            {% include "shops/brand.html" %}
+            {% with route=request.resolver_match.url_name %}
+            <nav aria-label="{% translate 'Main navigation' %}">
+                <a href="{% url 'dashboard' %}" {% if route == 'dashboard' %}aria-current="page"{% endif %}>
+                    {% include "shops/icon.html" with name="grid" %}{% translate "Overview" %}
+                </a>
+                <a href="{% url 'customer_list' %}" {% if 'customer_' in route or 'measurement_' in route %}aria-current="page"{% endif %}>
+                    {% include "shops/icon.html" with name="contacts" %}{% translate "Customers" %}
+                </a>
+                <a href="{% url 'order_list' %}" {% if 'order_' in route or route == 'schedule' %}aria-current="page"{% endif %}>
+                    {% include "shops/icon.html" with name="orders" %}{% translate "Orders" %}
+                </a>
+                {% if user.is_owner %}
+                <a href="{% url 'branch_list' %}" {% if 'branch' in route %}aria-current="page"{% endif %}>
+                    {% include "shops/icon.html" with name="branch" %}{% translate "Branches" %}
+                </a>
+                <a href="{% url 'team' %}" {% if route == 'team' or 'member' in route %}aria-current="page"{% endif %}>
+                    {% include "shops/icon.html" with name="team" %}{% translate "Team" %}
+                </a>
+                <a href="{% url 'shop_edit' %}" {% if route == 'shop_edit' %}aria-current="page"{% endif %}>
+                    {% include "shops/icon.html" with name="store" %}{% translate "Shop" %}
+                </a>
+                {% endif %}
+            </nav>
+            {% endwith %}
+            <div class="account-links">
+                {% include "shops/language.html" %}
+                {% translate "My profile" as profile_label %}
+                <a class="profile-link" href="{% url 'profile' %}" aria-label="{{ profile_label }}" title="{{ profile_label }}">
+                    <span class="avatar">{{ user.full_name|first|upper }}</span>
+                    <span>{{ user.get_short_name|truncatechars:15 }}</span>
+                </a>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    {% translate "Sign out" as logout_label %}
+                    <button class="icon-button" aria-label="{{ logout_label }}" title="{{ logout_label }}">
+                        {% include "shops/icon.html" with name="logout" %}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+    <main class="wrap content">
+        {% for message in messages %}
+            <p role="status" class="notice {{ message.tags }}">{% if message.tags != 'error' %}{% include "shops/icon.html" with name="check" %}{% endif %}{{ message }}</p>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+{% endblock %}
+</body>
+</html>

@@ -1,0 +1,7 @@
+{% load i18n ethiopian %}
+{% if order.appointment_on %}
+    <small>{% translate "Fitting date" %} · {{ order.appointment_on|ethiopian_date }}{% if order.appointment_time %} · {{ order.appointment_time|time:"H:i" }}{% endif %}</small>
+{% endif %}
+{% if order.delivery_on %}
+    <small>{% translate "Pickup date" %} · {{ order.delivery_on|ethiopian_date }}</small>
+{% endif %}

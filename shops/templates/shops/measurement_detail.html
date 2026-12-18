@@ -1,0 +1,71 @@
+{% extends "shops/base.html" %}
+{% load i18n ethiopian %}
+{% block title %}{% translate "Measurements" %}{% endblock %}
+{% block content %}
+<div class="edit-page">
+    <a class="back-link" href="{% url 'customer_detail' customer.pk %}{% if measurement.is_archived %}?archived=1{% endif %}#measurements">
+        {% include "shops/icon.html" with name="back" %}{% translate "Measurement history" %}
+    </a>
+    <section class="card editor">
+        <p class="eyebrow">{{ customer.branch.name }} · {{ customer.full_name }}</p>
+        <h1>{{ measurement.get_garment_display }}</h1>
+        <p class="byline">{% include "shops/icon.html" with name="ruler" %}
+            {{ measurement.measured_on|ethiopian_date }} · {{ measurement.get_unit_display }}
+        </p>
+        {% if customer.is_archived or measurement.is_archived %}
+            <p class="subtitle"><span class="badge inactive">{% translate "Archived" %}</span></p>
+        {% else %}
+            <div class="actions customer-actions">
+                <a class="button primary" href="{% url 'order_add' customer.pk %}?measurement={{ measurement.pk }}">
+                    {% include "shops/icon.html" with name="orders" %}{% translate "New order" %}
+                </a>
+                <a class="button secondary" href="{% url 'measurement_add' customer.pk %}?copy={{ measurement.pk }}">
+                    {% include "shops/icon.html" with name="plus" %}{% translate "Copy as new" %}
+                </a>
+                <a class="button secondary" href="{% url 'measurement_edit' customer.pk measurement.pk %}">
+                    {% include "shops/icon.html" with name="edit" %}{% translate "Edit" %}
+                </a>
+            </div>
+        {% endif %}
+        <dl class="size-list">
+            {% if measurement.standard_size %}
+                <div><dt>{% translate "Standard size" %}</dt><dd>{{ measurement.standard_size }}</dd></div>
+            {% endif %}
+            {% if measurement.fit %}
+                <div><dt>{% translate "Fit" %}</dt><dd>{{ measurement.get_fit_display }}</dd></div>
+            {% endif %}
+            {% for label, value in measurement.sizes %}
+                <div>
+                    <dt>{{ label }}</dt>
+                    <dd>{{ value|floatformat:"-2" }} <small>{{ measurement.unit }}</small></dd>
+                </div>
+            {% endfor %}
+        </dl>
+        {% if measurement.notes %}
+            <div class="fitting-notes">
+                <strong>{% translate "Notes" %}</strong>
+                <p>{{ measurement.notes|linebreaksbr }}</p>
+            </div>
+        {% endif %}
+        {% if user.is_owner and not customer.is_archived %}
+            <div class="other-actions">
+                {% if measurement.is_archived %}
+                    <form action="{% url 'measurement_restore' customer.pk measurement.pk %}" method="post">
+                        {% csrf_token %}
+                        <button class="button secondary">{% translate "Restore measurements" %}</button>
+                    </form>
+                {% else %}
+                    <details class="archive">
+                        <summary>{% translate "Archive measurements" %}</summary>
+                        <p>{% translate "Staff will no longer see this record. You can restore it from the customer's measurement history." %}</p>
+                        <form action="{% url 'measurement_archive' customer.pk measurement.pk %}" method="post">
+                            {% csrf_token %}
+                            <button class="button secondary danger">{% translate "Confirm archive" %}</button>
+                        </form>
+                    </details>
+                {% endif %}
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

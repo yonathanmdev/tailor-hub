@@ -1,0 +1,24 @@
+{% extends "shops/auth.html" %}
+{% load i18n %}
+{% block title %}{% translate "Sign in" %}{% endblock %}
+{% block form_content %}
+{% for message in messages %}
+    <p role="status" class="notice {{ message.tags }}">{{ message }}</p>
+{% endfor %}
+<h1>{% translate "Welcome back" %}</h1>
+<p class="subtitle">{% translate "Sign in to your Tailor Hub account." %}</p>
+<form method="post" class="stack">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    {% include "shops/field.html" with field=form.username symbol="person" %}
+    {% include "shops/field.html" with field=form.password symbol="lock" %}
+    <button class="button primary">{% translate "Sign in" %} {% include "shops/icon.html" with name="arrow" %}</button>
+</form>
+<p class="alternative"><a href="{% url 'password_reset' %}">{% translate "Forgot password?" %}</a></p>
+{% url "register" as registration_url %}
+{% if registration_url %}
+<div class="divider">{% translate "New to Tailor Hub?" %}</div>
+<a class="button secondary" href="{{ registration_url }}">{% include "shops/icon.html" with name="store" %}{% translate "Register a shop" %}</a>
+{% endif %}
+{% endblock %}

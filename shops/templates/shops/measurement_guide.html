@@ -1,0 +1,92 @@
+{% load i18n %}
+<aside class="measurement-guide" hidden>
+    <svg class="guide-figure" viewBox="0 0 184 340" xmlns="http://www.w3.org/2000/svg"
+         aria-hidden="true" fill="none" stroke="#173f36" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+            <marker id="tape-end" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse">
+                <circle cx="6" cy="6" r="4.5" fill="#fffefa" stroke="#b74718" stroke-width="3"/>
+            </marker>
+            <g id="mannequin-sleeve">
+                <path fill="#43806b" d="M51 42Q41 44 37 62L24 111L12 159L30 165L48 116L62 77Z"/>
+                <path fill="#245946" stroke="none" d="M55 58L46 101L35 141L47 116L61 77Z"/>
+                <path stroke="#a3b9a4" stroke-width="1" d="M48 47Q43 50 40 63L27 112L16 154M28 111L39 117"/>
+                <path fill="#285e50" d="M13 152L32 158L29 168L10 162Z"/>
+                <circle cx="24" cy="161" r="1.6" stroke="none" fill="#efc085"/>
+            </g>
+        </defs>
+        <ellipse cx="92" cy="329" rx="60" ry="4" fill="#173f36" stroke="none" opacity=".1"/>
+        <path fill="#a4653c" d="M79 314L76 329H49Q46 321 64 315ZM105 314L108 329H135Q138 321 120 315Z"/>
+        <path fill="#e3cfa5" d="M61 126H123Q134 159 130 187L126 248L127 318H101L97 247L92 183L87 247L83 318H57L58 248L54 187Q50 159 61 126Z"/>
+        <path fill="#c6ae7b" stroke="none" d="M82 316L86 246L91 184L80 173ZM102 316L98 246L93 184L104 173Z"/>
+        <path stroke="#856648" stroke-width="1.1" d="M56 311H83M101 311H127M74 182L70 311M110 182L114 311"/>
+        <path fill="#d2b480" d="M61 126Q92 130 123 126L126 137Q92 141 58 137Z"/>
+        <path d="M70 127L69 138M114 127L115 138M64 127H120" stroke-width="2.5"/>
+
+        <circle cx="92" cy="12" r="7" fill="#c9844d"/>
+        <path fill="#e6bb81" d="M80 17H104L107 36L92 50L77 36Z"/>
+        <path fill="#9d5a31" d="M78 16Q92 13 106 16V21H78Z"/>
+        <use href="#mannequin-sleeve"/>
+        <use href="#mannequin-sleeve" transform="translate(184) scale(-1 1)"/>
+        <path fill="#377562" d="M79 29L51 42Q57 55 59 82L65 119L61 126Q92 131 123 126L119 119L125 82Q127 55 133 42L105 29Q92 42 79 29Z"/>
+        <path fill="#285a49" stroke="none" d="M60 82L73 126L62 125L66 119ZM124 82L111 126L122 125L118 119Z"/>
+        <path stroke="#94b6a3" stroke-width="1" stroke-dasharray="3 3" d="M54 43Q61 60 62 82M130 43Q123 60 122 82"/>
+        <g class="guide-front">
+            <path stroke="#275342" d="M89 45V127M95 45V127M90 139V177Q99 177 99 168V139M69 138L54 157M115 138L130 157"/>
+            <path fill="#265e4d" d="M79 29L92 37L105 29L92 52Z"/>
+            <path fill="#71a289" d="M79 25L92 37L77 52L72 33ZM105 25L92 37L107 52L112 33Z"/>
+            <path d="M102 70H119V85L110 89L102 85ZM102 74H119" stroke="#a3b9a4" stroke-width="1"/>
+            <path d="M92 58v.1M92 77v.1M92 96v.1M92 115v.1M92 133v.1" stroke-width="3.5" stroke="#f3d6a0"/>
+        </g>
+        <g class="guide-back">
+            <path fill="#71a289" d="M79 25Q92 28 105 25L109 37Q92 41 75 37Z"/>
+            <path d="M58 62H126M92 62V127M92 140V183M64 154H83M101 154H120"/>
+        </g>
+
+        <defs id="guide-tape">
+            <path data-guide-for="chest" d="M58 77Q92 85 126 77"
+                  data-hint="{% translate 'Keep the tape level around the fullest part of the chest.' %}"/>
+            <path data-guide-for="waist" d="M61 124Q92 131 123 124"
+                  data-hint="{% translate 'Measure around the natural waist without pulling tight.' %}"/>
+            <path data-guide-for="hips" d="M53 161Q92 169 131 161"
+                  data-hint="{% translate 'With feet together, measure around the widest part of the hips.' %}"/>
+            <path data-guide-for="shoulder" d="M50 42Q92 31 134 42"
+                  data-hint="{% translate 'Measure across the back from one shoulder tip to the other.' %}"/>
+            <path data-guide-for="neck" d="M77 28Q92 36 107 28"
+                  data-hint="{% translate 'Wrap the tape around the base of the neck where the collar sits.' %}"/>
+            <path data-guide-for="back_length" d="M92 36V126"
+                  data-hint="{% translate 'Measure down the centre back from the base of the neck to the waist.' %}"/>
+            <path data-guide-for="bust_height" d="M106 33L111 80"
+                  data-hint="{% translate 'Measure from the shoulder at the neck to the fullest point of the bust.' %}"/>
+            <path data-guide-for="length" d="M77 34V165" data-long="M77 34V280" data-skirt="M76 127V280" data-trousers="M76 127V318"
+                  data-hint="{% translate 'Measure from the shoulder to the desired hem.' %}"
+                  data-waist-hint="{% translate 'Measure from the waist to the desired hem.' %}"/>
+            <path data-guide-for="sleeve" d="M134 42Q144 46 157 112L171 163"
+                  data-hint="{% translate 'With the elbow slightly bent, measure from the shoulder over the elbow to the cuff.' %}"/>
+            <path data-guide-for="armhole" d="M133 42Q117 57 125 84Q145 78 133 42"
+                  data-hint="{% translate 'Loop the tape over the shoulder and under the arm.' %}"/>
+            <path data-guide-for="upper_arm" d="M127 84Q141 85 153 77"
+                  data-hint="{% translate 'Measure around the widest part of the relaxed upper arm.' %}"/>
+            <path data-guide-for="wrist" d="M155 166Q166 166 174 160"
+                  data-hint="{% translate 'Measure around the wrist at the wrist bone.' %}"/>
+            <path data-guide-for="inseam" d="M92 183L97 247L101 318"
+                  data-hint="{% translate 'Measure down the inside leg from the crotch seam to the hem.' %}"/>
+            <path data-guide-for="outseam" d="M123 126Q134 159 130 187L126 248L127 318"
+                  data-hint="{% translate 'Measure down the outside leg from the waistband to the hem.' %}"/>
+            <path data-guide-for="rise" d="M92 128V183"
+                  data-hint="{% translate 'Measure from the top of the front waistband to the crotch seam.' %}"/>
+            <path data-guide-for="thigh" d="M94 191Q111 196 130 191"
+                  data-hint="{% translate 'Measure around the fullest part of the upper thigh.' %}"/>
+            <path data-guide-for="knee" d="M97 246Q111 251 126 246"
+                  data-hint="{% translate 'Measure around the centre of the knee.' %}"/>
+            <path data-guide-for="leg_opening" d="M100 316Q114 321 128 316"
+                  data-hint="{% translate 'Measure the desired circumference of one trouser hem.' %}"/>
+        </defs>
+        <use data-tape stroke="#fffefa" stroke-width="9"/>
+        <use data-tape stroke="#b74718" stroke-width="5" marker-start="url(#tape-end)" marker-end="url(#tape-end)"/>
+    </svg>
+    <div class="guide-caption">
+        <label class="eyebrow" for="guide-measurement">{% translate "How to measure" %}</label>
+        <select id="guide-measurement" data-guide-label></select>
+        <p data-guide-hint aria-live="polite" aria-atomic="true"></p>
+    </div>
+</aside>

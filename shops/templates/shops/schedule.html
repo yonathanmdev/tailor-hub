@@ -1,0 +1,91 @@
+{% extends "shops/base.html" %}
+{% load static i18n ethiopian %}
+{% block title %}{% translate "Schedule" %}{% endblock %}
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'shops/schedule.css' %}">
+{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'order_list' %}">{% include "shops/icon.html" with name="back" %}{% translate "Orders" %}</a>
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">{{ user.shop.name }}{% if not user.is_owner %} · {{ user.branch.name }}{% endif %}</p>
+        <h1>{% translate "Schedule" %}</h1>
+    </div>
+    <a class="button primary" href="{% url 'order_customer' %}">
+        {% include "shops/icon.html" with name="plus" %}{% translate "New order" %}
+    </a>
+</div>
+<div class="card customer-tools">
+    <nav class="customer-tabs" aria-label="{% translate 'Schedule' %}">
+        <a href="{{ request.path }}{% querystring day=None past=None page=None %}" {% if not day and not past and not form.errors %}aria-current="page"{% endif %}>
+            {% translate "Upcoming" %}
+        </a>
+        <a href="{% querystring day=today_input past=None page=None %}" {% if day == today %}aria-current="page"{% endif %}>
+            {% translate "Today" %}
+        </a>
+        <a href="{% querystring day=None past='1' page=None %}" {% if past and not form.errors %}aria-current="page"{% endif %}>
+            {% translate "Past" %}
+        </a>
+        {% if form.day.value or branch_id %}
+            <a class="clear" href="{% url 'schedule' %}">{% translate "Clear filters" %}</a>
+        {% endif %}
+    </nav>
+    <form class="schedule-filter" method="get">
+        {% if past %}<input type="hidden" name="past" value="1">{% endif %}
+        <div class="field">
+            <label for="{{ form.day.id_for_label }}">{{ form.day.label }}</label>
+            {{ form.day }}
+        </div>
+        {% if user.is_owner %}
+            <div class="field">
+                <label for="schedule-branch">{% translate "Branch" %}</label>
+                <select name="branch" id="schedule-branch">
+                    <option value="">{% translate "All branches" %}</option>
+                    {% for branch in branches %}
+                        <option value="{{ branch.pk }}"{% if branch_id == branch.pk %} selected{% endif %}>{{ branch.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        {% endif %}
+        <button class="button secondary">{% translate "Apply filters" %}</button>
+    </form>
+    {{ form.day.errors }}
+</div>
+{% regroup page by event_day as days %}
+{% for group in days %}
+    <section class="card schedule-day">
+        <div class="card-heading">
+            <h2>{{ group.grouper|ethiopian_date }}</h2>
+            {% if group.grouper == today %}<span class="badge">{% translate "Today" %}</span>{% endif %}
+        </div>
+        {% for event in group.list %}
+            <a class="row schedule-event" href="{% url 'order_detail' event.pk %}">
+                <span class="schedule-type">
+                    {% if event.event_kind == "appointment" %}
+                        <span class="badge">{% translate "Fitting" context "schedule" %}</span>
+                        {% if event.event_time %}<time>{{ event.event_time|time:"H:i" }}</time>{% endif %}
+                    {% else %}
+                        <span class="badge inactive">{% translate "Pickup" %}</span>
+                    {% endif %}
+                </span>
+                <span class="row-text">
+                    <strong>{{ event.customer.full_name }}</strong>
+                    <small>{{ event.get_garment_display }} · {{ event.number }} · {{ event.get_status_display }}</small>
+                </span>
+                {% if user.is_owner %}
+                    <span class="branch-label">{% include "shops/icon.html" with name="branch" %}{{ event.customer.branch.name }}</span>
+                {% endif %}
+                {% include "shops/icon.html" with name="arrow" %}
+            </a>
+        {% endfor %}
+    </section>
+{% empty %}
+    {% if not form.errors %}
+        <section class="card schedule-day empty-directory">
+            {% if day %}<h2>{{ day|ethiopian_date }}</h2>{% endif %}
+            <p>{% translate "No fittings or pickups for these dates." %}</p>
+        </section>
+    {% endif %}
+{% endfor %}
+{% include "shops/pagination.html" %}
+{% endblock %}

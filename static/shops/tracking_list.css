@@ -1,0 +1,19 @@
+.order-filters {
+    --selectors: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) repeat(var(--selectors), minmax(0, 1fr)) auto;
+}
+.order-filters:has(select[name="branch"]) { --selectors: 3; }
+.order-filters select { width: 100%; text-overflow: ellipsis; }
+.order-filters .button { min-height: 50px; }
+@media (max-width: 1050px) {
+    .order-filters { grid-template-columns: repeat(var(--selectors), minmax(0, 1fr)) auto; }
+    .order-filters .input-group { grid-column: 1 / -1; }
+}
+@media (max-width: 740px) {
+    .order-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .order-filters:not(:has(select[name="branch"])) .button { grid-column: 1 / -1; }
+}
+@media (max-width: 390px) {
+    .order-filters { grid-template-columns: minmax(0, 1fr); }
+}

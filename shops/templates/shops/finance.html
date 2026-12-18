@@ -1,0 +1,84 @@
+{% extends "shops/base.html" %}
+{% load static i18n ethiopian %}
+{% block title %}{% translate "Finance" %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'shops/finance.css' %}">{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">{{ user.shop.name }}</p>
+        <h1>{% translate "Finance" %}</h1>
+        <p class="subtitle">{% translate "Includes archived orders. Cancelled orders are excluded." %}</p>
+    </div>
+    <a class="button secondary" href="{% url 'order_list' %}{% if branch_id %}?branch={{ branch_id }}{% endif %}">
+        {% include "shops/icon.html" with name="orders" %}{% translate "Orders" %}
+    </a>
+</div>
+<form method="get" class="finance-filters">
+    <div class="field">
+        <label for="finance-branch">{% translate "Branch" %}</label>
+        <select name="branch" id="finance-branch">
+            <option value="">{% translate "All branches" %}</option>
+            {% for branch in branches %}
+                <option value="{{ branch.pk }}"{% if branch.pk == branch_id %} selected{% endif %}>{{ branch.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="field">
+        <label for="finance-period">{% translate "Order date" %}</label>
+        <select name="period" id="finance-period">
+            <option value="all">{% translate "All time" %}</option>
+            <option value="today"{% if period == 'today' %} selected{% endif %}>{% translate "Today" %}</option>
+            <option value="month"{% if period == 'month' %} selected{% endif %}>{% translate "This month (E.C.)" %}</option>
+        </select>
+    </div>
+    <div class="field">
+        <label for="finance-state">{% translate "Show" %}</label>
+        <select name="state" id="finance-state">
+            <option value="">{% translate "All orders" %}</option>
+            <option value="open"{% if state == 'open' %} selected{% endif %}>{% translate "Open orders" %}</option>
+            <option value="delivered"{% if state == 'delivered' %} selected{% endif %}>{% translate "Delivered" %}</option>
+            <option value="due"{% if state == 'due' %} selected{% endif %}>{% translate "Balance due" %}</option>
+            <option value="pending"{% if state == 'pending' %} selected{% endif %}>{% translate "Price pending" %}</option>
+        </select>
+    </div>
+    <div class="actions">
+        <button class="button primary">{% translate "Apply filters" %}</button>
+        {% if branch_id or period != "all" or state %}<a class="button secondary" href="{% url 'finance' %}">{% translate "Clear" %}</a>{% endif %}
+    </div>
+</form>
+{% include "shops/finance_summary.html" %}
+<section class="card finance-ledger">
+    <div class="card-heading">
+        <h2>{% translate "Orders" %}</h2>
+        <small>{% translate "Amounts in ETB" %}</small>
+    </div>
+    {% if page %}
+        <div class="finance-line finance-labels" aria-hidden="true">
+            <span>{% translate "Customer" %} / {% translate "Order date" %}</span>
+            <span>{% translate "Total" %}</span><span>{% translate "Deposit" %}</span>
+            <span>{% translate "Amount paid" %}</span><span>{% translate "Balance due" %}</span>
+        </div>
+    {% endif %}
+    {% for order in page %}
+        <a class="finance-line finance-entry" href="{% url 'order_detail' order.pk %}">
+            <span class="finance-customer">
+                <strong>{{ order.customer.full_name }}</strong>
+                <small>{{ order.number }} · {{ order.ordered_on|ethiopian_date }}</small>
+                <small>{{ order.customer.branch.name }} · {{ order.get_garment_display }} × {{ order.quantity }}</small>
+                <span class="badge">{{ order.get_status_display }}</span>
+                {% if order.is_archived or order.customer.is_archived %}<span class="badge inactive">{% translate "Archived" %}</span>{% endif %}
+            </span>
+            <span><small>{% translate "Total" %}</small>{% if order.total != None %}{{ order.total|floatformat:"2g" }}{% else %}{% translate "Price pending" %}{% endif %}</span>
+            <span><small>{% translate "Deposit" %}</small>{{ order.deposit|floatformat:"2g" }}</span>
+            <span><small>{% translate "Amount paid" %}</small>{{ order.amount_paid|floatformat:"2g" }}</span>
+            <span class="finance-due">
+                <small>{% translate "Balance due" %}</small>
+                {% if order.balance_due == None %}—{% elif order.balance_due %}{{ order.balance_due|floatformat:"2g" }}{% else %}<b>{% translate "Paid in full" %}</b>{% endif %}
+            </span>
+        </a>
+    {% empty %}
+        <p class="empty-directory">{% translate "No orders match these filters." %}</p>
+    {% endfor %}
+    {% include "shops/pagination.html" %}
+</section>
+{% endblock %}

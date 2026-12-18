@@ -1,0 +1,120 @@
+{% extends "shops/base.html" %}
+{% load i18n ethiopian %}
+{% block title %}{% translate "Customer details" %}{% endblock %}
+{% block content %}
+<div class="customer-profile">
+    <a class="back-link" href="{% url 'customer_list' %}{% if customer.is_archived %}?archived=1{% endif %}">
+        {% include "shops/icon.html" with name="back" %}{% translate "Customers" %}
+    </a>
+    <section class="card editor">
+        <p class="eyebrow">{{ user.shop.name }}</p>
+        <h1>{{ customer.full_name }}</h1>
+        <p class="byline">{% include "shops/icon.html" with name="branch" %}{{ customer.branch.name }}
+            {% if customer.is_archived %}<span class="badge inactive">{% translate "Archived" %}</span>{% endif %}
+        </p>
+        {% if customer.phone or not customer.is_archived %}
+        <div class="actions customer-actions">
+            {% if not customer.is_archived %}
+                <a class="button primary" href="{% url 'order_add' customer.pk %}">
+                    {% include "shops/icon.html" with name="plus" %}{% translate "New order" %}
+                </a>
+            {% endif %}
+            {% if customer.phone %}
+                <a class="button secondary" href="tel:{% if customer.phone|first == '+' %}+{% endif %}{{ customer.phone_digits }}">
+                    {% include "shops/icon.html" with name="phone" %}{{ customer.phone }}
+                </a>
+            {% endif %}
+            {% if not customer.is_archived %}
+                <a class="button secondary" href="{% url 'customer_edit' customer.pk %}">
+                    {% include "shops/icon.html" with name="edit" %}{% translate "Edit customer" %}
+                </a>
+            {% endif %}
+        </div>
+        {% endif %}
+        <dl class="customer-info">
+            {% if customer.address %}
+                <dt>{% translate "Address" %}</dt><dd>{{ customer.address }}</dd>
+            {% endif %}
+            {% if customer.notes %}
+                <dt>{% translate "Notes" %}</dt><dd>{{ customer.notes|linebreaksbr }}</dd>
+            {% endif %}
+            <dt>{% translate "Registered on" %}</dt><dd>{{ customer.created_at|ethiopian_date }}</dd>
+        </dl>
+        <div class="customer-orders">
+            <div class="card-heading">
+                <h2>{% translate "Orders" %}</h2>
+                <a href="{% url 'order_list' %}?customer={{ customer.pk }}">{% translate "View all" %} {% include "shops/icon.html" with name="arrow" %}</a>
+            </div>
+            {% for order in recent_orders %}
+                <a class="row" href="{% url 'order_detail' order.pk %}">
+                    <span class="row-text">
+                        <strong>{{ order.get_garment_display }} × {{ order.quantity }}</strong>
+                        <small>{{ order.number }} · {{ order.ordered_on|ethiopian_date }}</small>
+                        {% include "shops/order_dates.html" %}
+                        {% include "shops/order_status.html" %}
+                    </span>
+                    {% include "shops/icon.html" with name="arrow" %}
+                </a>
+            {% empty %}
+                <small>{% translate "No active orders." %}</small>
+            {% endfor %}
+        </div>
+        {% if user.is_owner %}
+            <div class="other-actions">
+                {% if customer.is_archived %}
+                    <form action="{% url 'customer_restore' customer.pk %}" method="post">
+                        {% csrf_token %}
+                        <button class="button secondary">{% translate "Restore customer" %}</button>
+                    </form>
+                {% else %}
+                    <details class="archive">
+                        <summary>{% translate "Archive customer" %}</summary>
+                        <p>{% translate "This hides the customer from staff. You can restore the record from Archived." %}</p>
+                        <form action="{% url 'customer_archive' customer.pk %}" method="post">
+                            {% csrf_token %}
+                            <button class="button secondary danger">{% translate "Confirm archive" %}</button>
+                        </form>
+                    </details>
+                {% endif %}
+            </div>
+        {% endif %}
+    </section>
+    <section class="card measurements" id="measurements">
+        <div class="card-heading">
+            <h2>{% translate "Measurements" %}</h2>
+            {% if not customer.is_archived %}
+                <a class="button primary" href="{% url 'measurement_add' customer.pk %}">
+                    {% include "shops/icon.html" with name="plus" %}{% translate "Add measurements" %}
+                </a>
+            {% endif %}
+        </div>
+        {% if user.is_owner %}
+            <nav class="customer-tabs" aria-label="{% translate 'Measurement history' %}">
+                <a href="{% url 'customer_detail' customer.pk %}#measurements" {% if not archived %}aria-current="page"{% endif %}>
+                    {% translate "Active" %}{% if not archived %}<span class="count">{{ page.paginator.count }}</span>{% endif %}
+                </a>
+                <a href="?archived=1#measurements" {% if archived %}aria-current="page"{% endif %}>
+                    {% translate "Archived" %}{% if archived %}<span class="count">{{ page.paginator.count }}</span>{% endif %}
+                </a>
+            </nav>
+        {% endif %}
+        {% for record in page %}
+            <a class="row" href="{% url 'measurement_detail' customer.pk record.pk %}">
+                <span class="avatar location">{% include "shops/icon.html" with name="ruler" %}</span>
+                <span class="row-text">
+                    <strong>{{ record.get_garment_display }}{% if record.standard_size %} · {{ record.standard_size }}{% endif %}{% if record.fit %} · {{ record.get_fit_display }}{% endif %}</strong>
+                    <time datetime="{{ record.measured_on|date:'Y-m-d' }}">{{ record.measured_on|ethiopian_date }}</time>
+                    <small>{% for label, value in record.sizes|slice:":2" %}{{ label }} {{ value|floatformat:"-2" }} {{ record.unit }}{% if not forloop.last %} · {% endif %}{% endfor %}</small>
+                </span>
+                {% include "shops/icon.html" with name="arrow" %}
+            </a>
+        {% empty %}
+            <div class="empty-directory">
+                <span class="avatar location">{% include "shops/icon.html" with name="ruler" %}</span>
+                <p>{% if archived %}{% translate "No archived measurements." %}{% else %}{% translate "No measurements yet." %}{% endif %}</p>
+            </div>
+        {% endfor %}
+        {% include "shops/pagination.html" with anchor="#measurements" %}
+    </section>
+</div>
+{% endblock %}

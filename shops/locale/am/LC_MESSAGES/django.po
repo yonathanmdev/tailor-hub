@@ -1,0 +1,1682 @@
+# Amharic translations for Tailor Hub.
+msgid ""
+msgstr ""
+"Project-Id-Version: Tailor Hub 1.0\n"
+"POT-Creation-Date: 2026-12-15 11:40+0300\n"
+"PO-Revision-Date: 2026-12-15 11:43+0300\n"
+"Last-Translator: Tailor Hub\n"
+"Language: am\n"
+"Language-Team: Amharic\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: shops/forms.py:16
+msgid "Enter your username"
+msgstr "የተጠቃሚ ስምዎን ያስገቡ"
+
+#: shops/forms.py:18
+msgid "Enter your password"
+msgstr "የይለፍ ቃልዎን ያስገቡ"
+
+#: shops/forms.py:23
+msgid "Too many attempts. Please wait a minute and try again."
+msgstr "ብዙ ጊዜ ሞክረዋል። አንድ ደቂቃ ጠብቀው እንደገና ይሞክሩ።"
+
+#: shops/forms.py:31
+msgid "Your shop is pending approval. Sign in again after the Super Admin approves it."
+msgstr "የሱቅዎ ምዝገባ ፈቃድ በመጠበቅ ላይ ነው። ዋና አስተዳዳሪው ካጸደቀው በኋላ እንደገና ይግቡ።"
+
+#: shops/forms.py:32
+msgid "Your shop registration was rejected. Contact the Super Admin for help."
+msgstr "የሱቅዎ ምዝገባ ውድቅ ሆኗል። ለእርዳታ ዋና አስተዳዳሪውን ያነጋግሩ።"
+
+#: shops/forms.py:33
+msgid "Your shop is suspended. Contact the Super Admin to restore access."
+msgstr "የሱቅዎ አገልግሎት ለጊዜው ታግዷል። እንደገና ለመጠቀም ዋና አስተዳዳሪውን ያነጋግሩ።"
+
+#: shops/forms.py:43 shops/models.py:26
+msgid "Shop name"
+msgstr "የሱቅ ስም"
+
+#: shops/forms.py:44
+msgid "First branch"
+msgstr "የመጀመሪያ ቅርንጫፍ"
+
+#: shops/forms.py:44
+msgid "Main"
+msgstr "ዋና ቅርንጫፍ"
+
+#: shops/models.py:66
+msgid "full name"
+msgstr "ሙሉ ስም"
+
+#: shops/models.py:27 shops/models.py:50
+msgid "phone"
+msgstr "ስልክ ቁጥር"
+
+#: shops/models.py:48
+msgid "Branch name"
+msgstr "የቅርንጫፍ ስም"
+
+#: shops/models.py:49
+msgid "address"
+msgstr "አድራሻ"
+
+#: shops/forms.py:81
+msgid "Your shop already has a branch with this name."
+msgstr "በሱቅዎ ውስጥ በዚህ ስም የተመዘገበ ቅርንጫፍ አለ።"
+
+#: shops/models.py:68
+msgid "branch"
+msgstr "ቅርንጫፍ"
+
+#: shops/models.py:12
+msgid "Enter a phone number, for example 0911 234 567."
+msgstr "የስልክ ቁጥር ያስገቡ። ለምሳሌ 0911 234 567።"
+
+#: shops/templates/shops/auth.html:8
+msgid "Your shop,"
+msgstr "ሱቅዎን"
+
+#: shops/templates/shops/auth.html:8
+msgid "in good order."
+msgstr "በቀላሉ ያስተዳድሩ።"
+
+#: shops/templates/shops/base.html:20
+msgid "Main navigation"
+msgstr "ዋና ምናሌ"
+
+#: shops/templates/shops/base.html:22 shops/templates/shops/dashboard.html:3 shops/templates/shops/edit.html:10
+msgid "Overview"
+msgstr "አጠቃላይ እይታ"
+
+#: shops/templates/shops/base.html:26 shops/templates/shops/branches.html:3 shops/templates/shops/branches.html:8
+#: shops/templates/shops/dashboard.html:21 shops/templates/shops/edit.html:8
+msgid "Branches"
+msgstr "ቅርንጫፎች"
+
+#: shops/templates/shops/base.html:29 shops/templates/shops/dashboard.html:36 shops/templates/shops/edit.html:7
+#: shops/templates/shops/team.html:3 shops/templates/shops/team.html:8
+msgid "Team"
+msgstr "ቡድን"
+
+#: shops/templates/shops/base.html:32
+msgid "Shop"
+msgstr "ሱቅ"
+
+#: shops/templates/shops/base.html:39 shops/templates/shops/edit.html:9 shops/views.py:199
+msgid "My profile"
+msgstr "የግል መረጃዬ"
+
+#: shops/templates/shops/base.html:46 shops/templates/shops/edit.html:37
+msgid "Sign out"
+msgstr "ይውጡ"
+
+#: shops/templates/shops/branches.html:10 shops/templates/shops/dashboard.html:12 shops/views.py:118
+#: shops/views.py:119
+msgid "Add branch"
+msgstr "ቅርንጫፍ ይጨምሩ"
+
+#: shops/templates/shops/branches.html:18 shops/templates/shops/dashboard.html:28
+#, python-format
+msgid "%(count)s member"
+msgid_plural "%(count)s members"
+msgstr[0] "%(count)s አባል"
+msgstr[1] "%(count)s አባላት"
+
+#: shops/templates/shops/branches.html:20 shops/templates/shops/team.html:21
+msgid "Edit"
+msgstr "ያስተካክሉ"
+
+#: shops/templates/shops/dashboard.html:7
+msgid "Owner overview"
+msgstr "የባለቤት ገጽ"
+
+#: shops/templates/shops/dashboard.html:7
+msgid "Staff overview"
+msgstr "የሠራተኛ ገጽ"
+
+#: shops/templates/shops/dashboard.html:11 shops/templates/shops/team.html:10 shops/views.py:153
+msgid "Add member"
+msgstr "አባል ይጨምሩ"
+
+#: shops/templates/shops/dashboard.html:22 shops/templates/shops/dashboard.html:37
+msgid "View all"
+msgstr "ሁሉንም ይመልከቱ"
+
+#: shops/templates/shops/dashboard.html:43 shops/templates/shops/edit.html:17 shops/templates/shops/team.html:18
+msgid "Owner"
+msgstr "ባለቤት"
+
+#: shops/templates/shops/dashboard.html:43 shops/templates/shops/edit.html:17 shops/templates/shops/team.html:18
+msgid "Staff"
+msgstr "ሠራተኛ"
+
+#: shops/templates/shops/dashboard.html:51
+msgid "My branch"
+msgstr "ቅርንጫፌ"
+
+#: shops/templates/shops/dashboard.html:57
+msgid "My account"
+msgstr "መለያዬ"
+
+#: shops/templates/shops/dashboard.html:60
+msgid "Edit profile"
+msgstr "የግል መረጃዎን ያስተካክሉ"
+
+#: shops/templates/shops/edit.html:28 shops/views.py:119 shops/views.py:153
+msgid "Save changes"
+msgstr "ለውጦችን ያስቀምጡ"
+
+#: shops/templates/shops/edit.html:29
+msgid "Cancel"
+msgstr "ይቅር"
+
+#: shops/templates/shops/edit.html:34 shops/views.py:213 shops/views.py:214
+msgid "Change password"
+msgstr "የይለፍ ቃል ይቀይሩ"
+
+#: shops/templates/shops/edit.html:43 shops/views.py:184 shops/views.py:188
+msgid "Reset password"
+msgstr "አዲስ የይለፍ ቃል ይስጡ"
+
+#: shops/templates/shops/edit.html:47
+msgid "Deactivate account"
+msgstr "መለያውን ያግዱ"
+
+#: shops/templates/shops/edit.html:49
+msgid "Reactivate account"
+msgstr "እገዳውን ያንሱ"
+
+#: shops/templates/shops/field.html:3
+msgid "(optional)"
+msgstr "(አማራጭ)"
+
+#: shops/templates/shops/field.html:8
+msgid "Show password"
+msgstr "የይለፍ ቃል አሳይ"
+
+#: shops/templates/shops/field.html:11
+msgid "Hide password"
+msgstr "የይለፍ ቃል ደብቅ"
+
+#: shops/templates/shops/field.html:18
+msgid "Use at least 8 characters. Avoid common or all-number passwords."
+msgstr "ቢያንስ 8 ቁምፊዎችን ይጠቀሙ። የተለመደ ወይም ቁጥር ብቻ የያዘ የይለፍ ቃል አይጠቀሙ።"
+
+#: shops/templates/shops/field.html:20
+msgid "Choose a unique sign-in name."
+msgstr "ሌላ ሰው ያልተጠቀመበትን የተጠቃሚ ስም ይምረጡ።"
+
+#: shops/templates/shops/login.html:3 shops/templates/shops/login.html:13 shops/templates/shops/register.html:35
+msgid "Sign in"
+msgstr "ይግቡ"
+
+#: shops/templates/shops/login.html:5
+msgid "Welcome back"
+msgstr "እንኳን ደህና መጡ"
+
+#: shops/templates/shops/login.html:6
+msgid "Sign in to your Tailor Hub account."
+msgstr "ወደ Tailor Hub መለያዎ ይግቡ።"
+
+#: shops/templates/shops/login.html:15
+msgid "New to Tailor Hub?"
+msgstr "ለTailor Hub አዲስ ነዎት?"
+
+#: shops/templates/shops/login.html:16 shops/templates/shops/register.html:3
+msgid "Register a shop"
+msgstr "ሱቅ ይመዝግቡ"
+
+#: shops/templates/shops/pagination.html:3
+msgid "Pages"
+msgstr "ገጾች"
+
+#: shops/templates/shops/pagination.html:4
+msgid "Previous"
+msgstr "ቀዳሚ"
+
+#: shops/templates/shops/pagination.html:5
+#, python-format
+msgid "Page %(current)s of %(total)s"
+msgstr "ገጽ %(current)s ከ %(total)s"
+
+#: shops/templates/shops/pagination.html:6
+msgid "Next"
+msgstr "ቀጣይ"
+
+#: shops/templates/shops/pending.html:3 shops/templates/shops/pending.html:8
+msgid "Pending approval"
+msgstr "ፈቃድ በመጠበቅ ላይ"
+
+#: shops/templates/shops/pending.html:7
+msgid "Registration received"
+msgstr "የምዝገባ ጥያቄዎ ደርሶናል"
+
+#: shops/templates/shops/pending.html:10
+msgid ""
+"Your shop, first branch and owner account are saved. The Super Admin needs to approve your shop before you "
+"can sign in."
+msgstr "ሱቅዎ፣ የመጀመሪያ ቅርንጫፍዎ እና የባለቤት መለያዎ ተመዝግበዋል። ወደ መለያዎ ለመግባት ዋና አስተዳዳሪው ምዝገባውን ማጽደቅ ይኖርበታል።"
+
+#: shops/templates/shops/pending.html:11
+msgid "Sign in with your username and password to check the status of your request."
+msgstr "ጥያቄዎ የደረሰበትን ደረጃ ለማወቅ የተጠቃሚ ስምዎንና የይለፍ ቃልዎን በመግቢያ ገጹ ላይ ያስገቡ።"
+
+#: shops/templates/shops/pending.html:12
+msgid "Go to sign in"
+msgstr "ወደ መግቢያ ገጽ ይሂዱ"
+
+#: shops/templates/shops/register.html:11
+msgid "Register your shop"
+msgstr "ሱቅዎን ይመዝግቡ"
+
+#: shops/templates/shops/register.html:12
+msgid ""
+"Set up your first branch and owner account. The Super Admin will review your registration before you can "
+"sign in."
+msgstr "የመጀመሪያ ቅርንጫፍዎን እና የባለቤት መለያዎን ይፍጠሩ። ዋና አስተዳዳሪው ምዝገባዎን ካጸደቀ በኋላ መግባት ይችላሉ።"
+
+#: shops/templates/shops/register.html:28
+msgid "Submit for approval"
+msgstr "ለማጽደቅ ይላኩ"
+
+#: shops/templates/shops/register.html:35
+msgid "Already have an account?"
+msgstr "መለያ አለዎት?"
+
+#: shops/templates/shops/status.html:3
+msgid "Active"
+msgstr "ንቁ"
+
+#: shops/templates/shops/status.html:5
+msgid "Inactive"
+msgstr "የታገደ"
+
+#: shops/views.py:58
+msgid "That username is taken. Try another one."
+msgstr "ይህ የተጠቃሚ ስም ተይዟል። ሌላ ይምረጡ።"
+
+#: shops/views.py:92
+msgid "Shop details saved."
+msgstr "የሱቁ መረጃ ተቀምጧል።"
+
+#: shops/views.py:94
+msgid "Shop details"
+msgstr "የሱቅ መረጃ"
+
+#: shops/views.py:113
+msgid "This branch name is already in use."
+msgstr "ይህ የቅርንጫፍ ስም አስቀድሞ ተመዝግቧል።"
+
+#: shops/views.py:115
+msgid "Branch saved."
+msgstr "የቅርንጫፉ መረጃ ተቀምጧል።"
+
+#: shops/views.py:118
+msgid "Edit branch"
+msgstr "የቅርንጫፍ መረጃ ያስተካክሉ"
+
+#: shops/views.py:147
+msgid "Could not save this member. Check the username and branch."
+msgstr "የአባሉን መረጃ ማስቀመጥ አልተቻለም። የተጠቃሚ ስሙንና ቅርንጫፉን ያረጋግጡ።"
+
+#: shops/views.py:149
+msgid "Team member saved."
+msgstr "የቡድን አባሉ መረጃ ተቀምጧል።"
+
+#: shops/views.py:152
+msgid "Edit team member"
+msgstr "የአባል መረጃ ያስተካክሉ"
+
+#: shops/views.py:152
+msgid "Add team member"
+msgstr "የቡድን አባል ይጨምሩ"
+
+#: shops/views.py:164
+msgid "Choose an account status."
+msgstr "የመለያውን ሁኔታ ይምረጡ።"
+
+#: shops/views.py:168
+msgid "Account activated."
+msgstr "መለያው እንደገና ተከፍቷል።"
+
+#: shops/views.py:168
+msgid "Account deactivated."
+msgstr "መለያው ታግዷል።"
+
+#: shops/views.py:181
+msgid "Team member password updated."
+msgstr "የቡድን አባሉ የይለፍ ቃል ተቀይሯል።"
+
+#: shops/views.py:185
+#, python-format
+msgid "Set a new password for %(name)s (@%(username)s)."
+msgstr "ለ%(name)s (@%(username)s) አዲስ የይለፍ ቃል ይስጡ።"
+
+#: shops/views.py:196
+msgid "Profile saved."
+msgstr "የግል መረጃዎ ተቀምጧል።"
+
+#: shops/views.py:210
+msgid "Password changed."
+msgstr "የይለፍ ቃልዎ ተቀይሯል።"
+
+#. Django authentication and form validation.
+msgid "username"
+msgstr "የተጠቃሚ ስም"
+
+#. Django authentication and form validation.
+msgid "Username"
+msgstr "የተጠቃሚ ስም"
+
+#. Django authentication and form validation.
+msgid "Password"
+msgstr "የይለፍ ቃል"
+
+#. Django authentication and form validation.
+msgid "Password confirmation"
+msgstr "የይለፍ ቃሉን ያረጋግጡ"
+
+#. Django authentication and form validation.
+msgid "Enter the same password as before, for verification."
+msgstr "ለማረጋገጥ የይለፍ ቃሉን እንደገና ያስገቡ።"
+
+#. Django authentication and form validation.
+msgid "Old password"
+msgstr "የቀድሞ የይለፍ ቃል"
+
+#. Django authentication and form validation.
+msgid "New password"
+msgstr "አዲስ የይለፍ ቃል"
+
+#. Django authentication and form validation.
+msgid "New password confirmation"
+msgstr "አዲሱን የይለፍ ቃል ያረጋግጡ"
+
+#. Django authentication and form validation.
+msgid "This field is required."
+msgstr "ይህን መስክ መሙላት ያስፈልጋል።"
+
+#. Django authentication and form validation.
+msgid "The two password fields didn’t match."
+msgstr "ሁለቱ የይለፍ ቃሎች አይዛመዱም።"
+
+#. Django authentication and form validation.
+#, python-format
+msgid "Please enter a correct %(username)s and password. Note that both fields may be case-sensitive."
+msgstr "ትክክለኛ %(username)s እና የይለፍ ቃል ያስገቡ። በትልቅና በትንሽ ፊደል መካከል ያለውን ልዩነት ያስተውሉ።"
+
+#. Django authentication and form validation.
+msgid "This account is inactive."
+msgstr "ይህ መለያ ታግዷል።"
+
+#. Django authentication and form validation.
+msgid "Your old password was entered incorrectly. Please enter it again."
+msgstr "ያስገቡት የቀድሞ የይለፍ ቃል ትክክል አይደለም። እንደገና ይሞክሩ።"
+
+#. Django authentication and form validation.
+#, python-format
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "የይለፍ ቃሉና %(verbose_name)s በጣም ይመሳሰላሉ።"
+
+#. Django authentication and form validation.
+msgid "This password is too common."
+msgstr "ይህ የይለፍ ቃል በብዛት ጥቅም ላይ የሚውል ነው። ሌላ ይምረጡ።"
+
+#. Django authentication and form validation.
+msgid "This password is entirely numeric."
+msgstr "ይህ የይለፍ ቃል ቁጥሮችን ብቻ ይዟል።"
+
+#. Django authentication and form validation.
+msgid "A user with that username already exists."
+msgstr "ይህ የተጠቃሚ ስም አስቀድሞ ተመዝግቧል።"
+
+#. Django authentication and form validation.
+msgid "Enter a valid username. This value may contain only letters, numbers, and @/./+/-/_ characters."
+msgstr "ትክክለኛ የተጠቃሚ ስም ያስገቡ። ፊደሎችን፣ ቁጥሮችን እና @/./+/-/_ ምልክቶችን ብቻ ይጠቀሙ።"
+
+#. Django authentication and form validation.
+msgid "Select a valid choice. That choice is not one of the available choices."
+msgstr "ከተዘረዘሩት አማራጮች አንዱን ይምረጡ።"
+
+#. Django authentication and form validation.
+msgid "Null characters are not allowed."
+msgstr "ባዶ ቁምፊዎችን መጠቀም አይቻልም።"
+
+#. Django authentication and form validation.
+#, python-format
+msgid "“%(value)s” is not a valid UUID."
+msgstr "“%(value)s” ትክክለኛ መለያ ቁጥር አይደለም።"
+
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural "This password is too short. It must contain at least %d characters."
+msgstr[0] "የይለፍ ቃሉ በጣም አጭር ነው። ቢያንስ %d ቁምፊ ይጠቀሙ።"
+msgstr[1] "የይለፍ ቃሉ በጣም አጭር ነው። ቢያንስ %d ቁምፊዎችን ይጠቀሙ።"
+
+#, python-format
+msgid "Ensure this value has at most %(limit_value)d character (it has %(show_value)d)."
+msgid_plural "Ensure this value has at most %(limit_value)d characters (it has %(show_value)d)."
+msgstr[0] "ከ%(limit_value)d ቁምፊ መብለጥ የለበትም። %(show_value)d አስገብተዋል።"
+msgstr[1] "ከ%(limit_value)d ቁምፊዎች መብለጥ የለበትም። %(show_value)d አስገብተዋል።"
+
+
+msgid "This license is for another computer."
+msgstr "ይህ ፈቃድ ለሌላ ኮምፒውተር የተሰጠ ነው።"
+
+msgid "Invalid license. Request a new file from your administrator."
+msgstr "ፈቃዱ ትክክል አይደለም። ከአስተዳዳሪው አዲስ ፋይል ይጠይቁ።"
+
+msgid "Setup has changed. Reload this page."
+msgstr "ቅንብሩ ተቀይሯል። ይህን ገጽ እንደገና ይክፈቱ።"
+
+msgid "This license belongs to a different shop."
+msgstr "ይህ ፈቃድ የሌላ ሱቅ ነው።"
+
+msgid "Choose a newer license file."
+msgstr "ከአሁኑ በኋላ የተሰጠ የፈቃድ ፋይል ይምረጡ።"
+
+msgid "Branch limit reached. Contact the administrator to increase your limit."
+msgstr "የተፈቀደውን የቅርንጫፍ ብዛት ሞልተዋል። ገደቡን ለማሳደግ አስተዳዳሪውን ያነጋግሩ።"
+
+msgid "Active user limit reached. Deactivate a team member or request a higher limit."
+msgstr "የተፈቀደውን የተጠቃሚ ብዛት ሞልተዋል። የአንድ ሠራተኛ መለያ ያግዱ ወይም ገደቡ እንዲጨምር ይጠይቁ።"
+
+msgid "Your subscription has expired. Contact the administrator to renew it."
+msgstr "የደንበኝነት ጊዜዎ አልቋል። ለማደስ አስተዳዳሪውን ያነጋግሩ።"
+
+msgid "This computer needs a valid Tailor Hub license."
+msgstr "ይህ ኮምፒውተር የሚሰራ የTailor Hub ፈቃድ ያስፈልገዋል።"
+
+msgid "The branch limit is below the number of existing branches."
+msgstr "አዲሱ ገደብ ካሉት ቅርንጫፎች ብዛት ያነሰ ነው።"
+
+msgid "Deactivate extra accounts before lowering the user limit."
+msgstr "የተጠቃሚ ብዛት ገደቡን ከመቀነስዎ በፊት ተጨማሪ መለያዎችን ያግዱ።"
+
+msgid "An existing branch cannot move to another shop."
+msgstr "ነባር ቅርንጫፍን ወደ ሌላ ሱቅ ማዛወር አይቻልም።"
+
+msgid "Subscription"
+msgstr "ደንበኝነት"
+
+msgid "Unlimited"
+msgstr "ያለ ገደብ"
+
+msgid "Active users"
+msgstr "ንቁ ተጠቃሚዎች"
+
+msgid "Valid through"
+msgstr "የሚያበቃበት ቀን"
+
+msgid "No expiry"
+msgstr "የጊዜ ገደብ የለውም"
+
+msgid "Update license"
+msgstr "ፈቃድ ያድሱ"
+
+msgid "Offline license"
+msgstr "ያለ ኢንተርኔት የሚሰራ ፈቃድ"
+
+msgid "License file"
+msgstr "የፈቃድ ፋይል"
+
+msgid "Open Tailor Hub on the computer where it is installed to manage its license."
+msgstr "ፈቃዱን ለማስተዳደር Tailor Hub በተጫነበት ኮምፒውተር ላይ ይክፈቱት።"
+
+msgid "Could not read this computer’s device code. Contact the administrator."
+msgstr "የዚህን ኮምፒውተር መለያ ኮድ ማንበብ አልተቻለም። አስተዳዳሪውን ያነጋግሩ።"
+
+msgid "Send this device code to your administrator, then select the license file they send back."
+msgstr "ይህን የኮምፒውተር መለያ ኮድ ለአስተዳዳሪው ይላኩ። ከዚያ የተላከልዎትን የፈቃድ ፋይል ይምረጡ።"
+
+msgid "Device code"
+msgstr "የኮምፒውተር መለያ ኮድ"
+
+msgid "Create the first branch and owner account on this computer."
+msgstr "በዚህ ኮምፒውተር ላይ የመጀመሪያውን ቅርንጫፍና የባለቤቱን መለያ ይፍጠሩ።"
+
+msgid "Activate shop"
+msgstr "ሱቁን ያስጀምሩ"
+
+msgid "Basic"
+msgstr "መሠረታዊ"
+
+msgid "Standard"
+msgstr "መደበኛ"
+
+msgid "Premium"
+msgstr "ከፍተኛ"
+
+msgid "Enterprise"
+msgstr "የድርጅት"
+
+msgid "Copy code"
+msgstr "ኮዱን ይቅዱ"
+
+msgid "Copied"
+msgstr "ተቀድቷል"
+
+msgid "Notes"
+msgstr "ማስታወሻ"
+
+msgid "A customer cannot move to another shop."
+msgstr "የደንበኛን መዝገብ ወደ ሌላ ሱቅ ማዛወር አይቻልም።"
+
+msgid "Customers"
+msgstr "ደንበኞች"
+
+msgid "Customer details"
+msgstr "የደንበኛው መረጃ"
+
+msgid "Archived"
+msgstr "ማኅደር"
+
+msgid "Edit customer"
+msgstr "መረጃ ያስተካክሉ"
+
+msgid "Address"
+msgstr "አድራሻ"
+
+msgid "Registered on"
+msgstr "የተመዘገበበት ቀን"
+
+msgid "Restore customer"
+msgstr "ደንበኛውን ይመልሱ"
+
+msgid "Archive customer"
+msgstr "ወደ ማኅደር ያዛውሩ"
+
+msgid "This hides the customer from staff. You can restore the record from Archived."
+msgstr "መዝገቡ ለሠራተኞች አይታይም። በፈለጉት ጊዜ ከማኅደር መመለስ ይችላሉ።"
+
+msgid "Confirm archive"
+msgstr "ወደ ማኅደር ማዛወሩን ያረጋግጡ"
+
+msgid "Add customer"
+msgstr "ደንበኛ ይመዝግቡ"
+
+msgid "Clear filters"
+msgstr "ማጣሪያዎቹን ያጽዱ"
+
+msgid "Name or phone number"
+msgstr "ስም ወይም ስልክ ቁጥር"
+
+msgid "Branch"
+msgstr "ቅርንጫፍ"
+
+msgid "All branches"
+msgstr "ሁሉም ቅርንጫፎች"
+
+msgid "Search"
+msgstr "ይፈልጉ"
+
+msgid "No matching customers"
+msgstr "ከፍለጋዎ ጋር የሚዛመድ ደንበኛ አልተገኘም"
+
+msgid "Try another name or phone number, or clear the filters."
+msgstr "በሌላ ስም ወይም ስልክ ቁጥር ይፈልጉ። ማጣሪያዎቹንም ማጽዳት ይችላሉ።"
+
+msgid "No archived customers"
+msgstr "በማኅደር ውስጥ የተቀመጠ የደንበኛ መዝገብ የለም"
+
+msgid "No customers yet"
+msgstr "እስካሁን የተመዘገበ ደንበኛ የለም"
+
+msgid "Add your first customer"
+msgstr "የመጀመሪያ ደንበኛዎን ይመዝግቡ"
+
+msgid "Customer saved."
+msgstr "የደንበኛው መረጃ ተቀምጧል።"
+
+msgid "Customer archived."
+msgstr "የደንበኛው መዝገብ ወደ ማኅደር ተዛውሯል።"
+
+msgid "Customer restored."
+msgstr "የደንበኛው መዝገብ ከማኅደር ተመልሷል።"
+
+msgid "Enter a valid date."
+msgstr "ትክክለኛ ቀን ያስገቡ።"
+
+msgid "Choose a garment from the list."
+msgstr "ከዝርዝሩ የልብስ ዓይነት ይምረጡ።"
+
+msgid "Choose a unit from the list."
+msgstr "ከዝርዝሩ የልኬት አሃድ ይምረጡ።"
+
+msgid "Enter a number from 0.01 to 999.99 with up to two decimal places."
+msgstr "ከ0.01 እስከ 999.99 ያለ ቁጥር ያስገቡ። ከነጥቡ በኋላ እስከ ሁለት አኃዝ ይፈቀዳል።"
+
+msgid "Body"
+msgstr "የሰውነት ልኬቶች"
+
+msgid "Arms and sleeves"
+msgstr "ክንድና እጅጌ"
+
+msgid "Legs and trousers"
+msgstr "እግርና ሱሪ"
+
+msgid "Shirt"
+msgstr "ሸሚዝ"
+
+msgid "Trousers"
+msgstr "ሱሪ"
+
+msgid "Dress"
+msgstr "ቀሚስ"
+
+msgid "Jacket"
+msgstr "ጃኬት"
+
+msgid "Skirt"
+msgstr "ጉርድ ቀሚስ"
+
+msgid "Traditional wear"
+msgstr "የባህል ልብስ"
+
+msgid "Other"
+msgstr "ሌላ"
+
+msgid "Centimetres (cm)"
+msgstr "ሴንቲሜትር (cm)"
+
+msgid "Inches (in)"
+msgstr "ኢንች (in)"
+
+msgid "Measurement date"
+msgstr "ልኬት የተወሰደበት ቀን"
+
+msgid "Choose today or an earlier date."
+msgstr "የዛሬን ቀን ወይም ከዛሬ በፊት ያለ ቀን ይምረጡ።"
+
+msgid "Garment"
+msgstr "የልብስ ዓይነት"
+
+msgid "Unit"
+msgstr "የልኬት አሃድ"
+
+msgid "Chest / bust"
+msgstr "የደረት ዙሪያ"
+
+msgid "Waist"
+msgstr "የወገብ ዙሪያ"
+
+msgid "Hips"
+msgstr "የዳሌ ዙሪያ"
+
+msgid "Shoulder width"
+msgstr "የትከሻ ስፋት"
+
+msgid "Neck"
+msgstr "የአንገት ዙሪያ"
+
+msgid "Back length"
+msgstr "የጀርባ ርዝመት"
+
+msgid "Bust height"
+msgstr "ከትከሻ እስከ ጡት ጫፍ"
+
+msgid "Garment length"
+msgstr "የልብስ ርዝመት"
+
+msgid "Sleeve length"
+msgstr "የእጅጌ ርዝመት"
+
+msgid "Armhole"
+msgstr "የእጅጌ ቀዳዳ ዙሪያ"
+
+msgid "Upper arm"
+msgstr "የላይኛው ክንድ ዙሪያ"
+
+msgid "Wrist"
+msgstr "የእጅ አንጓ ዙሪያ"
+
+msgid "Inseam"
+msgstr "የውስጥ እግር ርዝመት"
+
+msgid "Outseam"
+msgstr "የውጭ እግር ርዝመት"
+
+msgid "Rise"
+msgstr "ከወገብ እስከ ሱሪ መገናኛ"
+
+msgid "Thigh"
+msgstr "የጭን ዙሪያ"
+
+msgid "Knee"
+msgstr "የጉልበት ዙሪያ"
+
+msgid "Leg opening"
+msgstr "የሱሪ ጫፍ ዙሪያ"
+
+msgid "Enter at least one measurement."
+msgstr "ቢያንስ አንድ ልኬት ያስገቡ።"
+
+msgid "Measurements"
+msgstr "ልኬቶች"
+
+msgid "Add measurements"
+msgstr "ልኬት ይመዝግቡ"
+
+msgid "Measurement history"
+msgstr "የልኬት ታሪክ"
+
+msgid "No archived measurements."
+msgstr "በማኅደር ውስጥ የተቀመጠ ልኬት የለም።"
+
+msgid "No measurements yet."
+msgstr "እስካሁን የተመዘገበ ልኬት የለም።"
+
+msgid "Copy as new"
+msgstr "ቀድተው አዲስ ይመዝግቡ"
+
+msgid "Restore measurements"
+msgstr "ልኬቱን ይመልሱ"
+
+msgid "Archive measurements"
+msgstr "ልኬቱን ወደ ማኅደር ያዛውሩ"
+
+msgid "Staff will no longer see this record. You can restore it from the customer's measurement history."
+msgstr "ይህ ልኬት ለሠራተኞች አይታይም። ከደንበኛው የልኬት ታሪክ ውስጥ መመለስ ይችላሉ።"
+
+msgid "Sizes copied from %(date)s. Saving creates a new record."
+msgstr "በ%(date)s የተወሰዱት ልኬቶች ተቀድተዋል። ሲያስቀምጡ አዲስ መዝገብ ይፈጠራል።"
+
+msgid "Saving updates this record. Use “Copy as new” to keep the previous measurements."
+msgstr "ሲያስቀምጡ ይህ መዝገብ ይቀየራል። የቀድሞው ልኬት እንዲቆይ «ቀድተው አዲስ ይመዝግቡ» ይምረጡ።"
+
+msgid "Save measurements"
+msgstr "ልኬቱን ያስቀምጡ"
+
+msgid "Measurements saved."
+msgstr "ልኬቱ ተቀምጧል።"
+
+msgid "Edit measurements"
+msgstr "ልኬቱን ያስተካክሉ"
+
+msgid "Measurements archived."
+msgstr "ልኬቱ ወደ ማኅደር ተዛውሯል።"
+
+msgid "Measurements restored."
+msgstr "ልኬቱ ከማኅደር ተመልሷል።"
+
+msgid "Choose active measurements for this customer."
+msgstr "ለዚህ ደንበኛ ከተመዘገቡት ንቁ ልኬቶች ይምረጡ።"
+
+msgid "Enter a whole number from 1 to 999."
+msgstr "ከ1 እስከ 999 ያለ ሙሉ ቁጥር ያስገቡ።"
+
+msgid "Enter a price from 0 to 99,999,999.99 with up to two decimal places."
+msgstr "ከ0 እስከ 99,999,999.99 ያለ ዋጋ ያስገቡ። ከነጥቡ በኋላ እስከ ሁለት አኃዝ ይፈቀዳል።"
+
+msgid "No measurements"
+msgstr "ያለ ልኬት"
+
+msgid "Keep saved sizes"
+msgstr "የተቀመጠውን ልኬት እንዳለ ይተዉ"
+
+msgid "Order date"
+msgstr "የትዕዛዝ ቀን"
+
+msgid "Quantity"
+msgstr "ብዛት"
+
+msgid "Unit price (ETB)"
+msgstr "የአንዱ ዋጋ (ብር)"
+
+msgid "Fabric and colour"
+msgstr "የጨርቅ ዓይነትና ቀለም"
+
+msgid "Order notes"
+msgstr "የትዕዛዝ ማስታወሻ"
+
+msgid "Choose measurements for the selected garment."
+msgstr "ከመረጡት የልብስ ዓይነት ጋር የሚዛመድ ልኬት ይምረጡ።"
+
+msgid "Show measurements for this garment"
+msgstr "የዚህን ልብስ ልኬቶች አሳይ"
+
+msgid "Select a garment to see its measurements."
+msgstr "ተዛማጅ ልኬቶችን ለማየት የልብስ ዓይነት ይምረጡ።"
+
+msgid "No measurements saved for this garment. You can continue without measurements."
+msgstr "ለዚህ የልብስ ዓይነት የተመዘገበ ልኬት የለም። ያለ ልኬት መቀጠል ይችላሉ።"
+
+msgid "Orders"
+msgstr "ትዕዛዞች"
+
+msgid "New order"
+msgstr "አዲስ ትዕዛዝ"
+
+msgid "No active orders."
+msgstr "ንቁ ትዕዛዝ የለም።"
+
+msgid "Choose a customer"
+msgstr "ደንበኛ ይምረጡ"
+
+msgid "Order number, name or phone"
+msgstr "የትዕዛዝ ቁጥር፣ ስም ወይም ስልክ"
+
+msgid "Archived customer"
+msgstr "መዝገቡ ማኅደር ውስጥ ያለ ደንበኛ"
+
+msgid "Edit order"
+msgstr "ትዕዛዙን ያስተካክሉ"
+
+msgid "Unit price"
+msgstr "የአንዱ ዋጋ"
+
+msgid "ETB"
+msgstr "ብር"
+
+msgid "Total"
+msgstr "ጠቅላላ ዋጋ"
+
+msgid "Price pending"
+msgstr "ዋጋ አልተወሰነም"
+
+msgid "Measurements for this order"
+msgstr "የዚህ ትዕዛዝ ልኬቶች"
+
+msgid "Measurement notes"
+msgstr "የልኬት ማስታወሻ"
+
+msgid "Restore order"
+msgstr "ትዕዛዙን ይመልሱ"
+
+msgid "Archive order"
+msgstr "ትዕዛዙን ወደ ማኅደር ያዛውሩ"
+
+msgid "Staff will no longer see this order. You can restore it from Archived."
+msgstr "ይህ ትዕዛዝ ለሠራተኞች አይታይም። ከማኅደር መመለስ ይችላሉ።"
+
+msgid "The order keeps a copy of the selected sizes and measurement notes."
+msgstr "የተመረጠው ልኬትና የልኬቱ ማስታወሻ ከትዕዛዙ ጋር ተቀድተው ይቀመጣሉ።"
+
+msgid "Save order"
+msgstr "ትዕዛዙን ያስቀምጡ"
+
+msgid "All orders"
+msgstr "ሁሉም ትዕዛዞች"
+
+msgid "No matching orders"
+msgstr "ከፍለጋዎ ጋር የሚዛመድ ትዕዛዝ አልተገኘም"
+
+msgid "No archived orders."
+msgstr "በማኅደር ውስጥ የተቀመጠ ትዕዛዝ የለም።"
+
+msgid "Order saved."
+msgstr "ትዕዛዙ ተቀምጧል።"
+
+msgid "Order archived."
+msgstr "ትዕዛዙ ወደ ማኅደር ተዛውሯል።"
+
+msgid "Order restored."
+msgstr "ትዕዛዙ ከማኅደር ተመልሷል።"
+
+msgid "Size charts"
+msgstr "የልኬት ሰንጠረዦች"
+
+msgid "Add size"
+msgstr "መጠን ይጨምሩ"
+
+msgid "Save size"
+msgstr "መጠኑን ያስቀምጡ"
+
+msgid "Edit size"
+msgstr "መጠኑን ያስተካክሉ"
+
+msgid "Delete size"
+msgstr "መጠኑን ይሰርዙ"
+
+msgid "Confirm deletion"
+msgstr "መሰረዙን ያረጋግጡ"
+
+msgid "Size saved."
+msgstr "መጠኑ ተቀምጧል።"
+
+msgid "Size deleted."
+msgstr "መጠኑ ተሰርዟል።"
+
+msgid "Choose a size from the list."
+msgstr "ከዝርዝሩ መጠን ይምረጡ።"
+
+msgid "This size already exists for the selected garment."
+msgstr "ለመረጡት የልብስ ዓይነት ይህ መጠን አስቀድሞ ተመዝግቧል።"
+
+msgid "Add a garment size to reuse its measurements across all branches."
+msgstr "ሁሉም ቅርንጫፎች ልኬቶቹን ደግመው እንዲጠቀሙ የልብስ መጠን ይጨምሩ።"
+
+msgid "These measurements are available to all branches. Saved customer measurements and orders stay unchanged."
+msgstr "ሁሉም ቅርንጫፎች እነዚህን ልኬቶች መጠቀም ይችላሉ። ከዚህ በፊት የተመዘገቡ የደንበኞች ልኬቶችና ትዕዛዞች እንዳሉ ይቆያሉ።"
+
+msgid "This size will no longer be available for new measurements."
+msgstr "ይህን መጠን ከሰረዙ በኋላ ለአዲስ ልኬቶች መጠቀም አይችሉም።"
+
+msgid "How to measure"
+msgstr "ልኬት አወሳሰድ"
+
+msgid "Keep the tape level around the fullest part of the chest."
+msgstr "ሜትሩን በደረት ሰፊው ክፍል ላይ በእኩል ከፍታ ያዙሩ።"
+
+msgid "Measure around the natural waist without pulling tight."
+msgstr "ሜትሩን ሳያጠብቁ የወገቡን ቀጭን ክፍል ዙሪያ ይለኩ።"
+
+msgid "With feet together, measure around the widest part of the hips."
+msgstr "እግሮች ተገጣጥመው የዳሌውን በጣም ሰፊ ክፍል ዙሪያ ይለኩ።"
+
+msgid "Measure across the back from one shoulder tip to the other."
+msgstr "በጀርባ በኩል ከአንዱ ትከሻ ጫፍ እስከ ሌላው ትከሻ ጫፍ ይለኩ።"
+
+msgid "Wrap the tape around the base of the neck where the collar sits."
+msgstr "ኮሌታው በሚያርፍበት ቦታ ሜትሩን በአንገት ዙሪያ ያዙሩ።"
+
+msgid "Measure down the centre back from the base of the neck to the waist."
+msgstr "ከአንገት ግርጌ ጀምሮ በጀርባ መሀል እስከ ወገብ ይለኩ።"
+
+msgid "Measure from the shoulder at the neck to the fullest point of the bust."
+msgstr "አንገትና ትከሻ ከሚገናኙበት ቦታ እስከ ጡት ጫፍ ይለኩ።"
+
+msgid "Measure from the shoulder to the desired hem."
+msgstr "ከትከሻ ጀምሮ የልብሱ ጫፍ እንዲደርስ እስከሚፈለግበት ቦታ ይለኩ።"
+
+msgid "Measure from the waist to the desired hem."
+msgstr "ከወገብ ጀምሮ የልብሱ ጫፍ እንዲደርስ እስከሚፈለግበት ቦታ ይለኩ።"
+
+msgid "With the elbow slightly bent, measure from the shoulder over the elbow to the cuff."
+msgstr "ክንዱ ትንሽ ታጥፎ ከትከሻ ጀምረው በክርን በኩል እስከ እጅጌው ጫፍ ይለኩ።"
+
+msgid "Loop the tape over the shoulder and under the arm."
+msgstr "ሜትሩን በትከሻ ላይና በብብት ሥር በማሳለፍ ያዙሩ።"
+
+msgid "Measure around the widest part of the relaxed upper arm."
+msgstr "ክንዱ ዘና ብሎ ሳለ የላይኛውን ክንድ ሰፊ ክፍል ዙሪያ ይለኩ።"
+
+msgid "Measure around the wrist at the wrist bone."
+msgstr "የእጅ አንጓውን ዙሪያ አጥንቱ ጎላ ባለበት ቦታ ይለኩ።"
+
+msgid "Measure down the inside leg from the crotch seam to the hem."
+msgstr "ከሱሪው መገናኛ ጀምሮ በእግር ውስጥ በኩል እስከ ሱሪው ጫፍ ይለኩ።"
+
+msgid "Measure down the outside leg from the waistband to the hem."
+msgstr "ከሱሪው ወገብ ጀምሮ በእግር ውጭ በኩል እስከ ሱሪው ጫፍ ይለኩ።"
+
+msgid "Measure from the top of the front waistband to the crotch seam."
+msgstr "ከፊት በኩል ከሱሪው ወገብ የላይኛው ጠርዝ እስከ ሱሪው መገናኛ ይለኩ።"
+
+msgid "Measure around the fullest part of the upper thigh."
+msgstr "የጭኑን የላይኛውና ሰፊውን ክፍል ዙሪያ ይለኩ።"
+
+msgid "Measure around the centre of the knee."
+msgstr "የጉልበቱን ዙሪያ በመሀል ላይ ይለኩ።"
+
+msgid "Measure the desired circumference of one trouser hem."
+msgstr "የአንደኛው የሱሪ እግር ጫፍ ዙሪያ ምን ያህል እንዲሆን እንደሚፈለግ ይለኩ።"
+
+msgid "Slim fit"
+msgstr "ጠበብ ያለ"
+
+msgid "Regular fit"
+msgstr "መደበኛ"
+
+msgid "Loose fit"
+msgstr "ሰፋ ያለ"
+
+msgid "Fit"
+msgstr "የልብስ አቀማመጥ"
+
+msgid "Standard size"
+msgstr "መደበኛ መጠን"
+
+msgid "Choose a fit from the list."
+msgstr "ከዝርዝሩ የልብስ አቀማመጥ ይምረጡ።"
+
+msgid "Unspecified"
+msgstr "አልተመረጠም"
+
+msgid "Manual entry"
+msgstr "በእጅ ያስገቡ"
+
+msgid "This size is unavailable for this garment."
+msgstr "ይህ መጠን ለዚህ የልብስ ዓይነት አልተመዘገበም።"
+
+msgid "Enter both a name and a measurement."
+msgstr "የልኬቱን ስምና ቁጥር ያስገቡ።"
+
+msgid "Use a unique name of up to 60 characters."
+msgstr "እስከ 60 ቁምፊዎች ያሉት ያልተደገመ ስም ይጠቀሙ።"
+
+msgid "Check the custom measurements below."
+msgstr "ከታች ያሉትን ተጨማሪ ልኬቶች ያረጋግጡ።"
+
+msgid "Select a size to fill in the shop’s measurements. You can adjust them before saving."
+msgstr "የሱቁ ልኬቶች እንዲሞሉ መጠን ይምረጡ። ከማስቀመጥዎ በፊት ማስተካከል ይችላሉ።"
+
+msgid "No sizes saved for this garment. Enter measurements manually."
+msgstr "ለዚህ የልብስ ዓይነት የተመዘገበ መጠን የለም። ልኬቶቹን በእጅ ያስገቡ።"
+
+msgid "Replace the matching measurements with the shop’s values? Other entries will be kept."
+msgstr "ተመሳሳይ ስም ያላቸው ልኬቶች በሱቁ ልኬቶች ይተኩ? ሌሎቹ እንዳሉ ይቆያሉ።"
+
+msgid "Apply size"
+msgstr "ልኬቶቹን ይሙሉ"
+
+msgid "Custom measurements"
+msgstr "ተጨማሪ ልኬቶች"
+
+msgid "Add custom measurement"
+msgstr "ተጨማሪ ልኬት ያስገቡ"
+
+msgid "Changing units converts all measurements to two decimal places."
+msgstr "አሃዱን ሲቀይሩ ሁሉም ልኬቶች ተቀይረው ከነጥቡ በኋላ እስከ ሁለት አኃዝ ይጠጋጋሉ።"
+
+msgid "Enter all measurements in the selected unit. Automatic conversion requires JavaScript."
+msgstr "ሁሉንም ልኬቶች በመረጡት አሃድ ያስገቡ። ቁጥሮቹ በራሳቸው እንዲቀየሩ JavaScript ያስፈልጋል።"
+
+msgid "Show all fields"
+msgstr "ሁሉንም መስኮች አሳይ"
+
+msgid "Show suggested fields"
+msgstr "የተመከሩትን መስኮች አሳይ"
+
+msgid "Cannot convert these values. Check that every measurement fits the range 0.01 to 999.99 in both units."
+msgstr "እነዚህን ልኬቶች መቀየር አልተቻለም። እያንዳንዱ ልኬት በሁለቱም አሃዶች ከ0.01 እስከ 999.99 መሆኑን ያረጋግጡ።"
+
+msgid "Measurement name"
+msgstr "የልኬቱ ስም"
+
+msgid "e.g. Pocket width"
+msgstr "ለምሳሌ የኪስ ስፋት"
+
+msgid "Value"
+msgstr "ልኬት"
+
+msgid "Remove"
+msgstr "ያስወግዱ"
+
+msgid "Choose a garment"
+msgstr "የልብስ ዓይነት ይምረጡ"
+
+msgid "Schedule"
+msgstr "መርሐ ግብር"
+
+msgid "Upcoming"
+msgstr "ከዛሬ ጀምሮ"
+
+msgid "Today"
+msgstr "ዛሬ"
+
+msgid "Past"
+msgstr "ያለፉ"
+
+msgid "Ethiopian date"
+msgstr "ቀን በኢትዮጵያ አቆጣጠር"
+
+msgid "Apply filters"
+msgstr "አጣርተው ይመልከቱ"
+
+msgctxt "schedule"
+msgid "Fitting"
+msgstr "የልብስ ሙከራ"
+
+msgid "Pickup"
+msgstr "ቀጠሮ"
+
+msgid "No fittings or pickups for these dates."
+msgstr "በመረጡት ጊዜ ውስጥ የልብስ ሙከራ ወይም ቀጠሮ የለም።"
+
+msgid "Meskerem"
+msgstr "መስከረም"
+
+msgid "Tikimt"
+msgstr "ጥቅምት"
+
+msgid "Hidar"
+msgstr "ኅዳር"
+
+msgid "Tahsas"
+msgstr "ታኅሣሥ"
+
+msgid "Tir"
+msgstr "ጥር"
+
+msgid "Yekatit"
+msgstr "የካቲት"
+
+msgid "Megabit"
+msgstr "መጋቢት"
+
+msgid "Miazia"
+msgstr "ሚያዝያ"
+
+msgid "Ginbot"
+msgstr "ግንቦት"
+
+msgid "Sene"
+msgstr "ሰኔ"
+
+msgid "Hamle"
+msgstr "ሐምሌ"
+
+msgid "Nehase"
+msgstr "ነሐሴ"
+
+msgid "Pagume"
+msgstr "ጳጉሜ"
+
+msgid "Mon"
+msgstr "ሰኞ"
+
+msgid "Tue"
+msgstr "ማክ"
+
+msgid "Wed"
+msgstr "ረቡ"
+
+msgid "Thu"
+msgstr "ሐሙ"
+
+msgid "Fri"
+msgstr "ዓር"
+
+msgid "Sat"
+msgstr "ቅዳ"
+
+msgid "Sun"
+msgstr "እሑ"
+
+msgid "%(month)s %(day)d, %(year)d E.C."
+msgstr "%(month)s %(day)d ቀን %(year)d ዓ.ም."
+
+msgid "DD/MM/YYYY"
+msgstr "ቀን/ወር/ዓመት"
+
+msgid "Ethiopian date in day/month/year order"
+msgstr "በኢትዮጵያ አቆጣጠር ቀን/ወር/ዓመት"
+
+msgid "Enter a valid Ethiopian date in DD/MM/YYYY format."
+msgstr "ትክክለኛ የኢትዮጵያ ቀን በቀን/ወር/ዓመት ያስገቡ። ለምሳሌ 01/01/2019።"
+
+msgid "Ethiopian calendar"
+msgstr "የኢትዮጵያ ቀን መቁጠሪያ"
+
+msgid "Month"
+msgstr "ወር"
+
+msgid "Year"
+msgstr "ዓመት"
+
+msgid "Previous month"
+msgstr "ያለፈው ወር"
+
+msgid "Next month"
+msgstr "ቀጣዩ ወር"
+
+msgid "Clear"
+msgstr "አጽዳ"
+
+msgid "Close"
+msgstr "ዝጋ"
+
+msgid "E.C."
+msgstr "ዓ.ም."
+
+msgid "Open Ethiopian calendar"
+msgstr "የኢትዮጵያ ቀን መቁጠሪያ ክፈት"
+
+msgid "Appointment date"
+msgstr "የልብስ ሙከራ ቀን"
+
+msgid "Appointment time"
+msgstr "የሙከራ ሰዓት"
+
+msgid "Delivery date"
+msgstr "የቀጠሮ ቀን"
+
+msgid "Fitting date"
+msgstr "የልብስ ሙከራ ቀን"
+
+msgid "Fitting time"
+msgstr "የሙከራ ሰዓት"
+
+msgid "Pickup date"
+msgstr "የቀጠሮ ቀን"
+
+msgid "Choose a fitting date for this time."
+msgstr "የሙከራ ሰዓት ካስገቡ የልብስ ሙከራ ቀንም ይምረጡ።"
+
+msgid "The fitting date cannot be before the order date."
+msgstr "የልብስ ሙከራ ቀን ከትዕዛዙ ቀን መቅደም አይችልም።"
+
+#, python-format
+msgid "Fittings can be backdated by at most %(days)d days."
+msgstr "ያለፈ የልብስ ሙከራ ለመመዝገብ ከዛሬ እስከ %(days)d ቀን ብቻ ወደኋላ መመለስ ይችላሉ።"
+
+#, python-format
+msgid "You can backdate a fitting by up to %(days)s days. Choose a day on or after the order date."
+msgstr "የሙከራ ቀኑን ከዛሬ እስከ %(days)s ቀን ወደኋላ መመዝገብ ይችላሉ። ሙከራው ከትዕዛዙ ቀን መቅደም የለበትም።"
+
+msgid "The pickup date cannot be before the order date."
+msgstr "የቀጠሮ ቀን ከትዕዛዙ ቀን መቅደም አይችልም።"
+
+msgid "The pickup date cannot be before the fitting date."
+msgstr "የቀጠሮ ቀን ከልብስ ሙከራው ቀን መቅደም አይችልም።"
+
+msgid "Enter a valid time in HH:MM format."
+msgstr "ትክክለኛ ሰዓትና ደቂቃ ያስገቡ። ለምሳሌ 14:30።"
+
+msgid "Fittings"
+msgstr "የልብስ ሙከራዎች"
+
+msgid "Pickups"
+msgstr "ቀጠሮዎች"
+
+msgid "Fitting and pickup"
+msgstr "የልብስ ሙከራና ቀጠሮ"
+
+msgid "If no fitting is needed, enter only the date the customer will collect the finished garment."
+msgstr "ሙከራ ከሌለ ደንበኛው ልብሱን ለመውሰድ የሚመጣበትን የቀጠሮ ቀን ብቻ ያስገቡ።"
+
+msgid "Use Ethiopian dates and local time in Addis Ababa."
+msgstr "ቀኑን በኢትዮጵያ አቆጣጠር፣ ሰዓቱን በአዲስ አበባ የ24 ሰዓት አቆጣጠር ያስገቡ።"
+
+msgid "Pending"
+msgstr "ያልተጀመረ"
+
+msgid "Cutting"
+msgstr "በመቁረጥ ላይ"
+
+msgid "Sewing"
+msgstr "በመስፋት ላይ"
+
+msgid "Fitting"
+msgstr "በመለካት ላይ"
+
+msgid "Adjustment"
+msgstr "በማስተካከል ላይ"
+
+msgid "Ready"
+msgstr "ለማስረከብ ዝግጁ"
+
+msgid "Delivered"
+msgstr "የተሰጠ"
+
+msgid "Cancelled"
+msgstr "የተሰረዘ"
+
+msgid "Order status"
+msgstr "የትዕዛዝ ሁኔታ"
+
+msgid "Tailor"
+msgstr "ልብስ ሰፊ"
+
+msgid "Unassigned"
+msgstr "ሰፊ አልተመደበም"
+
+msgid "Choose an active tailor in this branch."
+msgstr "በዚህ ቅርንጫፍ የሚሠራ ንቁ ልብስ ሰፊ ይምረጡ።"
+
+msgid "Choose an available order status."
+msgstr "ከተፈቀዱት የትዕዛዝ ደረጃዎች አንዱን ይምረጡ።"
+
+msgid "Progress note"
+msgstr "የሥራ ሂደት ማስታወሻ"
+
+msgid "This order has changed. Reload it before updating progress."
+msgstr "ትዕዛዙ ተቀይሯል። የሥራ ሂደቱን ከማዘመንዎ በፊት ገጹን እንደገና ይክፈቱ።"
+
+msgid "Select a different status or tailor."
+msgstr "ሌላ የሥራ ደረጃ ወይም ልብስ ሰፊ ይምረጡ።"
+
+msgid "Select a different status."
+msgstr "ሌላ የሥራ ደረጃ ይምረጡ።"
+
+msgid "Order progress updated."
+msgstr "የትዕዛዙ ሂደት ተዘምኗል።"
+
+msgid "Overdue"
+msgstr "ቀጠሮው ያለፈበት"
+
+msgid "Due today"
+msgstr "ዛሬ ቀጠሮ ያለው"
+
+#, python-format
+msgid "Assigned to %(tailor)s"
+msgstr "ለ%(tailor)s ተመድቧል"
+
+msgid "Update progress"
+msgstr "የሥራ ሂደቱን ያዘምኑ"
+
+msgid "Status history"
+msgstr "የሥራ ሂደት ታሪክ"
+
+msgid "Delivered on"
+msgstr "የተሰጠበት ቀን"
+
+msgid "Order created"
+msgstr "ትዕዛዙ ተመዝግቧል"
+
+#, python-format
+msgid "Reassigned from %(previous)s to %(tailor)s"
+msgstr "ምደባው ከ%(previous)s ወደ %(tailor)s ተቀይሯል"
+
+#, python-format
+msgid "Unassigned %(tailor)s"
+msgstr "የ%(tailor)s ምደባ ተሰርዟል"
+
+msgid "System"
+msgstr "ሲስተሙ"
+
+msgid "No status changes recorded yet."
+msgstr "እስካሁን የተመዘገበ የሥራ ሂደት ለውጥ የለም።"
+
+msgid "All statuses"
+msgstr "ሁሉም ሁኔታዎች"
+
+msgid "All tailors"
+msgstr "ሁሉም ልብስ ሰፊዎች"
+
+msgid "Open orders"
+msgstr "ያልተዘጉ ትዕዛዞች"
+
+msgid "In progress"
+msgstr "በሥራ ላይ"
+
+msgid "Delivered today"
+msgstr "ዛሬ የተሰጡ"
+
+msgid "Open orders by tailor"
+msgstr "በየልብስ ሰፊው የተመደቡ ትዕዛዞች"
+
+#: shops/templates/shops/login.html
+msgid "Forgot password?"
+msgstr "የይለፍ ቃልዎን ረሱ?"
+
+#: shops/templates/shops/edit.html
+msgid "Password recovery"
+msgstr "የተረሳ የይለፍ ቃል መቀየሪያ"
+
+msgid "Choose how to receive a code if you forget your password."
+msgstr "የይለፍ ቃልዎን ቢረሱ ኮድ የሚቀበሉበትን መንገድ ይምረጡ።"
+
+msgid "Verified email"
+msgstr "የተረጋገጠ ኢሜይል"
+
+msgid "Verified phone"
+msgstr "የተረጋገጠ የስልክ ቁጥር"
+
+msgid "Add email"
+msgstr "ኢሜይል ይጨምሩ"
+
+msgid "Add phone"
+msgstr "የስልክ ቁጥር ይጨምሩ"
+
+msgid "Change email"
+msgstr "ኢሜይል ይቀይሩ"
+
+msgid "Change phone"
+msgstr "የስልክ ቁጥር ይቀይሩ"
+
+msgid "Remove email"
+msgstr "ኢሜይል ያስወግዱ"
+
+msgid "Remove phone"
+msgstr "የስልክ ቁጥር ያስወግዱ"
+
+#: shops/templates/shops/password_reset.html shops/templates/shops/edit.html
+msgid "Code delivery is unavailable on this installation."
+msgstr "በዚህ ኮምፒውተር ላይ ኮድ ለመላክ አገልግሎቱ አልተዘጋጀም።"
+
+msgid "Ask your shop owner to reset your password. If you own the shop, contact your administrator."
+msgstr "የሱቁን ባለቤት አዲስ የይለፍ ቃል እንዲሰጡዎት ይጠይቁ። የሱቁ ባለቤት ከሆኑ አስተዳዳሪዎን ያነጋግሩ።"
+
+msgid "Enter your code"
+msgstr "ኮድዎን ያስገቡ"
+
+msgid "If your account is eligible, you’ll receive a one-time code at your verified email or phone number."
+msgstr "መለያዎ መስፈርቶቹን የሚያሟላ ከሆነ ባረጋገጡት ኢሜይል ወይም ስልክ ቁጥር የአንድ ጊዜ ኮድ ይደርስዎታል።"
+
+msgid "The code expires in 10 minutes. You have 5 attempts."
+msgstr "ኮዱ ለ10 ደቂቃ ያገለግላል። እስከ 5 ጊዜ መሞከር ይችላሉ።"
+
+msgid "Choose a new password"
+msgstr "አዲስ የይለፍ ቃል ይምረጡ"
+
+msgid "Shop owners and staff can enter their sign-in username and choose a method they verified in My profile."
+msgstr "ለሱቅ ባለቤቶችና ሠራተኞች ብቻ። የሚገቡበትን የተጠቃሚ ስም ያስገቡና «የግል መረጃዬ» ውስጥ ያረጋገጡትን የኮድ መቀበያ ይምረጡ።"
+
+#: shops/templates/shops/dashboard.html
+msgid "Verify your email so you can reset a forgotten password."
+msgstr "የይለፍ ቃልዎን ቢረሱ መቀየር እንዲችሉ ኢሜይልዎን ያረጋግጡ።"
+
+msgid "Verify code"
+msgstr "ኮዱን ያረጋግጡ"
+
+msgid "Send code"
+msgstr "ኮድ ይላኩ"
+
+msgid "You can request a new code after 60 seconds."
+msgstr "ከ60 ሰከንድ በኋላ አዲስ ኮድ መጠየቅ ይችላሉ።"
+
+msgid "Request another code"
+msgstr "ሌላ ኮድ ይጠይቁ"
+
+msgid "No verified contact?"
+msgstr "ያረጋገጡት ኢሜይል ወይም ስልክ ቁጥር የለዎትም?"
+
+msgid "Back to sign in"
+msgstr "ወደ መግቢያ ይመለሱ"
+
+#: shops/recovery_views.py
+msgid "Send code by"
+msgstr "ኮድ የሚደርስዎበት መንገድ"
+
+msgid "Email"
+msgstr "ኢሜይል"
+
+msgid "Text message (SMS)"
+msgstr "የስልክ አጭር መልዕክት (SMS)"
+
+msgid "6-digit code"
+msgstr "ባለ 6 አሃዝ ኮድ"
+
+msgid "Invalid or expired code. Try again or request another code."
+msgstr "ኮዱ የተሳሳተ ወይም ጊዜው ያለፈበት ነው። እንደገና ይሞክሩ ወይም ሌላ ኮድ ይጠይቁ።"
+
+msgid "Current password"
+msgstr "የአሁኑ የይለፍ ቃል"
+
+msgid "Personal email"
+msgstr "የግል ኢሜይል"
+
+msgid "Mobile number"
+msgstr "የሞባይል ስልክ ቁጥር"
+
+msgid "Enter an Ethiopian mobile number, for example 0911 234 567."
+msgstr "የኢትዮጵያ የሞባይል ስልክ ቁጥር ያስገቡ። ለምሳሌ 0911 234 567።"
+
+msgid "Incorrect password."
+msgstr "የይለፍ ቃሉ ትክክል አይደለም።"
+
+msgid "Password changed. Sign in with your new password."
+msgstr "የይለፍ ቃልዎ ተቀይሯል። በአዲሱ የይለፍ ቃልዎ ይግቡ።"
+
+msgid "Request a new code to reset your password."
+msgstr "የይለፍ ቃልዎን ለመቀየር አዲስ ኮድ ይጠይቁ።"
+
+#, python-format
+msgid "You will no longer receive reset codes at %(contact)s."
+msgstr "ከአሁን በኋላ የይለፍ ቃል መቀየሪያ ኮድ ወደ %(contact)s አይላክም።"
+
+msgid "Recovery contact removed."
+msgstr "የኮድ መቀበያው ተወግዷል።"
+
+msgid "Verify email"
+msgstr "ኢሜይልዎን ያረጋግጡ"
+
+msgid "Verify phone"
+msgstr "የስልክ ቁጥርዎን ያረጋግጡ"
+
+msgid "Use a private address or number that only you can access."
+msgstr "እርስዎ ብቻ የሚጠቀሙበትን የግል ኢሜይል ወይም ስልክ ቁጥር ያስገቡ።"
+
+msgid "Enter your personal email and your current Tailor Hub password. Keep your email password private."
+msgstr "የግል ኢሜይል አድራሻዎንና የአሁኑን የTailor Hub ይለፍ ቃል ያስገቡ። የኢሜይልዎን ይለፍ ቃል እዚህ አያስገቡ።"
+
+#, python-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d ደቂቃ"
+msgstr[1] "%d ደቂቃ"
+
+#, python-format
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d ሰከንድ"
+msgstr[1] "%d ሰከንድ"
+
+#, python-format
+msgid "Try again in %(duration)s."
+msgstr "ከ%(duration)s በኋላ እንደገና ይሞክሩ።"
+
+msgid "Try again in"
+msgstr "እንደገና ለመሞከር የቀረው ጊዜ"
+
+msgid "Please reload the page and try again."
+msgstr "ገጹን እንደገና ከፍተው ይሞክሩ።"
+
+msgid "The email service rejected the sender's login. Ask the administrator to check the sending address and app password."
+msgstr "የኢሜይል አገልግሎቱ የላኪውን መግቢያ አልተቀበለም። አስተዳዳሪው የላኪውን አድራሻና App Password እንዲያረጋግጡ ይጠይቁ።"
+
+msgid "The email service rejected this address. Check your personal email address."
+msgstr "የኢሜይል አገልግሎቱ ይህን አድራሻ አልተቀበለም። የግል ኢሜይል አድራሻዎን ያረጋግጡ።"
+
+msgid "Could not reach the email service. Check the server's internet connection and email settings."
+msgstr "ከኢሜይል አገልግሎቱ ጋር መገናኘት አልተቻለም። የሰርቨሩን የኢንተርኔት ግንኙነትና የኢሜይል ቅንብር ያረጋግጡ።"
+
+msgid "The email service took too long to respond. Please request a new code when the timer ends."
+msgstr "የኢሜይል አገልግሎቱ በጊዜው ምላሽ አልሰጠም። የጥበቃ ጊዜው ሲያልቅ አዲስ ኮድ ይጠይቁ።"
+
+msgid "The email service disconnected before confirming delivery. Please request a new code when the timer ends."
+msgstr "የኢሜይል አገልግሎቱ መልዕክቱን እንደተቀበለ ሳያረጋግጥ ግንኙነቱ ተቋረጠ። የጥበቃ ጊዜው ሲያልቅ አዲስ ኮድ ይጠይቁ።"
+
+msgid "The secure connection to the email service failed. Ask the administrator to check the TLS settings."
+msgstr "ከኢሜይል አገልግሎቱ ጋር የተመሰጠረ ግንኙነት መፍጠር አልተቻለም። አስተዳዳሪው የTLS ቅንብሩን እንዲያረጋግጡ ይጠይቁ።"
+
+msgid "We could not send the verification email. Ask the administrator to check the server terminal."
+msgstr "የማረጋገጫ ኢሜይሉን መላክ አልተቻለም። አስተዳዳሪው የሰርቨሩን መልዕክት እንዲያዩ ይጠይቁ።"
+
+msgid "We could not send the code. Check the contact or ask your administrator."
+msgstr "ኮዱን መላክ አልተቻለም። ያስገቡትን መረጃ ያረጋግጡ ወይም አስተዳዳሪዎን ያነጋግሩ።"
+
+msgid "Recovery contact verified."
+msgstr "የኮድ መቀበያው ተረጋግጧል።"
+
+#, python-format
+msgid "Enter the code sent to %(contact)s within 10 minutes. You have 5 attempts."
+msgstr "ወደ %(contact)s የተላከውን ኮድ በ10 ደቂቃ ውስጥ ያስገቡ። እስከ 5 ጊዜ መሞከር ይችላሉ።"
+
+#: shops/delivery.py
+msgid "Tailor Hub verification code"
+msgstr "የTailor Hub ማረጋገጫ ኮድ"
+
+#, python-format
+msgid "Your Tailor Hub contact verification code is %(code)s. It expires in 10 minutes. Do not share it."
+msgstr "የTailor Hub ማረጋገጫ ኮድዎ %(code)s ነው። ለ10 ደቂቃ ያገለግላል። ለማንም አይስጡ።"
+
+msgid "Tailor Hub password reset"
+msgstr "የTailor Hub የይለፍ ቃል መቀየሪያ"
+
+#, python-format
+msgid "Your Tailor Hub password reset code is %(code)s. It expires in 10 minutes. Do not share it."
+msgstr "የTailor Hub የይለፍ ቃል መቀየሪያ ኮድዎ %(code)s ነው። ለ10 ደቂቃ ያገለግላል። ለማንም አይስጡ።"
+
+msgid "Enter a valid email address."
+msgstr "ትክክለኛ የኢሜይል አድራሻ ያስገቡ።"
+
+#, python-format
+msgid "Select a valid choice. %(value)s is not one of the available choices."
+msgstr "ከዝርዝሩ ይምረጡ። %(value)s በምርጫዎቹ ውስጥ የለም።"
+
+#: shops/forms.py shops/models.py
+msgid "Deposit (ETB)"
+msgstr "ቀብድ (በብር)"
+
+msgid "Enter the total deposit received so far. Leave blank for no deposit."
+msgstr "እስካሁን የተቀበሉትን ጠቅላላ ቅድመ ክፍያ ያስገቡ። ቀብድ ካልተከፈለ ባዶ ይተዉት።"
+
+msgid "Enter a nonnegative deposit with up to two decimal places."
+msgstr "ከዜሮ ጀምሮ ቢበዛ ሁለት የአስርዮሽ ቦታዎች ያሉት የቀብድ መጠን ያስገቡ።"
+
+msgid "The deposit cannot exceed the order total."
+msgstr "ቀብዱ ከትዕዛዙ ጠቅላላ ዋጋ መብለጥ አይችልም።"
+
+msgid "The deposit cannot be changed on a cancelled order."
+msgstr "ለተሰረዘ ትዕዛዝ የተከፈለውን ቀብድ መቀየር አይቻልም።"
+
+msgid "Marking an order as delivered counts the full price as paid, including the deposit."
+msgstr "ደንበኛው ልብሱን ሲወስድ “የተሰጠ” ይምረጡ። ቀብዱን ጨምሮ ሙሉ ዋጋው እንደተከፈለ ይቆጠራል።"
+
+msgid "Deposit"
+msgstr "ቀብድ"
+
+msgid "Amount paid"
+msgstr "የተከፈለ"
+
+msgid "Balance due"
+msgstr "ቀሪ ሂሳብ"
+
+msgid "Paid in full"
+msgstr "ሙሉ ተከፍሏል"
+
+msgid "Finance"
+msgstr "ፋይናንስ"
+
+msgid "Order totals"
+msgstr "የትዕዛዞች ሂሳብ"
+
+msgid "View report"
+msgstr "ሪፖርት ይመልከቱ"
+
+#, python-format
+msgid "%(count)s order"
+msgid_plural "%(count)s orders"
+msgstr[0] "%(count)s ትዕዛዝ"
+msgstr[1] "%(count)s ትዕዛዞች"
+
+msgid "Total order value"
+msgstr "ጠቅላላ ዋጋ"
+
+msgid "Delivered sales"
+msgstr "የተሰጡ ትዕዛዞች ዋጋ"
+
+msgid "Deposits included"
+msgstr "በክፍያው ውስጥ የተካተተ ቀብድ"
+
+msgid "Until the price is set, only the deposit counts towards the amount paid."
+msgstr "ዋጋ እስኪወሰን ድረስ እንደተከፈለ የሚቆጠረው ቀብዱ ብቻ ነው።"
+
+msgid "Includes archived orders. Cancelled orders are excluded."
+msgstr "ማኅደር የገቡ ትዕዛዞችን ያካትታል። የተሰረዙ ትዕዛዞች አይቆጠሩም።"
+
+msgid "All time"
+msgstr "ሁሉም ጊዜ"
+
+msgid "This month (E.C.)"
+msgstr "በዚህ ወር (ዓ.ም.)"
+
+msgid "Show"
+msgstr "የትዕዛዝ ሁኔታ"
+
+msgid "Amounts in ETB"
+msgstr "የገንዘብ መጠን በብር"
+
+msgid "Customer"
+msgstr "ደንበኛ"
+
+msgid "No orders match these filters."
+msgstr "በዚህ ምርጫ የተገኘ ትዕዛዝ የለም።"

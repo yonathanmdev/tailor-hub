@@ -1,0 +1,76 @@
+/* The current stage and its entry in the history use the same colours. */
+.stage-pending { --stage: #51625b; --tint: #edf0ee; }
+.stage-cutting { --stage: #77520a; --tint: #fff2c9; }
+.stage-sewing { --stage: #225983; --tint: #e4f1fa; }
+.stage-fitting { --stage: #64458d; --tint: #f1eafb; }
+.stage-adjustment { --stage: #93451d; --tint: #ffeadb; }
+.stage-ready { --stage: #15623a; --tint: #dbf4e1; }
+.stage-delivered { --stage: #115d56; --tint: #dff2ef; }
+.stage-cancelled { --stage: #98372c; --tint: #fbe8e6; }
+.order-status {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 6px; margin-top: 7px; line-height: 1.4;
+}
+.order-stage, .order-overdue, .order-due {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 16px; font-size: .8rem; font-weight: 680;
+}
+.order-stage { color: var(--stage); background: var(--tint); }
+.order-stage::before {
+    content: ""; flex: none; width: 7px; height: 7px;
+    background: currentColor; border-radius: 50%;
+}
+.order-overdue { color: #a02c22; background: #fce8e4; }
+.order-due { color: #8b440f; background: #ffedcf; }
+.order-tailor {
+    display: flex; align-items: center; gap: 5px; flex-basis: 100%;
+    font-size: .875rem; font-weight: 500; color: var(--muted);
+}
+.order-tailor .icon { width: 16px; height: 16px; }
+
+/* Keep order details alongside updates and history on wide screens. */
+.tracked-order {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+    gap: 0 24px; align-items: start;
+}
+.tracked-order > .back-link { grid-column: 1 / -1; justify-self: start; }
+.tracked-order .order-sheet, .order-activity .card { padding: clamp(22px, 3vw, 32px); }
+.order-sheet .order-status { margin-top: 16px; gap: 8px; }
+.order-sheet .order-status > span { font-size: .92rem; }
+.order-sheet .progress-link { display: none; }
+.order-sheet .order-date { flex-wrap: wrap; row-gap: 3px; }
+.order-activity { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.order-activity .card { scroll-margin-top: 16px; }
+.progress-form { margin-top: 20px; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.progress-form select { text-overflow: ellipsis; }
+.order-timeline { padding: 0; margin: 22px 0 0; list-style: none; }
+.order-timeline li { position: relative; padding-left: 24px; }
+.order-timeline li:not(:last-child) { padding-bottom: 22px; }
+.order-timeline li:not(:last-child)::before {
+    content: ""; position: absolute; left: 5px; top: 13px;
+    height: 100%; border-left: 2px solid var(--line);
+}
+.order-timeline li::after {
+    content: ""; position: absolute; left: 0; top: 6px;
+    width: 8px; height: 8px; background: white; border-radius: 50%;
+    border: 2px solid var(--stage); box-shadow: 0 0 0 3px white;
+}
+.order-timeline li:first-child::after { background: var(--stage); }
+.status-change { display: flex; flex-wrap: wrap; column-gap: 5px; color: var(--muted); }
+.status-change strong { color: var(--stage); }
+.assignment-change { font-size: .93rem; margin-top: 4px; }
+.change-meta {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px;
+    color: var(--muted); font-size: .85rem; margin-top: 5px;
+}
+.change-meta span { font-weight: 630; }
+.change-note {
+    margin-top: 8px; padding: 10px 12px;
+    border-radius: 8px; background: var(--paper); font-size: .93rem;
+}
+@media (max-width: 835px) {
+    .tracked-order { grid-template-columns: minmax(0, 1fr); max-width: 600px; margin: auto; }
+    .order-activity { margin-top: 18px; }
+    .order-sheet .progress-link { display: inline-flex; }
+    .order-sheet .progress-link:not(.button) { align-items: center; min-height: 44px; font-size: .92rem; }
+}

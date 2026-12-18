@@ -1,0 +1,30 @@
+{% extends "shops/auth.html" %}
+{% load i18n %}
+{% block title %}{% translate "Offline license" %}{% endblock %}
+{% block form_class %}wide{% endblock %}
+{% block form_content %}
+<h1>{% translate "Offline license" %}</h1>
+{% if remote %}
+    <p class="subtitle">{% translate "Open Tailor Hub on the computer where it is installed to manage its license." %}</p>
+{% elif device_error %}
+    <p class="subtitle">{% translate "Could not read this computer’s device code. Contact the administrator." %}</p>
+{% else %}
+    {% if shop %}<p class="subtitle">{{ shop.name }} · {% translate shop.get_plan_display %}</p>{% endif %}
+    {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+    <p class="subtitle">{% translate "Send this device code to your administrator, then select the license file they send back." %}</p>
+    <div class="device-code">
+        <strong>{% translate "Device code" %}</strong>
+        <button type="button" class="text-button" hidden data-copy-code
+                data-done="{% translate 'Copied' %}" aria-live="polite">{% translate "Copy code" %}</button>
+        <code id="device-id">{{ device }}</code>
+    </div>
+    {% if not shop %}<p class="subtitle">{% translate "Create the first branch and owner account on this computer." %}</p>{% endif %}
+    <form method="post" enctype="multipart/form-data" class="stack">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}{% include "shops/field.html" with field=field %}{% endfor %}
+        <button class="button primary">{% if shop %}{% translate "Update license" %}{% else %}{% translate "Activate shop" %}{% endif %}</button>
+    </form>
+    {% if shop and not error %}<p class="alternative"><a href="{% url 'dashboard' %}">{% translate "Overview" %}</a></p>{% endif %}
+{% endif %}
+{% endblock %}

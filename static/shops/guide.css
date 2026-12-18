@@ -1,0 +1,50 @@
+.measurement-guide {
+    position: sticky;
+    top: 12px;
+    align-self: start;
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    padding: 16px;
+    background: var(--ivory);
+    border: 1px solid #e6dcc7;
+    border-radius: 14px;
+}
+.guide-figure {
+    display: block;
+    width: 100%;
+    height: clamp(180px, 35vh, 270px);
+    background-image: linear-gradient(#895f2310 1px, transparent 1px),
+                      linear-gradient(90deg, #895f2310 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: center;
+}
+.measurement-guide:not(.from-back) .guide-back,
+.measurement-guide.from-back .guide-front { display: none; }
+.guide-caption { min-width: 0; }
+.guide-caption .eyebrow { margin-bottom: 6px; }
+.guide-caption select {
+    font-size: 1rem;
+    font-weight: 630;
+    color: var(--green);
+    background-color: #fffefa;
+    border-color: #dbccad;
+    min-height: 44px;
+    padding: 8px;
+    text-overflow: ellipsis;
+}
+.guide-caption p { margin-top: 9px; font-size: .9rem; }
+@media (max-width: 835px) {
+    .measurement-guide {
+        grid-template-columns: min(25%, 98px) minmax(0, 1fr);
+        align-items: center;
+        position: static;
+        padding: 10px;
+    }
+    .guide-figure { height: 144px; }
+    .guide-caption .eyebrow { font-size: .7rem; }
+    .guide-caption p { font-size: .84rem; }
+}
+@media (max-height: 540px) {
+    .measurement-guide { position: static; }
+}

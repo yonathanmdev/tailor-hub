@@ -1,0 +1,14 @@
+{% extends "shops/auth.html" %}
+{% load i18n %}
+{% block title %}{% translate "Pending approval" %}{% endblock %}
+{% block form_content %}
+<div class="stack">
+    <div>
+        <p class="eyebrow">{% translate "Registration received" %}</p>
+        <h1>{% translate "Pending approval" %}</h1>
+    </div>
+    <p>{% translate "Your shop, first branch and owner account are saved. The Super Admin needs to approve your shop before you can sign in." %}</p>
+    <p class="subtitle">{% translate "Sign in with your username and password to check the status of your request." %}</p>
+    <a class="button primary" href="{% url 'login' %}">{% translate "Go to sign in" %} {% include "shops/icon.html" with name="arrow" %}</a>
+</div>
+{% endblock %}

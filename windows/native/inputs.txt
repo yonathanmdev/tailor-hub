@@ -1,0 +1,8 @@
+2d1e77f08b080f7b234de9eb2c48d1a03af9bd333aa4bd6b3efe4c95220da4c9 https://raw.githubusercontent.com/python/cpython/v3.14.4/PC/pyconfig.h
+72786a1b3e66f54ab8b5b66416ab396895d76d15cd53b0abd9acbcfc251d4ca9 https://archive.ubuntu.com/ubuntu/pool/universe/c/cython/cython3_3.1.6+dfsg-1ubuntu2_amd64.deb
+0855fa1d4a618550faac3a3e4352aa3226833b28184ad3c3b496a68a22c4eda2 https://archive.ubuntu.com/ubuntu/pool/universe/g/gcc-mingw-w64/gcc-mingw-w64-x86-64-posix_13.2.0-6ubuntu1+26.1_amd64.deb
+a30c07e807e9874ea93909448c5d6d37f9569ebe60ad32de8e490aad198538a3 https://archive.ubuntu.com/ubuntu/pool/universe/g/gcc-mingw-w64/gcc-mingw-w64-base_13.2.0-6ubuntu1+26.1_amd64.deb
+da40b9e2ae89d98d44b547a9e4fd01862858edb176bade9f12ad143e7ae7efe4 https://archive.ubuntu.com/ubuntu/pool/universe/m/mingw-w64/mingw-w64-x86-64-dev_13.0.0-2ubuntu1_all.deb
+da9b2cb14134ca0ef3a31302df50295a2dd6fee7aa4fd888b11c6f72f8ab939e https://archive.ubuntu.com/ubuntu/pool/universe/m/mingw-w64/mingw-w64-common_13.0.0-2ubuntu1_all.deb
+f835050ed5b7fedf8f3242610fda1eb55b5472b72624f9a88de90c610b465552 https://archive.ubuntu.com/ubuntu/pool/universe/b/binutils-mingw-w64/binutils-mingw-w64-x86-64_2.45.90.20260125-1ubuntu1+13.3_amd64.deb
+f3dbbe4aec206d7078987c9ba3286df20a5fab4ed8c63b0f0d31969c26bdfcbf https://archive.ubuntu.com/ubuntu/pool/universe/b/binutils-mingw-w64/binutils-mingw-w64-base_2.45.90.20260125-1ubuntu1+13.3_amd64.deb

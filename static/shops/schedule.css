@@ -1,0 +1,16 @@
+.schedule-filter, .schedule-type { display: flex; gap: 12px; align-items: center; }
+.schedule-filter { align-items: end; }
+.schedule-filter .field { flex: 1; }
+.schedule-filter .button { min-height: 50px; }
+.schedule-day { margin-top: 20px; }
+.schedule-day .card-heading { background: var(--paper); border-radius: 18px 18px 0 0; padding-block: 16px; }
+.schedule-day h2 { font-size: 1.25rem; }
+.schedule-type { width: 192px; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+    .schedule-filter { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .schedule-day .card-heading { padding: 15px; }
+    .schedule-day h2 { font-size: 1.08rem; }
+    .schedule-event { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 15px; gap: 7px; }
+    .schedule-event .branch-label { grid-column: 1; width: auto; }
+    .schedule-event > .icon { grid-area: 1 / 2 / 4 / 3; }
+}

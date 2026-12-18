@@ -1,0 +1,45 @@
+{% extends "shops/base.html" %}
+{% load static i18n %}
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'shops/guide.css' %}">
+    <script defer src="{% static 'shops/sizing.js' %}"></script>
+    <script defer src="{% static 'shops/guide.js' %}"></script>
+{% endblock %}
+{% block content %}
+<div class="fitting-page">
+    <a class="back-link" href="{% url 'size_charts' %}">
+        {% include "shops/icon.html" with name="back" %}{% translate "Size charts" %}
+    </a>
+    <section class="card editor">
+        <p class="eyebrow">{{ user.shop.name }}</p>
+        <h1>{{ title }}</h1>
+        <p class="subtitle">{% translate "These measurements are available to all branches. Saved customer measurements and orders stay unchanged." %}</p>
+        <form method="post" class="stack" data-sizing>
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="fitting-options">
+                {% include "shops/field.html" with field=form.garment %}
+                {% include "shops/field.html" with field=form.size %}
+                {% include "shops/field.html" with field=form.unit %}
+            </div>
+            {% include "shops/size_fields.html" %}
+            <div class="actions">
+                <button class="button primary">{% translate "Save size" %}</button>
+                <a class="button secondary" href="{% url 'size_charts' %}">{% translate "Cancel" %}</a>
+            </div>
+        </form>
+        {% if chart_id %}
+            <div class="other-actions">
+                <details class="archive">
+                    <summary>{% translate "Delete size" %} · {{ saved_label }}</summary>
+                    <p>{% translate "This size will no longer be available for new measurements." %}</p>
+                    <form action="{% url 'size_chart_delete' chart_id %}" method="post">
+                        {% csrf_token %}
+                        <button class="button secondary danger" name="confirm" value="1">{% translate "Confirm deletion" %}</button>
+                    </form>
+                </details>
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

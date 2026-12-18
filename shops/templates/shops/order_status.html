@@ -1,0 +1,17 @@
+{% load i18n %}
+<span class="order-status">
+    <span class="order-stage stage-{{ order.status }}">{{ order.get_status_display }}</span>
+    {% if order.is_overdue %}
+        <span class="order-overdue">{% translate "Overdue" %}</span>
+    {% elif order.is_due_today %}
+        <span class="order-due">{% translate "Due today" %}</span>
+    {% endif %}
+    {% if order.assigned_to_id %}
+        <span class="order-tailor">
+            {% include "shops/icon.html" with name="person" %}
+            <span>{% blocktranslate with tailor=order.tailor_name %}Assigned to {{ tailor }}{% endblocktranslate %}</span>
+        </span>
+    {% elif show_unassigned and not order.is_closed %}
+        <span class="order-tailor">{% translate "Unassigned" %}</span>
+    {% endif %}
+</span>

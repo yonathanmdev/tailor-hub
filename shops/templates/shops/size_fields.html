@@ -1,0 +1,30 @@
+{% load i18n %}
+{{ garment_fields|json_script:"garment-fields" }}
+<div class="sizing-tools">
+    <p class="fitting-help" data-conversion-help hidden>{% translate "Changing units converts all measurements to two decimal places." %}</p>
+    <noscript>{% translate "Enter all measurements in the selected unit. Automatic conversion requires JavaScript." %}</noscript>
+    <button type="button" class="text-button" data-show-all hidden aria-expanded="false"
+            data-all="{% translate 'Show all fields' %}" data-fewer="{% translate 'Show suggested fields' %}"></button>
+</div>
+<p class="errorlist" role="alert" data-conversion-error hidden>{% translate "Cannot convert these values. Check that every measurement fits the range 0.01 to 999.99 in both units." %}</p>
+<div class="sizing-workspace">
+    {% include "shops/measurement_guide.html" %}
+    <div class="size-groups">
+        {% for title, fields in form.groups %}
+            <fieldset class="size-group">
+                <legend>{{ title }}</legend>
+                <div class="size-grid">
+                    {% for field in fields %}
+                        <div class="field" data-size-field>
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            <div class="input-group">
+                                {{ field }}<span data-size-unit aria-hidden="true"></span>
+                            </div>
+                            {{ field.errors }}
+                        </div>
+                    {% endfor %}
+                </div>
+            </fieldset>
+        {% endfor %}
+    </div>
+</div>

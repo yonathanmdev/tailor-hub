@@ -1,0 +1,20 @@
+{% extends "shops/base.html" %}
+{% load static i18n %}
+{% block layout %}
+<main class="auth">
+    <section class="studio">
+        {% include "shops/brand.html" %}
+        <div class="artwork">
+            <p>{% translate "Your shop," %}<br><em>{% translate "in good order." %}</em></p>
+            <img width="500" height="320" src="{% static 'shops/machine.svg' %}" alt="">
+        </div>
+        <div class="ruler" aria-hidden="true"></div>
+    </section>
+    <section class="auth-panel">
+        {% if not admin_registration %}{% include "shops/language.html" %}{% endif %}
+        <div class="auth-form {% block form_class %}{% endblock %}">
+            {% block form_content %}{% endblock %}
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,155 @@
+/* Ethiopian date fields share the shop and Super Admin themes. */
+.ec-field {
+    position: relative;
+    min-width: 0;
+    container-type: inline-size;
+}
+.form-row .ec-field { width: min(100%, 240px); }
+.ec-field > input[type="text"] {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding-right: 82px;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+.form-row .ec-field > input[type="text"] {
+    padding-right: 82px;
+    min-height: 42px;
+}
+.ec-field .ec-era {
+    position: absolute;
+    right: 46px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--body-quiet-color, var(--muted));
+    font-size: .81rem;
+    pointer-events: none;
+}
+.ec-field .ec-open:not([hidden]) {
+    position: absolute;
+    inset: 2px 2px 2px auto;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    color: var(--link-fg, var(--leaf));
+    background: transparent;
+    cursor: pointer;
+}
+.ec-field .ec-open svg { width: 20px; height: 20px; }
+.ec-field .ec-open:hover { background: var(--darkened-bg, var(--paper)); }
+@container (max-width: 194px) {
+    .ec-field > input[type="text"] { padding-inline: 7px 66px; font-size: .93rem; }
+    .ec-field .ec-era { right: 36px; font-size: .76rem; }
+    .ec-field .ec-open:not([hidden]) { width: 33px; }
+}
+
+.ec-dialog {
+    --ec-ink: var(--body-fg, var(--ink));
+    --ec-line: var(--border-color, var(--line));
+    --ec-quiet: var(--body-quiet-color, var(--muted));
+    --ec-accent: var(--link-fg, var(--leaf));
+    --ec-soft: var(--darkened-bg, var(--paper));
+    box-sizing: border-box;
+    width: min(390px, 100% - 20px);
+    max-width: none;
+    max-height: calc(100% - 24px);
+    overflow: auto;
+    padding: clamp(12px, 4vw, 20px);
+    margin: auto;
+    border: 1px solid var(--ec-line);
+    border-radius: 20px;
+    color: var(--ec-ink);
+    background: var(--body-bg, #fff);
+    box-shadow: 0 18px 55px #142f2b30;
+    font: inherit;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+}
+.ec-dialog::backdrop { background: #0c211e73; }
+.ec-dialog :is(button, input, select) {
+    box-sizing: border-box;
+    margin: 0;
+    min-width: 0;
+    min-height: 42px;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+}
+.ec-dialog :is(input, select) {
+    width: 100%;
+    height: 42px;
+    padding-inline: 8px;
+    border: 1px solid var(--ec-line);
+    background-color: var(--ec-soft);
+    font-weight: 600;
+}
+.ec-dialog :is(button, select) { cursor: pointer; }
+.ec-dialog button:disabled { opacity: .34; cursor: default; }
+.ec-dialog button:enabled:hover { background-color: var(--ec-soft); }
+.ec-dialog :is(button, input, select):focus-visible,
+.ec-field .ec-open:focus-visible { outline: 2px solid var(--ec-accent, currentColor); outline-offset: -2px; }
+.ec-dialog .ec-header, .ec-dialog .ec-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.ec-dialog .ec-title {
+    font-family: var(--serif, Fraunces, "Noto Sans Ethiopic", serif);
+    font-size: 1.32rem;
+    font-weight: 550;
+}
+.ec-dialog .ec-close { min-width: 40px; color: var(--ec-quiet); font-size: 1.5rem; }
+.ec-dialog .ec-controls {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 82px 40px;
+    gap: 5px;
+    margin: 10px 0 16px;
+}
+.ec-dialog .ec-prev, .ec-dialog .ec-next { font-size: 1.7rem; line-height: 1; }
+.ec-dialog .ec-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+}
+.ec-dialog .ec-weekday {
+    text-align: center;
+    color: var(--ec-quiet);
+    font-size: .79rem;
+    font-weight: 600;
+    padding-bottom: 5px;
+}
+.ec-dialog .ec-day[aria-current] {
+    color: var(--ec-accent);
+    box-shadow: inset 0 0 0 1px currentColor;
+    font-weight: 700;
+}
+.ec-dialog .ec-day[aria-pressed="true"] {
+    background: #17483d;
+    color: white;
+    box-shadow: none;
+    font-weight: 700;
+    outline-color: #edc18e;
+    outline-offset: -4px;
+}
+.ec-dialog .ec-day[aria-pressed="true"]:hover { background: #246453; }
+.ec-dialog .ec-footer {
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1px solid var(--ec-line);
+}
+.ec-dialog .ec-footer button { padding-inline: 10px; color: var(--ec-accent); font-weight: 630; }
+.ec-dialog .ec-clear { color: var(--ec-quiet); }
+@media (max-width: 370px) {
+    .ec-dialog .ec-controls { grid-template-columns: 34px minmax(0, 1fr) 68px 34px; gap: 3px; }
+    .ec-dialog :is(input, select) { padding-inline: 4px; }
+    .ec-dialog .ec-grid { gap: 1px; }
+}

@@ -1,0 +1,137 @@
+{% extends "shops/base.html" %}
+{% load static i18n ethiopian %}
+{% block title %}{% translate "Overview" %}{% endblock %}
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'shops/tracking_dashboard.css' %}">
+    {% if user.is_owner %}<link rel="stylesheet" href="{% static 'shops/finance.css' %}">{% endif %}
+{% endblock %}
+{% block content %}
+{% if suggest_email %}
+<a class="notice" href="{% url 'recovery_contact' 'email' %}">
+    {% include "shops/icon.html" with name="lock" %}
+    {% translate "Verify your email so you can reset a forgotten password." %}
+    {% include "shops/icon.html" with name="arrow" %}
+</a>
+{% endif %}
+<section class="banner">
+    <div>
+        <p class="eyebrow">{% if user.is_owner %}{% translate "Owner overview" %}{% else %}{% translate "Staff overview" %}{% endif %}</p>
+        <h1>{{ shop.name }}</h1>
+        <p class="byline">{% include "shops/icon.html" with name="branch" %}{{ user.branch.name }}{% if shop.phone %} · {{ shop.phone }}{% endif %}</p>
+        <a class="button primary" href="{% url 'customer_add' %}">{% include "shops/icon.html" with name="plus" %}{% translate "Add customer" %}</a>
+        <a class="button outline" href="{% url 'customer_list' %}">{% translate "Customers" %} <span class="count">{{ customer_count }}</span></a>
+    </div>
+    <img src="{% static 'shops/machine.svg' %}" width="500" height="320" alt="">
+</section>
+{% if user.is_owner %}
+    {% include "shops/finance_summary.html" with overview=True %}
+{% endif %}
+<a href="{% url 'schedule' %}" class="card day-summary">
+    <span class="avatar location">{% include "shops/icon.html" with name="calendar" %}</span>
+    <span class="row-text">
+        <strong>{% translate "Schedule" %}</strong>
+        <small>{% translate "Today" %} · {{ today|ethiopian_date }}</small>
+    </span>
+    <span class="day-counts">
+        <span>{% translate "Fittings" %} <b>{{ schedule.appointments }}</b></span>
+        <span>{% translate "Pickups" %} <b>{{ schedule.deliveries }}</b></span>
+    </span>
+    {% include "shops/icon.html" with name="arrow" %}
+</a>
+{% url 'order_list' as orders_url %}
+<section class="card order-summary" aria-labelledby="order-summary-title">
+    <div class="card-heading">
+        <h2 id="order-summary-title">{% translate "Order status" %}</h2>
+        <a href="{{ orders_url }}">{% translate "All orders" %} {% include "shops/icon.html" with name="arrow" %}</a>
+    </div>
+    <div class="order-metrics">
+        {% for key, label, count in tracking.metrics %}
+            <a class="metric-{{ key }}" href="{{ orders_url }}?status={{ key }}">
+                <span>{{ label }}</span>
+                <strong>{{ count }}</strong>
+            </a>
+        {% endfor %}
+    </div>
+    {% if user.is_owner %}
+        <div class="workload-heading">
+            <h3>{% translate "Open orders by tailor" %}</h3>
+            <a href="{{ orders_url }}?status=open&amp;tailor=unassigned">
+                {% translate "Unassigned" %} <span class="count">{{ tracking.unassigned }}</span>
+            </a>
+        </div>
+        {% if tracking.workload %}
+            <div class="tailor-workload">
+                {% for member in tracking.workload %}
+                    <a href="{{ orders_url }}?status=open&amp;tailor={{ member.assigned_to_id }}&amp;branch={{ member.branch_id }}">
+                        <span class="row-text">
+                            <strong>{{ member.name|default:member.username }}</strong>
+                            <small>{{ member.branch_name }}</small>
+                        </span>
+                        <span class="count">{{ member.order_count }}</span>
+                        {% include "shops/icon.html" with name="arrow" %}
+                    </a>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endif %}
+</section>
+{% if user.is_owner %}
+<section class="card subscription" aria-label="{% translate 'Subscription' %}">
+    {% translate "Unlimited" as unlimited %}
+    <strong>{% translate shop.get_plan_display %}</strong>
+    <span>{% translate "Branches" %} <strong>{{ branch_count }} / {{ shop.branch_limit|default_if_none:unlimited }}</strong></span>
+    <span>{% translate "Active users" %} <strong>{{ active_count }} / {{ shop.user_limit|default_if_none:unlimited }}</strong></span>
+    <span>{% if shop.expires_on %}{% translate "Valid through" %} <strong>{{ shop.expires_on|ethiopian_date }}</strong>{% else %}{% translate "No expiry" %}{% endif %}</span>
+    {% if local_license %}<a href="{% url 'license' %}">{% translate "Update license" %}</a>{% endif %}
+</section>
+{% endif %}
+<div class="columns">
+    {% if user.is_owner %}
+    <section class="card">
+        <div class="card-heading">
+            <h2>{% translate "Branches" %} <span class="count">{{ branch_count }}</span></h2>
+            <a href="{% url 'branch_list' %}">{% translate "View all" %} {% include "shops/icon.html" with name="arrow" %}</a>
+        </div>
+        {% for branch in branches %}
+            <a class="row" href="{% url 'branch_edit' branch.pk %}">
+                <span class="avatar location">{% include "shops/icon.html" with name="branch" %}</span>
+                <span class="row-text"><strong>{{ branch.name }}</strong>
+                    <small>{% blocktranslate count count=branch.member_count %}{{ count }} member{% plural %}{{ count }} members{% endblocktranslate %}</small>
+                </span>
+                {% include "shops/icon.html" with name="edit" %}
+            </a>
+        {% endfor %}
+        <a class="card-action" href="{% url 'branch_add' %}">{% include "shops/icon.html" with name="plus" %}{% translate "Add branch" %}</a>
+    </section>
+    <section class="card">
+        <div class="card-heading">
+            <h2>{% translate "Team" %} <span class="count">{{ member_count }}</span></h2>
+            <a href="{% url 'team' %}">{% translate "View all" %} {% include "shops/icon.html" with name="arrow" %}</a>
+        </div>
+        {% for member in members %}
+            <a class="row" href="{% if member.is_owner %}{% url 'profile' %}{% else %}{% url 'member_edit' member.pk %}{% endif %}">
+                <span class="avatar">{{ member.full_name|first|upper }}</span>
+                <span class="row-text"><strong>{{ member.full_name }}</strong>
+                    <small>{% if member.is_owner %}{% translate "Owner" %}{% else %}{% translate "Staff" %}{% endif %} · {{ member.branch.name }}</small>
+                </span>
+                {% include "shops/status.html" %}
+            </a>
+        {% endfor %}
+        <a class="card-action" href="{% url 'member_add' %}">{% include "shops/icon.html" with name="plus" %}{% translate "Add member" %}</a>
+    </section>
+    {% else %}
+    <section class="card details">
+        <h2>{% translate "My branch" %}</h2>
+        <strong>{{ user.branch.name }}</strong>
+        {% if user.branch.address %}<p>{{ user.branch.address }}</p>{% endif %}
+        {% if user.branch.phone %}<p>{{ user.branch.phone }}</p>{% endif %}
+    </section>
+    <section class="card details">
+        <h2>{% translate "My account" %}</h2>
+        <strong>{{ user.full_name }}</strong>
+        <p>@{{ user.username }}</p>
+        <a href="{% url 'profile' %}">{% translate "Edit profile" %} {% include "shops/icon.html" with name="arrow" %}</a>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

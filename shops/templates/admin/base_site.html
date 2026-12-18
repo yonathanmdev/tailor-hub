@@ -1,0 +1,7 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="icon" href="{% static 'shops/mark.svg' %}">
+    <link rel="stylesheet" href="{% static 'shops/admin.css' %}">
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "shops/base.html" %}
+{% load static i18n ethiopian %}
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'shops/guide.css' %}">
+    <script defer src="{% static 'shops/sizing.js' %}"></script>
+    <script defer src="{% static 'shops/guide.js' %}"></script>
+{% endblock %}
+{% block content %}
+<div class="fitting-page">
+    {% if measurement_id %}
+        {% url 'measurement_detail' customer.pk measurement_id as back_url %}
+    {% elif source %}
+        {% url 'measurement_detail' customer.pk source.pk as back_url %}
+    {% else %}
+        {% url 'customer_detail' customer.pk as back_url %}
+    {% endif %}
+    <a class="back-link" href="{{ back_url }}">
+        {% include "shops/icon.html" with name="back" %}{{ customer.full_name }}
+    </a>
+    <section class="card editor">
+        <p class="eyebrow">{{ customer.branch.name }} · {{ customer.full_name }}</p>
+        <h1>{{ title }}</h1>
+        {% if source %}
+            <p class="notice">{% blocktranslate with date=source.measured_on|ethiopian_date %}Sizes copied from {{ date }}. Saving creates a new record.{% endblocktranslate %}</p>
+        {% elif measurement_id %}
+            <p class="subtitle">{% translate "Saving updates this record. Use “Copy as new” to keep the previous measurements." %}</p>
+        {% endif %}
+        <form method="post" class="stack" data-sizing>
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="fitting-options">
+                {% include "shops/field.html" with field=form.garment %}
+                {% include "shops/field.html" with field=form.measured_on %}
+                {% include "shops/field.html" with field=form.unit %}
+            </div>
+            <div class="fit-options">
+                {% include "shops/field.html" with field=form.fit %}
+                {% include "shops/field.html" with field=form.standard_size %}
+                {% if user.is_owner %}
+                    <a class="text-button" href="{% url 'size_charts' %}">
+                        {% include "shops/icon.html" with name="ruler" %}{% translate "Size charts" %}
+                    </a>
+                {% endif %}
+            </div>
+            {{ charts|json_script:"shop-sizes" }}
+            <p class="fitting-help" data-chart-help hidden
+               data-available="{% translate 'Select a size to fill in the shop’s measurements. You can adjust them before saving.' %}"
+               data-empty="{% translate 'No sizes saved for this garment. Enter measurements manually.' %}"
+               data-confirm="{% translate 'Replace the matching measurements with the shop’s values? Other entries will be kept.' %}"></p>
+            {% if charts %}
+                <noscript><button class="button secondary" name="apply_size" value="1" formnovalidate>{% translate "Apply size" %}</button></noscript>
+            {% endif %}
+            {% include "shops/size_fields.html" %}
+            <fieldset class="size-group custom-sizes">
+                <legend>{% translate "Custom measurements" %}</legend>
+                <div data-custom-rows>
+                    {% for row in custom_rows %}
+                        {% include "shops/custom_size_row.html" %}
+                    {% endfor %}
+                </div>
+                <template data-custom-template>{% include "shops/custom_size_row.html" %}</template>
+                <button class="button secondary" type="button" data-add-custom hidden>
+                    {% include "shops/icon.html" with name="plus" %}{% translate "Add custom measurement" %}
+                </button>
+                <noscript>{% include "shops/custom_size_row.html" %}</noscript>
+            </fieldset>
+            {% include "shops/field.html" with field=form.notes %}
+            <div class="actions">
+                <button class="button primary">{% if measurement_id %}{% translate "Save changes" %}{% else %}{% translate "Save measurements" %}{% endif %}</button>
+                <a href="{{ back_url }}" class="button secondary">{% translate "Cancel" %}</a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

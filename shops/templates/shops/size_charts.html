@@ -1,0 +1,36 @@
+{% extends "shops/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Size charts" %}{% endblock %}
+{% block content %}
+<div class="fitting-page">
+    <a class="back-link" href="{% url 'shop_edit' %}">
+        {% include "shops/icon.html" with name="back" %}{% translate "Shop details" %}
+    </a>
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">{{ user.shop.name }}</p>
+            <h1>{% translate "Size charts" %}</h1>
+        </div>
+        <a class="button primary" href="{% url 'size_chart_add' %}">
+            {% include "shops/icon.html" with name="plus" %}{% translate "Add size" %}
+        </a>
+    </div>
+    <section class="card directory">
+        {% for chart in charts %}
+            <a class="row" href="{% url 'size_chart_edit' chart.pk %}">
+                <span class="avatar location">{{ chart.size }}</span>
+                <span class="row-text">
+                    <strong>{{ chart.get_garment_display }}</strong>
+                    <small>{% for label, value in chart.preview %}{{ label }} {{ value|floatformat:"-2" }} {{ chart.unit }}{% if not forloop.last %} · {% endif %}{% endfor %}</small>
+                </span>
+                <span class="edit-link">{% include "shops/icon.html" with name="edit" %}<span>{% translate "Edit" %}</span></span>
+            </a>
+        {% empty %}
+            <div class="empty-directory">
+                <span class="avatar location">{% include "shops/icon.html" with name="ruler" %}</span>
+                <p>{% translate "Add a garment size to reuse its measurements across all branches." %}</p>
+            </div>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}

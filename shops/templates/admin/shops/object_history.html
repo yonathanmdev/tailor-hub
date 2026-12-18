@@ -1,0 +1,34 @@
+{% extends "admin/object_history.html" %}
+{% load ethiopian %}
+{% block content %}
+{% if action_list %}
+<div id="content-main">
+    <div id="change-history" class="module">
+        <table>
+            <thead><tr><th scope="col">Date/time</th><th scope="col">User</th><th scope="col">Action</th></tr></thead>
+            <tbody>
+            {% for action in action_list %}
+                <tr>
+                    <th scope="row">{{ action.action_time|ethiopian_date }} · {{ action.action_time|time:"H:i" }}</th>
+                    <td>{{ action.user.get_username }}{% if action.user.get_full_name %} ({{ action.user.get_full_name }}){% endif %}</td>
+                    <td>{{ action.get_change_message }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <p class="paginator">
+            {% if pagination_required %}
+                {% for number in page_range %}
+                    {% if number == action_list.paginator.ELLIPSIS %}{{ number }}
+                    {% elif number == action_list.number %}<span class="this-page">{{ number }}</span>
+                    {% else %}<a href="?{{ page_var }}={{ number }}">{{ number }}</a>{% endif %}
+                {% endfor %}
+            {% endif %}
+            {{ action_list.paginator.count }} entr{{ action_list.paginator.count|pluralize:"y,ies" }}
+        </p>
+    </div>
+</div>
+{% else %}
+    {{ block.super }}
+{% endif %}
+{% endblock %}

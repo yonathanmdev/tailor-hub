@@ -1,0 +1,13 @@
+{% load i18n %}
+<form class="language-switch" method="post" action="{% url 'set_language' %}">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button name="language" value="{% if LANGUAGE_CODE == 'am' %}en{% else %}am{% endif %}">
+        {% include "shops/icon.html" with name="globe" %}
+        {% if LANGUAGE_CODE == 'am' %}
+            <span lang="en">English</span>
+        {% else %}
+            <span lang="am">አማርኛ</span>
+        {% endif %}
+    </button>
+</form>

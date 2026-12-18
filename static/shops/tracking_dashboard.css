@@ -1,0 +1,72 @@
+.order-summary { margin-top: 20px; padding-bottom: 20px; }
+.order-summary .card-heading { flex-wrap: wrap; }
+.order-metrics, .tailor-workload {
+    display: grid;
+    padding-inline: 22px;
+    gap: 10px;
+    font-variant-numeric: tabular-nums;
+}
+.order-metrics { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.order-metrics a {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 9px;
+    padding: 13px 14px;
+    background: var(--paper);
+    border-radius: 11px;
+    color: var(--muted);
+    font-size: .87rem;
+    line-height: 1.35;
+}
+.order-metrics strong { font-size: 1.6rem; line-height: 1.1; }
+.order-metrics .metric-in_progress { color: #315999; background: #f0f5fc; }
+.order-metrics .metric-ready { color: #206544; background: #eaf5eb; }
+.order-metrics .metric-overdue { color: #982f27; background: #fff1ed; }
+.order-metrics .metric-due_today { color: #86421e; background: #fbf2e5; }
+.order-metrics .metric-delivered_today { color: var(--green); background: #e8f3f1; }
+.order-metrics a:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.workload-heading, .workload-heading a, .tailor-workload a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.workload-heading {
+    border-top: 1px solid #eaede8;
+    margin: 20px 22px 0;
+    padding-top: 12px;
+    justify-content: space-between;
+}
+.workload-heading h3 { margin: 0; font-size: 1rem; font-weight: 650; }
+.workload-heading a { min-height: 40px; font-size: .9rem; }
+.tailor-workload {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    margin-top: 8px;
+    max-height: 17rem;
+    overflow-y: auto;
+}
+.tailor-workload a {
+    padding: 10px 12px;
+    border: 1px solid #eaede8;
+    border-radius: 10px;
+    color: var(--ink);
+    font-size: .935rem;
+}
+.tailor-workload a:focus-visible { outline-offset: -3px; }
+.tailor-workload a:hover { border-color: var(--leaf); }
+.tailor-workload .icon { width: 17px; color: var(--leaf); }
+@media (max-width: 940px) {
+    .order-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+    .order-summary { padding-bottom: 14px; }
+    .order-summary .card-heading { padding: 17px 14px 14px; }
+    .order-metrics, .tailor-workload { padding-inline: 14px; gap: 8px; }
+    .order-metrics a { padding: 11px; font-size: .82rem; }
+    .order-metrics strong { font-size: 1.35rem; }
+    .workload-heading { margin: 14px 14px 0; gap: 3px 12px; }
+}
+@media (max-width: 500px) {
+    .order-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

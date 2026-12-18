@@ -1,0 +1,59 @@
+{% load i18n %}
+<div class="customer-tools">
+    <div class="customer-tabs">
+        {% if user.is_owner and not choosing %}
+            <a href="{{ request.path }}{% querystring archived=None page=None %}" {% if not archived %}aria-current="page"{% endif %}>
+                {% translate "Active" %} {% if not archived %}<span class="count">{{ page.paginator.count }}</span>{% endif %}
+            </a>
+            <a href="{% querystring archived='1' page=None %}" {% if archived %}aria-current="page"{% endif %}>
+                {% translate "Archived" %} {% if archived %}<span class="count">{{ page.paginator.count }}</span>{% endif %}
+            </a>
+        {% else %}
+            <strong>{% translate "Active" %} <span class="count">{{ page.paginator.count }}</span></strong>
+        {% endif %}
+        {% if q or branch_id or status or tailor %}
+            <a class="clear" href="{{ request.path }}{% querystring q=None branch=None status=None tailor=None page=None %}">{% translate "Clear filters" %}</a>
+        {% endif %}
+    </div>
+    <form class="customer-search{% if orders %} order-filters{% endif %}" method="get" role="search">
+        {% if orders and customer %}<input type="hidden" name="customer" value="{{ customer.pk }}">{% endif %}
+        {% if archived %}<input type="hidden" name="archived" value="1">{% endif %}
+        <div class="input-group with-icon">
+            {% include "shops/icon.html" with name="search" %}
+            {% if orders %}
+                {% translate "Order number, name or phone" as prompt %}
+            {% else %}
+                {% translate "Name or phone number" as prompt %}
+            {% endif %}
+            <input type="search" name="q" value="{{ q }}" aria-label="{{ prompt }}" placeholder="{{ prompt }}" maxlength="120" autocomplete="off">
+        </div>
+        {% if user.is_owner and not customer %}
+            <select name="branch" aria-label="{% translate 'Branch' %}">
+                <option value="">{% translate "All branches" %}</option>
+                {% for branch in branches %}
+                    <option value="{{ branch.pk }}"{% if branch_id == branch.pk %} selected{% endif %}>{{ branch.name }}</option>
+                {% endfor %}
+            </select>
+        {% elif orders and branch_id %}
+            <input type="hidden" name="branch" value="{{ branch_id }}">
+        {% endif %}
+        {% if orders %}
+            <select name="status" aria-label="{% translate 'Order status' %}">
+                <option value="">{% translate "All statuses" %}</option>
+                {% for value, label in status_options %}
+                    <option value="{{ value }}"{% if status == value %} selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+            <select name="tailor" aria-label="{% translate 'Tailor' %}">
+                <option value="">{% translate "All tailors" %}</option>
+                <option value="unassigned"{% if tailor == "unassigned" %} selected{% endif %}>{% translate "Unassigned" %}</option>
+                {% for member in tailors %}
+                    <option value="{{ member.pk }}"{% if tailor == member.pk|stringformat:"s" %} selected{% endif %}>
+                        {{ member.full_name|default:member.username }}{% if user.is_owner %} · {{ member.branch.name }}{% endif %}
+                    </option>
+                {% endfor %}
+            </select>
+        {% endif %}
+        <button class="button secondary">{% translate "Search" %}</button>
+    </form>
+</div>

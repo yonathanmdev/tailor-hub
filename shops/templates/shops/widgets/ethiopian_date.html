@@ -1,0 +1,15 @@
+{% load i18n %}
+<div class="ec-field" data-today="{{ today }}" data-weekday="{{ weekday }}" data-max="{{ maximum }}"
+     {% if minimum %}data-min="{{ minimum }}"{% endif %}
+     data-months="{{ months }}" data-weekdays="{{ weekdays }}" data-title="{% translate 'Ethiopian calendar' %}"
+     data-month="{% translate 'Month' %}" data-year="{% translate 'Year' %}"
+     data-previous="{% translate 'Previous month' %}" data-next="{% translate 'Next month' %}"
+     data-now="{% translate 'Today' %}" data-clear="{% translate 'Clear' %}" data-close="{% translate 'Close' %}">
+    {% include "django/forms/widgets/input.html" %}
+    <span class="ec-era">{% translate "E.C." %}</span>
+    <button type="button" class="ec-open" aria-label="{% translate 'Open Ethiopian calendar' %}" aria-haspopup="dialog" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/>
+        </svg>
+    </button>
+</div>

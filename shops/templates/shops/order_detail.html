@@ -1,0 +1,182 @@
+{% extends "shops/base.html" %}
+{% load i18n ethiopian %}
+{% block title %}{{ order.number }}{% endblock %}
+{% block content %}
+<div class="tracked-order">
+    <a class="back-link" href="{% url 'order_list' %}{% if order.is_archived %}?archived=1{% endif %}">
+        {% include "shops/icon.html" with name="back" %}{% translate "Orders" %}
+    </a>
+    <section class="card editor order-sheet">
+        <p class="eyebrow">{{ user.shop.name }} · {{ customer.branch.name }}</p>
+        <h1>{{ order.number }}</h1>
+        <a class="byline" href="{% url 'customer_detail' customer.pk %}">
+            {% include "shops/icon.html" with name="person" %}{{ customer.full_name }}
+            {% include "shops/icon.html" with name="arrow" %}
+        </a>
+        {% include "shops/order_status.html" with show_unassigned=True %}
+        <div class="actions customer-actions">
+            {% if customer.is_archived %}<span class="badge inactive">{% translate "Archived customer" %}</span>{% endif %}
+            {% if order.is_archived %}<span class="badge inactive">{% translate "Archived" %}</span>{% endif %}
+            {% if progress_form %}
+                <a class="button primary progress-link" href="#order-progress">{% translate "Update progress" %}</a>
+            {% endif %}
+            {% if not order.is_archived and not customer.is_archived %}
+                {% if user.is_owner or not order.is_closed %}
+                    <a class="button secondary" href="{% url 'order_edit' order.pk %}">
+                        {% include "shops/icon.html" with name="edit" %}{% translate "Edit order" %}
+                    </a>
+                {% endif %}
+            {% endif %}
+            <a class="progress-link" href="#order-history">{% translate "Status history" %}</a>
+        </div>
+        <dl class="size-list">
+            <div class="order-date"><dt>{% translate "Order date" %}</dt><dd>{{ order.ordered_on|ethiopian_date }}</dd></div>
+            {% if order.appointment_on %}
+                <div class="order-date">
+                    <dt>{% translate "Fitting date" %}</dt>
+                    <dd>{{ order.appointment_on|ethiopian_date }}{% if order.appointment_time %} · {{ order.appointment_time|time:"H:i" }}{% endif %}</dd>
+                </div>
+            {% endif %}
+            {% if order.delivery_on %}
+                <div class="order-date"><dt>{% translate "Pickup date" %}</dt><dd>{{ order.delivery_on|ethiopian_date }}</dd></div>
+            {% endif %}
+            {% if order.delivered_at %}
+                <div class="order-date"><dt>{% translate "Delivered on" %}</dt><dd>{{ order.delivered_at|ethiopian_date }} · {{ order.delivered_at|time:"H:i" }}</dd></div>
+            {% endif %}
+            <div><dt>{% translate "Garment" %}</dt><dd>{{ order.get_garment_display }}</dd></div>
+            <div><dt>{% translate "Quantity" %}</dt><dd>{{ order.quantity }}</dd></div>
+            {% if order.unit_price != None %}
+                <div><dt>{% translate "Unit price" %}</dt><dd>{{ order.unit_price|floatformat:2 }} {% translate "ETB" %}</dd></div>
+            {% endif %}
+        </dl>
+        <div class="order-total">
+            <strong>{% translate "Total" %}</strong>
+            <span>{% if order.total != None %}{{ order.total|floatformat:2 }} {% translate "ETB" %}{% else %}{% translate "Price pending" %}{% endif %}</span>
+        </div>
+        <div class="order-payment">
+            <dl class="size-list">
+                <div><dt>{% translate "Deposit" %}</dt><dd>{{ order.deposit|floatformat:2 }} {% translate "ETB" %}</dd></div>
+                {% if order.status == 'delivered' and order.total != None %}
+                    <div><dt>{% translate "Amount paid" %}</dt><dd>{{ order.amount_paid|floatformat:2 }} {% translate "ETB" %}</dd></div>
+                {% endif %}
+                {% if order.status != 'cancelled' %}
+                    <div>
+                        <dt>{% translate "Balance due" %}</dt>
+                        <dd>
+                            {% if order.balance_due != None %}
+                                {% if order.balance_due == 0 %}{% translate "Paid in full" %} · {% endif %}{{ order.balance_due|floatformat:2 }} {% translate "ETB" %}
+                            {% else %}
+                                {% translate "Price pending" %}
+                            {% endif %}
+                        </dd>
+                    </div>
+                {% endif %}
+            </dl>
+        </div>
+        {% if order.fabric %}<div class="fitting-notes"><strong>{% translate "Fabric and colour" %}</strong><p>{{ order.fabric }}</p></div>{% endif %}
+        {% if order.notes %}<div class="fitting-notes"><strong>{% translate "Order notes" %}</strong><p>{{ order.notes|linebreaksbr }}</p></div>{% endif %}
+        {% if order.measurement_snapshot %}
+            <h2>{% translate "Measurements for this order" %}</h2>
+            <p class="subtitle">{{ order.measurement_snapshot.measured_on|ethiopian_date }} · {{ order.measurement_snapshot.unit }}</p>
+            <dl class="size-list">
+                {% if order.measurement_snapshot.standard_size %}
+                    <div><dt>{% translate "Standard size" %}</dt><dd>{{ order.measurement_snapshot.standard_size }}</dd></div>
+                {% endif %}
+                {% if order.measurement_fit %}
+                    <div><dt>{% translate "Fit" %}</dt><dd>{{ order.measurement_fit }}</dd></div>
+                {% endif %}
+                {% for label, value in order.sizes %}
+                    <div><dt>{{ label }}</dt><dd>{{ value|floatformat:"-2" }} <small>{{ order.measurement_snapshot.unit }}</small></dd></div>
+                {% endfor %}
+            </dl>
+            {% if order.measurement_snapshot.notes %}
+                <div class="fitting-notes">
+                    <strong>{% translate "Measurement notes" %}</strong>
+                    <p>{{ order.measurement_snapshot.notes|linebreaksbr }}</p>
+                </div>
+            {% endif %}
+        {% else %}
+            <p class="subtitle">{% translate "No measurements" %}</p>
+        {% endif %}
+        {% if user.is_owner and not customer.is_archived %}
+            <div class="other-actions">
+                {% if order.is_archived %}
+                    <form action="{% url 'order_restore' order.pk %}" method="post">
+                        {% csrf_token %}
+                        <button class="button secondary">{% translate "Restore order" %}</button>
+                    </form>
+                {% else %}
+                    <details class="archive">
+                        <summary>{% translate "Archive order" %}</summary>
+                        <p>{% translate "Staff will no longer see this order. You can restore it from Archived." %}</p>
+                        <form action="{% url 'order_archive' order.pk %}" method="post">
+                            {% csrf_token %}
+                            <button class="button secondary danger">{% translate "Confirm archive" %}</button>
+                        </form>
+                    </details>
+                {% endif %}
+            </div>
+        {% endif %}
+    </section>
+    <div class="order-activity">
+        {% if progress_form %}
+            <section class="card" id="order-progress" aria-labelledby="progress-heading" tabindex="-1"{% if progress_form.errors %} autofocus{% endif %}>
+                <h2 id="progress-heading">{% translate "Update progress" %}</h2>
+                <form class="stack progress-form" method="post" action="{% url 'order_progress' order.pk %}">
+                    {% csrf_token %}
+                    {% for field in progress_form.hidden_fields %}{{ field }}{{ field.errors }}{% endfor %}
+                    {{ progress_form.non_field_errors }}
+                    {% include "shops/field.html" with field=progress_form.status %}
+                    {% if user.is_owner or order.status == 'ready' %}
+                        <p class="fitting-help">{% translate "Marking an order as delivered counts the full price as paid, including the deposit." %}</p>
+                    {% endif %}
+                    {% if progress_form.assigned_to %}
+                        {% include "shops/field.html" with field=progress_form.assigned_to %}
+                    {% endif %}
+                    {% include "shops/field.html" with field=progress_form.note %}
+                    <button type="submit" class="button primary">
+                        {% include "shops/icon.html" with name="check" %}{% translate "Save changes" %}
+                    </button>
+                </form>
+            </section>
+        {% endif %}
+        <section class="card" id="order-history" aria-labelledby="history-heading" tabindex="-1">
+            <h2 id="history-heading">{% translate "Status history" %}</h2>
+            {% if history %}
+                <ol class="order-timeline">
+                    {% for change in history %}
+                        <li class="stage-{{ change.status }}">
+                            <div class="status-change">
+                                {% if not change.previous_status %}
+                                    <span>{% translate "Order created" %} ·</span>
+                                {% elif change.previous_status != change.status %}
+                                    <span>{{ change.get_previous_status_display }} →</span>
+                                {% endif %}
+                                <strong>{{ change.get_status_display }}</strong>
+                            </div>
+                            {% if change.previous_assigned_name != change.assigned_name %}
+                                <p class="assignment-change">
+                                    {% if change.assigned_name and change.previous_assigned_name %}
+                                        {% blocktranslate with previous=change.previous_assigned_name tailor=change.assigned_name %}Reassigned from {{ previous }} to {{ tailor }}{% endblocktranslate %}
+                                    {% elif change.assigned_name %}
+                                        {% blocktranslate with tailor=change.assigned_name %}Assigned to {{ tailor }}{% endblocktranslate %}
+                                    {% else %}
+                                        {% blocktranslate with tailor=change.previous_assigned_name %}Unassigned {{ tailor }}{% endblocktranslate %}
+                                    {% endif %}
+                                </p>
+                            {% endif %}
+                            <div class="change-meta">
+                                <span>{% if change.actor_name %}{{ change.actor_name }}{% else %}{% translate "System" %}{% endif %}</span>
+                                <time datetime="{{ change.created_at|date:'c' }}">{{ change.created_at|ethiopian_date }} · {{ change.created_at|time:"H:i" }}</time>
+                            </div>
+                            {% if change.note %}<p class="change-note">{{ change.note|linebreaksbr }}</p>{% endif %}
+                        </li>
+                    {% endfor %}
+                </ol>
+            {% else %}
+                <p class="subtitle">{% translate "No status changes recorded yet." %}</p>
+            {% endif %}
+        </section>
+    </div>
+</div>
+{% endblock %}

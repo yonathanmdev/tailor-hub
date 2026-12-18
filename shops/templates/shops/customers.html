@@ -1,0 +1,43 @@
+{% extends "shops/base.html" %}
+{% load i18n %}
+{% block title %}{% if choosing %}{% translate "Choose a customer" %}{% else %}{% translate "Customers" %}{% endif %}{% endblock %}
+{% block content %}
+{% if choosing %}
+    <a class="back-link" href="{% url 'order_list' %}">{% include "shops/icon.html" with name="back" %}{% translate "Orders" %}</a>
+{% endif %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">{{ user.shop.name }}{% if not user.is_owner %} · {{ user.branch.name }}{% endif %}</p>
+        <h1>{% if choosing %}{% translate "Choose a customer" %}{% else %}{% translate "Customers" %}{% endif %}</h1>
+    </div>
+    <a class="button primary" href="{% url 'customer_add' %}">{% include "shops/icon.html" with name="plus" %}{% translate "Add customer" %}</a>
+</div>
+<section class="card directory">
+    {% include "shops/directory_tools.html" %}
+    {% for customer in page %}
+        <a class="row customer-row" href="{% if choosing %}{% url 'order_add' customer.pk %}{% else %}{% url 'customer_detail' customer.pk %}{% endif %}">
+            <span class="avatar">{{ customer.full_name|first|upper }}</span>
+            <span class="row-text">
+                <strong>{{ customer.full_name }}</strong>
+                {% if customer.phone %}<small>{{ customer.phone }}</small>{% endif %}
+            </span>
+            {% if user.is_owner %}<span class="branch-label">{% include "shops/icon.html" with name="branch" %}{{ customer.branch.name }}</span>{% endif %}
+            {% include "shops/icon.html" with name="arrow" %}
+        </a>
+    {% empty %}
+        <div class="empty-directory">
+            <span class="avatar location">{% include "shops/icon.html" with name="contacts" %}</span>
+            {% if q or branch_id %}
+                <h2>{% translate "No matching customers" %}</h2>
+                <p>{% translate "Try another name or phone number, or clear the filters." %}</p>
+            {% elif archived %}
+                <h2>{% translate "No archived customers" %}</h2>
+            {% else %}
+                <h2>{% translate "No customers yet" %}</h2>
+                <a href="{% url 'customer_add' %}">{% translate "Add your first customer" %} {% include "shops/icon.html" with name="arrow" %}</a>
+            {% endif %}
+        </div>
+    {% endfor %}
+</section>
+{% include "shops/pagination.html" %}
+{% endblock %}

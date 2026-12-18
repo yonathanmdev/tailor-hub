@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 320" width="500" height="320" fill="none" stroke="#152f2c" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 1-1M0 4 4 0M3 5 5 3" stroke-width=".8"/>
+    </pattern>
+    <pattern id="silk" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M-1 3 5 1" stroke="#f6efde" stroke-width=".8"/>
+    </pattern>
+    <pattern id="grain" width="26" height="4" patternUnits="userSpaceOnUse">
+      <path d="M1 1h15m4 2h5M3 3h6" stroke-width=".75"/>
+    </pattern>
+    <g id="reel" stroke-width="1.6">
+      <path d="M-13 0h26v34h-26z" fill="currentColor"/>
+      <path d="M-13 0h26v34h-26z" fill="url(#silk)"/>
+      <path d="M-13 28 13 20m-26 0 26-9m-26 6 26-7m-26-1 26-5M7 0v34" stroke-width=".85" opacity=".7"/>
+      <path fill="#f6efde" d="M-15-1Q0-5 15-1v4q-15 4-30 0zM-15 31q15 4 30 0v5q-15 4-30 0z"/>
+      <path d="M-14 0q14 3 28 0M7 2v2m3-3v3m2 29v3m-3-3v3M0-2h3" stroke-width="1"/>
+    </g>
+    <g id="spokes" stroke-width="6.5">
+      <path d="M0-57V57M-57 0H57M-40-40l80 80M-40 40l80-80"/>
+      <path d="M-1-57V57M-57-1H57M-41-39l80 80M-41 39l80-80" stroke="#769083" stroke-width="1.5"/>
+    </g>
+    <g id="leaf" stroke="#d4ad70">
+      <path d="M0 0q9-8 18-3C31 3 41-1 37-6c-2-2-5 0-3 2M7-4q5-9 18-5M12-4Q22-2 29 4"/>
+      <path d="M10-4q8-5 17 1-6 2-17-1M19-9q6-3 11 1-5 3-11-1M25 1q7 0 10 4-5 1-10-4" fill="#d4ad70" stroke-width=".5"/>
+    </g>
+    <g id="pin" stroke-width="1.4">
+      <path d="M-.5 0v-35" stroke="#f6efde" stroke-width="2.5"/>
+      <path d="M0 0v-35"/>
+      <circle cy="-35" r="3.3" fill="currentColor"/>
+      <circle cx="-1" cy="-36" r=".85" fill="#f6efde" stroke="none"/>
+    </g>
+  </defs>
+
+  <!-- Table and cast shadow -->
+  <path fill="url(#grain)" stroke="none" d="M22 276q18-14 62-20l337-8 61 21-26 18-156-3-80-11-104 16z"/>
+  <path d="M11 261h119m291 0h66M4 265h11m7 0h48m364 1h43M19 284h47m64-2h35m5-1h17m101 1h41m109 6h38M61 291h19m135-17h47m-24 3h62m165-4h20" opacity=".65"/>
+
+  <!-- Walnut plinth and bed -->
+  <g stroke-width="2">
+    <path fill="#152f2c" d="M62 246h342v13l-4 7H69l-7-7z"/>
+    <path fill="#bc703d" d="M58 241h354v17l-5 4H64l-6-4z"/>
+    <path fill="url(#grain)" stroke="none" d="M60 245h350v16H60z"/>
+    <path d="M61 247h348m-348 8h348" stroke-width="1.3"/>
+    <path d="M60 244h349M62 257h342" stroke="#f0ce95" stroke-width="1.6"/>
+    <path fill="#e9dbbc" d="m59 238 31-23h293l28 23q4 5-4 5H63q-8 0-4-5z"/>
+    <path fill="#152f2c" d="m74 239 25-21h278l21 21z"/>
+    <path d="m85 237 18-17h269l18 17z" stroke="#d4ad70" stroke-width="1.2"/>
+    <path d="M180 224h167l14 9H178" stroke="#6c8a78" stroke-width="1.3"/>
+    <path d="M199 229h44m17 0h38m-99-2h59m42 6h19" stroke="#6c8a78" stroke-width=".8"/>
+    <path fill="#e9dbbc" d="M104 222h66l-4 12H91z"/>
+  </g>
+
+  <!-- Flywheel, handle, and drive belt -->
+  <g transform="translate(396 123) skewY(-5)">
+    <g transform="scale(.68 1)">
+      <use xlink:href="#spokes"/>
+      <ellipse rx="64" ry="64" stroke-width="15"/>
+      <circle r="67" stroke="#e9dbbc" stroke-width="2"/>
+      <circle r="60" stroke="#769083" stroke-width="1.5"/>
+      <circle r="62" stroke="#769083"/>
+    </g>
+    <path d="M2-71h11a48 71 0 0 1 0 142H2A48 71 0 0 0 2-71z" fill="#30564b" stroke-width="2.5"/>
+    <path d="M11-69a47 69 0 0 1 0 138" stroke="#e9dbbc" stroke-width="2"/>
+    <path d="M7-70a48 70 0 0 1 0 140" stroke-width="3"/>
+    <path d="m54 3-6 113" stroke="#152f2c" stroke-width="4"/>
+    <path d="m54 3-6 113" stroke="#bc703d" stroke-width="2"/>
+    <path fill="#152f2c" d="M-36-15H4a12 15 0 1 1 0 30h-40z"/>
+    <ellipse cx="5" rx="10" ry="14" fill="#30564b" stroke="#e9dbbc" stroke-width="1.6"/>
+    <ellipse cx="7" rx="6" ry="10" fill="#152f2c" stroke="#e9dbbc"/>
+    <path d="M33-44h19v8H33q-4-4 0-8" fill="#e9dbbc" stroke-width="2"/>
+    <path d="M44-46q8 2 14 0c16-6 16 18 0 12q-6-2-14 0-4-6 0-12z" fill="#bc703d" stroke-width="2"/>
+    <path d="M46-43h13l7-1" stroke="#f6efde" stroke-width="1.6"/>
+  </g>
+
+  <!-- Thread stand, thread guide, and presser foot -->
+  <path d="M298 9v72m-16-9h32M122 51V39m-5 0h10M140 53V35m-5 0h10" stroke-width="3"/>
+  <use xlink:href="#reel" transform="translate(298 22) scale(1.12)" color="#bc703d"/>
+  <path d="M282 33Q198 48 144 41l-23 13-13 54" stroke="#bc703d" stroke-width="1.6"/>
+  <g stroke-width="1.9">
+    <path d="M108 143h12v45h-12zM130 158h9v47h-9z" fill="#e9dbbc"/>
+    <path d="M116 164v22m20-19v33M105 189h18v9h-18zM128 205h12v17h-12z" fill="#30564b"/>
+    <path fill="#e9dbbc" d="M111 198h6v8h-6zm12-8h5v6h-5zm2 30h14v7h-32l-4-5 8 1h12z"/>
+    <path d="M114 207v19"/>
+    <path d="M92 164h10v28l-8 5h-5l7-8v-21h-4z" fill="#bc703d"/>
+  </g>
+
+  <!-- Cast-iron body -->
+  <path d="M97 65q-4-10 5-12l7-1 3-6h30l3 6c22 1 25 23 77 25l44 1q17 0 26-7c21-15 62-7 75 15h7v42h-8c-18 24-15 59 1 77l11 9v12H253v-9l13-9c21-17 23-47 14-68-12-26-91-29-115-1-10 11-10 23-11 35H98l-3-12z" fill="#152f2c" stroke-width="2.5"/>
+  <path fill="#30564b" stroke="none" d="M118 57c54-6 36 23 111 25h44c22-1 26-17 53-13 23 3 33 14 36 22-16-13-39-19-59-9-18 9-34 12-69 10-74-2-58-28-116-27zM300 133q7 46-16 74l-12 5h36c14-33 8-70-8-79zM358 130q-20 45 5 79h-11c-17-32-13-68 6-79zM158 103q32 6 92 13c-44-4-75-2-92 21z"/>
+  <path d="M122 58c45-4 41 24 104 24h39c25 2 34-19 61-13 20 3 32 12 35 20M178 76q17 11 62 11m10 0h16m29 50c15 30-2 63-13 70m9-4q8-11 11-26m41-13q1 27 15 43" stroke="#749180" stroke-width="1.5"/>
+  <path d="M153 61c34 33 92 31 118 30 23 0 39-26 72-6M163 131c20-23 77-23 104-12 34 14 29 72 7 88m77 0c-13-14-17-56-2-81M275 211h84m-91 4h97" stroke="#d4ad70" stroke-width="1.4"/>
+  <path d="M253 220h123m-113 3h107m-99-4 4-3m12 3 4-3m11 3 4-3m11 3 4-3m11 3 4-3m11 3 4-3" stroke="#719081"/>
+  <g stroke="#d4ad70">
+    <use xlink:href="#leaf" x="236" y="103"/>
+    <use xlink:href="#leaf" transform="translate(221 103) scale(-1 1)"/>
+    <path d="m218 102 10-6 10 6-10 6z" fill="#d4ad70"/>
+    <circle cx="228" cy="102" r="2.8" fill="#152f2c"/>
+    <ellipse cx="317" cy="112" rx="22" ry="24" stroke-width="1.6"/>
+    <ellipse cx="317" cy="112" rx="19" ry="21"/>
+    <path d="M317 93q1 16 17 19-16 3-17 19-1-16-17-19 16-3 17-19z" fill="#d4ad70"/>
+    <circle cx="317" cy="112" r="4" fill="#152f2c"/>
+    <use xlink:href="#leaf" transform="translate(318 143) rotate(112)"/>
+    <use xlink:href="#leaf" transform="translate(318 143) scale(-1 1) rotate(112)"/>
+    <path d="M317 154v45m-9-18 9 13 9-13m-26 19q8-1 17 5 9-6 20-5"/>
+    <path d="M317 161q-6 6 0 17 6-11 0-17z" fill="#d4ad70"/>
+  </g>
+
+  <!-- Face plate and tension regulator -->
+  <g stroke-width="1.8">
+    <path d="M100 60h35l-4 106H95V68z" fill="#e9dbbc"/>
+    <path d="M100 60h11l-4 106H95V68z" fill="url(#weave)"/>
+    <path d="m106 68-3 73m27-75-5 90m-15-13v17" stroke-width="1"/>
+    <path d="M94 56h43v5H94zm-1 101h42v8H93zm4 9h55v7H97z" fill="#30564b"/>
+    <path d="M96 159h34m-31 9h50M97 58h35M139 68l-3 79m7-75-3 71m13-64-4 55" stroke="#d4ad70" stroke-width="1.2"/>
+    <path d="M131 86q-7 0-7-6V66l-6-13h-6l6 17v18q0 7 11 7z" fill="#f6efde"/>
+    <circle cx="118" cy="113" r="16" fill="#30564b"/>
+    <circle cx="116" cy="113" r="13" fill="#e9dbbc"/>
+    <circle cx="114" cy="113" r="9" fill="#bc703d"/>
+    <circle cx="111" cy="113" r="5" fill="#e9dbbc"/>
+    <path d="m108 116 6-6"/>
+    <circle cx="119" cy="144" r="4" fill="#f6efde"/>
+    <path d="m116 145 6-2"/>
+    <path d="M117 53 102 111q0 16 21 15l-5 16-13 65 9 15" stroke="#bc703d" stroke-width="1.25"/>
+    <path d="M356 96h25v24h-25z" fill="#30564b"/>
+    <path d="M363 97v22m5-22v22m5-22v22" stroke="#e9dbbc" stroke-width="1.2"/>
+    <circle cx="355" cy="108" r="12" fill="#e9dbbc"/>
+    <circle cx="355" cy="108" r="8.5" fill="#30564b"/>
+    <path d="m351 112 8-8" stroke="#f6efde"/>
+  </g>
+
+  <!-- Folded cloth falling from the foot -->
+  <g stroke-width="1.9">
+    <path fill="#30564b" d="M104 225h35c19 5 22 16 28 30 9 23 39 18 53 33-43-13-50 15-81 11-32-4-50-25-98-23l-28 1c14-9 13-25 28-34 18-12 27-21 63-18z"/>
+    <path fill="#73917e" stroke="none" d="M44 242c26-19 42-16 72-16-26 6-46 6-63 20-14 12-12 20-26 25 7-10 9-23 17-29zM131 227c26 5 20 45 60 52-45 0-33-26-60-52zM55 271c22-8 18-36 58-40-36 10-27 36-42 42zM120 233c-18 7-27 19-39 41l14 5c-3-19 9-35 25-46zM125 242c2 29-16 45 25 50-25-10-13-34-25-50z"/>
+    <path fill="url(#weave)" stroke="none" d="M13 277c19-10 11-29 46-42-30 19-18 30-46 42zm34-2c24-10 28-42 60-42-32 6-22 31-47 43zm46 6c-3-23 16-34 24-45-17 23 1 37-5 51zm34-35q11 32 34 46-25 4-32-17z"/>
+    <path d="M42 272c25-4 21-35 64-40m7 4c-20 14-30 36-25 41m-31-41q11-4 20-5m39 18q-9 21-5 31m11-52c29 5 19 58 75 53" stroke-width="1.15"/>
+    <path d="M24 269c30-5 58 0 95 16 42 18 54-15 89-3" stroke="#e9dbbc" stroke-width="1.3" stroke-dasharray="3 3"/>
+    <path d="M20 273c32-6 62 2 96 17 42 18 52-16 94-5" stroke="#d4ad70" stroke-width="1.5"/>
+  </g>
+
+  <!-- Spools, loose thread, and a pin cushion -->
+  <use xlink:href="#reel" transform="translate(447 217) scale(1.4)" color="#30564b"/>
+  <use xlink:href="#reel" transform="translate(420 241) rotate(-8)" color="#bc703d"/>
+  <path d="M439 259c13 22 46-1 49 12 3 16-51 21-82 13s-101-5-115 0c-49 19 80 36 62 11-14-18-83 21-123 4-21-9 11-21 18-11 6 9-33 14-45 12" stroke="#bc703d" stroke-width="1.6"/>
+  <use xlink:href="#pin" transform="translate(349 253) rotate(-52) scale(1.1)" color="#bc703d"/>
+  <use xlink:href="#pin" transform="translate(355 252) rotate(-18) scale(1.23)" color="#30564b"/>
+  <use xlink:href="#pin" transform="translate(359 255) rotate(13)" color="#bc703d"/>
+  <use xlink:href="#pin" transform="translate(379 255) rotate(39) scale(1.3)" color="#e9dbbc"/>
+  <use xlink:href="#pin" transform="translate(386 253) rotate(60) scale(.96)" color="#30564b"/>
+  <path fill="#bc703d" stroke-width="2" d="M358 245c-18-4-42 9-39 23 3 12 20 18 42 15 24 5 45-2 46-19-1-11-11-20-28-18-6-4-14-5-21-1z"/>
+  <path fill="url(#weave)" stroke="none" d="M319 264q15 14 35 10c10 6 46-3 51-18q8 32-44 27c-22 3-42-6-42-19z"/>
+  <path d="M357 245q-41 13-18 35m18-35q-11 29 4 38m13-39q24 19 4 40m4-37q28 12 10 34" stroke-width="1.4"/>
+  <path d="M326 256q6-7 16-7m-1 7 7-5m11 5q4-5 12-5m-13 9 4-3m28-6 7 6" stroke="#f6efde" stroke-width="1.6"/>
+</svg>
