@@ -25,7 +25,6 @@ def sources(mysql):
         yield HERE / name, name
     if mysql:
         yield HERE / "release_hook.py", "config/release_hook.py"
-        yield HERE / "hosted_qwen.py", "config/hosted_qwen.py"
         driver = "pymysql-1.2.4-py3-none-any.whl"
         yield HERE / driver, f"wheels/{driver}"
         yield HERE / "cpanel_mysql.py", "config/cpanel_mysql.py"

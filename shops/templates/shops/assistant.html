@@ -10,7 +10,7 @@
         <a href="{% url 'dashboard' %}" aria-label="{% if am %}ወደ ዋና ገጽ{% else %}Back to overview{% endif %}">×</a>
     </header>
     <div class="th-controls">
-        <span>{% if model_ready %}● {% if am %}የአካባቢ Qwen{% else %}Local Qwen{% endif %}{% else %}{% if am %}የሱቅ ሪፖርቶች{% else %}Shop reports{% endif %}{% endif %}</span>
+        <span>{% if model_ready %}● {% if hosted_qwen %}Qwen 3.5{% elif am %}የአካባቢ Qwen{% else %}Local Qwen{% endif %}{% else %}{% if am %}የሱቅ ሪፖርቶች{% else %}Shop reports{% endif %}{% endif %}</span>
         {% if user.is_owner %}
             <select name="branch" form="th-form" id="th-branch" aria-label="{% translate 'Branch' %}">
                 <option value="">{% translate "All branches" %}</option>

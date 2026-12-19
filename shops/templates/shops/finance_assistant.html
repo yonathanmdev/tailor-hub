@@ -43,7 +43,9 @@
                 <button class="button primary">{% translate "Ask" %}{% include "shops/icon.html" with name="arrow" %}</button>
             </div>
             <small>
-                {% if llm_installed %}
+                {% if llm_installed and hosted_qwen %}
+                    {% if LANGUAGE_CODE == "am" %}የተለመዱ ጥያቄዎች ወዲያው ይመለሳሉ። ሌሎችን ለመረዳት ሲያስፈልግ MEKES በደቂቃ አንድ ጊዜ Qwen 3.5ን ይጠቀማል።{% else %}Common questions use instant reports. For other wording, MEKES can use Qwen 3.5 once per minute across all shops.{% endif %}
+                {% elif llm_installed %}
                     {% translate "Local AI" %} · Qwen3.5 · {% translate "English, Amharic or Amharic in Latin letters" %}
                 {% else %}
                     {% if LANGUAGE_CODE == "am" %}የገቢ፣ የቀብድ ወይም የቀሪ ክፍያ ጥያቄ ያስገቡ።{% else %}Ask about payments, deposits or balances in English or Amharic.{% endif %}
@@ -65,7 +67,7 @@
         <section id="reply" aria-label="{{ answer.label }}">
             <h2>{% include "shops/icon.html" with name="chat" %}{{ question }}</h2>
             <p class="answer-scope">
-                {% if used_llm %}Qwen3.5 · {% elif used_llm == False %}{% translate "Basic mode" %} · {% endif %}
+                {% if used_llm %}Qwen 3.5 · {% elif used_llm == False and not hosted_qwen %}{% translate "Basic mode" %} · {% endif %}
                 {% if branch %}{{ branch.name }}{% else %}{% translate "All branches" %}{% endif %} ·
                 {% if answer.basis == "pickups" %}{% translate "Delivered on" %} ·
                 {% elif answer.basis == "orders" and answer.intent != "summary" %}{% translate "Order date" %} ·
@@ -131,7 +133,7 @@
         {% if not answer or answer.basis == "payments" or answer.intent == "deposits" %}
             <p>{% translate "Deposits count on the order date. The remaining payment counts when the order is marked as delivered." %}</p>
         {% endif %}
-        <p>{% include "shops/icon.html" with name="lock" %}{% translate "Works offline. Your questions stay in MEKES." %}</p>
+        <p>{% include "shops/icon.html" with name="lock" %}{% if hosted_qwen %}{% if LANGUAGE_CODE == "am" %}ጥያቄዎ በMEKES አገልጋይ ላይ ይተነተናል።{% else %}Your question is processed on the MEKES server.{% endif %}{% else %}{% translate "Works offline. Your questions stay in MEKES." %}{% endif %}</p>
     </div>
 </div>
 {% endblock %}

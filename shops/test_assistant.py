@@ -32,6 +32,17 @@ class ShopAssistantTests(TestCase):
     def ask(self, text, **fields):
         return self.client.post(self.url, {"question": text, **fields}, HTTP_X_ASSISTANT="reply")
 
+    @override_settings(HOSTED_QWEN=True)
+    def test_hosted_model_status_and_instant_reports(self):
+        with patch("shops.finance_llm.installed", return_value=True), patch("shops.finance_llm.predict") as model:
+            for url in (self.url, reverse("finance_assistant")):
+                page = self.client.get(url)
+                self.assertContains(page, "Qwen 3.5")
+                self.assertNotContains(page, "Works offline")
+                page = self.client.post(url, {"question": "ዛሬ ስንት ብር ሠራሁ?"})
+                self.assertContains(page, "120.00")
+            model.assert_not_called()
+
     def test_amharic_payment_label_in_both_assistants(self):
         self.client.post(reverse("set_language"), {"language": "am"})
         for question in ("ዛሬ ስንት ብር ሠራሁ?", "zare sint birr serahu", "ዛሬ የተከፈለ ገንዘብ"):

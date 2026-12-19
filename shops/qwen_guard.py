@@ -12,7 +12,8 @@ def inference_slot(folder):
     with (folder / "last-start").open("a+b") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         now = time.time()
-        if os.fstat(lock.fileno()).st_size and now - os.fstat(lock.fileno()).st_mtime < 60:
+        stat = os.fstat(lock.fileno())
+        if stat.st_size and now - stat.st_mtime < 60:
             raise BlockingIOError("Local model cooling down")
         lock.truncate(0)
         lock.write(b"1")
