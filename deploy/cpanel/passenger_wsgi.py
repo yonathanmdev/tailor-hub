@@ -18,6 +18,9 @@ host_file = root / ".cpanel-host"
 if not host_file.is_file():
     raise RuntimeError("Run python cpanel_setup.py in the application directory first.")
 os.environ["TAILOR_HOST"] = host_file.read_text(encoding="ascii").strip()
+if os.environ["TAILOR_HOST"] == "tailorhub.ltbdev.com":
+    # The original installation keeps its host file across releases.
+    os.environ["TAILOR_HOST"] = "mekes.ltbdev.com"
 os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings"
 os.environ["DJANGO_DEBUG"] = "0"
 os.environ["DJANGO_HTTPS"] = "1"
