@@ -501,6 +501,40 @@ msgstr "የተፈቀደውን የተጠቃሚ ብዛት ሞልተዋል። የ�
 msgid "Your subscription has expired. Contact the administrator to renew it."
 msgstr "የደንበኝነት ጊዜዎ አልቋል። ለማደስ አስተዳዳሪውን ያነጋግሩ።"
 
+msgid "Try the demo"
+msgstr "ያለ ምዝገባ ይሞክሩ"
+
+msgid "Start a 14-day free trial"
+msgstr "ለ14 ቀናት በነፃ ይጀምሩ"
+
+msgid "Start my free trial"
+msgstr "የነፃ ሙከራዬን ልጀምር"
+
+#, python-format
+msgid "Free trial · %(days)s days left"
+msgstr "ነፃ ሙከራ · %(days)s ቀናት ቀርተዋል"
+
+msgid "Your free trial ends today"
+msgstr "የነፃ ሙከራ ጊዜዎ ዛሬ ያበቃል"
+
+msgid "Your free trial has ended. Your shop records are saved."
+msgstr "የነፃ ሙከራ ጊዜዎ አልቋል። የሱቅዎ መረጃ ተጠብቆ ይቆያል።"
+
+msgid "Request a subscription"
+msgstr "የደንበኝነት ጥያቄ ያቅርቡ"
+
+msgid "Shop phone number"
+msgstr "የሱቁ ስልክ ቁጥር"
+
+msgid "Send request"
+msgstr "ጥያቄውን ይላኩ"
+
+msgid "Subscription requested"
+msgstr "የደንበኝነት ጥያቄዎ ተልኳል"
+
+msgid "Subscription requested. The administrator can now contact you by phone."
+msgstr "የደንበኝነት ጥያቄዎ ተልኳል። አስተዳዳሪው በስልክ ሊያገኝዎት ይችላል።"
+
 msgid "This computer needs a valid MEKES license."
 msgstr "ይህ ኮምፒውተር የሚሰራ የMEKES ፈቃድ ያስፈልገዋል።"
 

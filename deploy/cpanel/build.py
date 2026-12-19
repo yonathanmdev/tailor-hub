@@ -8,7 +8,7 @@ ROOT = HERE.parents[1]
 MODULES = {
     "config": "__init__ edition middleware settings urls wsgi",
     "shops": (
-        "__init__ activation admin apps assistant backends delivery ethiopian finance finance_assistant finance_llm "
+        "__init__ activation admin apps assistant backends delivery demo ethiopian finance finance_assistant finance_llm "
         "forms issuer licensing qwen_guard "
         "limits models order_filters recovery recovery_views schedule size_charts tracking_dashboard urls views"
     ),

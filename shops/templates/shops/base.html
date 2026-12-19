@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#17483d">
     <title>{% block title %}{{ title }}{% endblock %} · MEKES</title>
     <link rel="icon" href="{% static 'shops/mark.svg' %}">
-    <link rel="stylesheet" href="{% static 'shops/style.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'shops/style.css' %}?v=4">
     <link rel="stylesheet" href="{% static 'shops/calendar.css' %}">
     <link rel="stylesheet" href="{% static 'shops/order_status.css' %}">
     {% include "shops/loading.html" %}
@@ -64,6 +64,9 @@
         </div>
     </header>
     <main class="wrap content">
+        {% if user.is_owner and user.shop.is_trial %}
+            {% include "shops/trial_notice.html" with shop=user.shop days=user.shop.trial_days_remaining %}
+        {% endif %}
         {% for message in messages %}
             <p role="status" class="notice {{ message.tags }}">{% if message.tags != 'error' %}{% include "shops/icon.html" with name="check" %}{% endif %}{{ message }}</p>
         {% endfor %}

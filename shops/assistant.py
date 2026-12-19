@@ -261,8 +261,8 @@ def chat(request):
             ctx["error"] = error.message
     policy = AssistantPolicy.objects.filter(shop=user.shop).first() or AssistantPolicy()
     used = policy.used if policy.usage_date == timezone.localdate() else 0
-    ctx["remaining"] = max(0, policy.daily_limit - used)
-    ctx["limit"] = policy.daily_limit
+    ctx["limit"] = policy.limit_for(user.shop)
+    ctx["remaining"] = max(0, ctx["limit"] - used)
     partial = request.method == "POST" and request.headers.get("X-Assistant") == "reply"
     response = render(request, "shops/assistant_reply.html" if partial else "shops/assistant.html", ctx)
     if partial:

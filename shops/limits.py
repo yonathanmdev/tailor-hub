@@ -13,10 +13,13 @@ PLANS = {
     "premium": (10, 30),
     "enterprise": (None, None),
 }
+TRIAL_DAYS = 14
+TRIAL_QUESTIONS = 20
 
 BRANCH_FULL = _("Branch limit reached. Contact the administrator to increase your limit.")
 USER_FULL = _("Active user limit reached. Deactivate a team member or request a higher limit.")
 EXPIRED = _("Your subscription has expired. Contact the administrator to renew it.")
+TRIAL_EXPIRED = _("Your free trial has ended. Your shop records are saved.")
 LICENSE_REQUIRED = _("This computer needs a valid MEKES license.")
 
 
@@ -30,7 +33,12 @@ def verify_device_file(data):
 
 def subscription_error(shop):
     """A signed license is mandatory in the installed Windows edition."""
-    if shop.expires_on and shop.expires_on < timezone.localdate():
+    if shop.is_trial:
+        if not shop.trial_days_remaining:
+            return TRIAL_EXPIRED
+        if settings.CUSTOMER_MODE:
+            return LICENSE_REQUIRED
+    elif shop.expires_on and shop.expires_on < timezone.localdate():
         return EXPIRED
     if settings.CUSTOMER_MODE:
         try:

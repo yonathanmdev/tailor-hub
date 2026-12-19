@@ -1,3 +1,4 @@
+from datetime import timedelta
 from decimal import Decimal, ROUND_HALF_UP
 from itertools import zip_longest
 
@@ -7,10 +8,12 @@ from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.core.cache import cache
 from django.db import transaction
 from django.db.models import Q
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from .ethiopian import EthiopianDateField, EthiopianDateInput, format_date
-from .models import Branch, Customer, Measurement, Order, Shop, User
+from .limits import TRIAL_DAYS
+from .models import Branch, Customer, Measurement, Order, Shop, User, phone_digits, phone_number
 
 
 class SignInForm(AuthenticationForm):
@@ -24,6 +27,9 @@ class SignInForm(AuthenticationForm):
         self.fields["password"].widget.attrs["placeholder"] = _("Enter your password")
 
     def clean(self):
+        shop_login = self.request.resolver_match and self.request.resolver_match.view_name == "login"
+        if shop_login:
+            self.request.session.pop("trial_request", None)
         key = f"sign-in:{self.request.META.get('REMOTE_ADDR', 'local')}"
         if cache.get(key, 0) >= 8:
             raise forms.ValidationError(_("Too many attempts. Please wait a minute and try again."))
@@ -32,6 +38,14 @@ class SignInForm(AuthenticationForm):
         except forms.ValidationError:
             # Only a correct password can reveal a shop's registration status.
             if getattr(self.request, "subscription_error", None):
+                owner = getattr(self.request, "expired_trial_owner", None)
+                if owner and shop_login and not owner.shop.upgrade_requested_at:
+                    # A short-lived permission to request a subscription, never a shop login.
+                    self.request.session.cycle_key()
+                    self.request.session["trial_request"] = {
+                        "owner": str(owner.pk), "shop": str(owner.shop.pk), "auth": owner.get_session_auth_hash(),
+                        "until": int(timezone.now().timestamp()) + 600,
+                    }
                 raise forms.ValidationError(self.request.subscription_error)
             status = getattr(self.request, "blocked_shop_status", None)
             if status:
@@ -61,9 +75,14 @@ class RegistrationForm(UserCreationForm):
         self.fields["shop_name"].widget.attrs["autofocus"] = True
 
     @transaction.atomic
-    def register(self, *, status=Shop.Status.PENDING):
+    def register(self, *, status=Shop.Status.PENDING, free_trial=False):
         owner = self.save(commit=False)  # Hash the password before taking SQLite's write lock.
-        shop = Shop.objects.create(name=self.cleaned_data["shop_name"], status=status)
+        # expires_on is inclusive. The day the trial starts is day one.
+        shop = Shop.objects.create(
+            name=self.cleaned_data["shop_name"], status=Shop.Status.ACTIVE if free_trial else status,
+            is_trial=free_trial,
+            expires_on=timezone.localdate() + timedelta(days=TRIAL_DAYS - 1) if free_trial else None,
+        )
         branch = Branch.objects.create(shop=shop, name=self.cleaned_data["branch_name"])
         owner.branch = branch
         owner.is_owner = True
@@ -71,11 +90,26 @@ class RegistrationForm(UserCreationForm):
         return owner
 
 
+def validate_contact_number(value):
+    if len(phone_digits(value)) < 7:
+        raise forms.ValidationError(_("Enter a phone number, for example 0911 234 567."))
+
+
+class SubscriptionRequestForm(forms.Form):
+    phone = forms.CharField(
+        label=_("Shop phone number"), max_length=24, validators=[phone_number, validate_contact_number],
+        widget=forms.TextInput(attrs={"type": "tel", "autocomplete": "tel", "placeholder": "0911 234 567"}),
+    )
+
+
 class ShopForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if settings.CUSTOMER_MODE:
             self.fields["name"].disabled = True  # The issuer signs the shop name.
+        if self.instance.upgrade_requested_at:
+            self.fields["phone"].required = True
+            self.fields["phone"].validators.append(validate_contact_number)
 
     class Meta:
         model = Shop

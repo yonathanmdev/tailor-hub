@@ -29,6 +29,7 @@ class LicenseError(ValueError):
             "wrong_device": "This license is for another computer.",
             "device_unavailable": "Could not read a stable device identifier.",
             "inactive": "Only active shops can receive a license.",
+            "hosted_trial": "Free trials run online. Upgrade the shop before issuing an offline license.",
             "key_unavailable": "The signing key is unavailable or does not match the public key.",
         }[code])
 

@@ -4,9 +4,10 @@ from uuid import UUID
 
 from django.conf import settings
 from django.contrib import messages
-from django.contrib.auth import update_session_auth_hash
+from django.contrib.auth import login, update_session_auth_hash
 from django.contrib.auth.decorators import login_not_required
 from django.contrib.auth.forms import PasswordChangeForm, SetPasswordForm
+from django.core.cache import cache
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
@@ -25,9 +26,10 @@ from .finance import PERIODS, filter_by_state, finance_summary, ledger_orders, p
 from .finance_assistant import SUGGESTIONS, answer_question, interpret_question, question_branch
 from .forms import (
     BranchForm, CustomerForm, MeasurementForm, MemberForm, NewMemberForm,
-    OrderForm, OrderProgressForm, ProfileForm, RegistrationForm, ShopForm,
+    OrderForm, OrderProgressForm, ProfileForm, RegistrationForm, ShopForm, SubscriptionRequestForm,
 )
-from .models import AssistantPolicy, Branch, Customer, Measurement, Order, User, phone_digits
+from .limits import TRIAL_DAYS, TRIAL_QUESTIONS
+from .models import AssistantPolicy, Branch, Customer, Measurement, Order, Shop, User, phone_digits
 from .order_filters import filter_orders
 from .tracking_dashboard import tracking_summary
 
@@ -69,18 +71,74 @@ def customers_for(user):
 
 @login_not_required
 @sensitive_post_parameters()
-def register(request):
+@require_http_methods(["GET", "HEAD", "POST"])
+def register(request, free_trial=False):
+    if settings.CUSTOMER_MODE:
+        raise Http404
     if request.user.is_authenticated:
         return redirect("dashboard")
-    form = RegistrationForm(request.POST if request.method == "POST" else None)
+    throttled = False
+    if free_trial and request.method == "POST":
+        key = f"trial-registration:{request.META.get('REMOTE_ADDR', 'local')}"
+        try:
+            attempts = 1 if cache.add(key, 1, timeout=60) else cache.incr(key)
+        except ValueError:
+            attempts = 1
+        throttled = attempts > 8
+    form = RegistrationForm(request.POST if request.method == "POST" and not throttled else None)
     if form.is_valid():
         try:
-            form.register()
+            owner = form.register(free_trial=free_trial)
         except IntegrityError:  # Another registration may have claimed the username.
             form.add_error("username", _("That username is taken. Try another one."))
         else:
+            if free_trial:
+                login(request, owner)
+                return redirect("dashboard")
             return redirect("registration_pending")
-    return render(request, "shops/register.html", {"form": form})
+    return render(request, "shops/register.html", {
+        "form": form, "free_trial": free_trial, "trial_days": TRIAL_DAYS, "trial_questions": TRIAL_QUESTIONS,
+        "throttled": throttled,
+    }, status=429 if throttled else 200)
+
+
+@login_not_required
+@sensitive_post_parameters()
+@require_http_methods(["GET", "HEAD", "POST"])
+@transaction.atomic
+def subscription_request(request):
+    """Let an owner request activation, including just after an expired trial login."""
+    if settings.CUSTOMER_MODE:
+        raise Http404
+    if request.user.is_authenticated:
+        owner = request.user
+        if not owner.is_owner:
+            raise PermissionDenied
+    else:
+        grant = request.session.get("trial_request")
+        if not grant or grant["until"] <= timezone.now().timestamp():
+            return redirect("login")
+        owner = User.objects.select_related("branch").filter(
+            pk=grant["owner"], branch__shop_id=grant["shop"], is_owner=True, is_active=True,
+        ).first()
+        if not owner or owner.get_session_auth_hash() != grant["auth"]:
+            return redirect("login")
+
+    shop = get_object_or_404(
+        Shop.objects.select_for_update(), pk=owner.branch.shop_id, status=Shop.Status.ACTIVE, is_trial=True,
+    )
+    form = SubscriptionRequestForm(
+        request.POST if request.method == "POST" else None, initial={"phone": shop.phone},
+    )
+    if request.method == "POST" and (shop.upgrade_requested_at or form.is_valid()):
+        if not shop.upgrade_requested_at:
+            shop.phone = form.cleaned_data["phone"]
+            shop.upgrade_requested_at = timezone.now()
+            shop.save(update_fields=["phone", "upgrade_requested_at"])
+        request.session.pop("trial_request", None)
+        messages.success(request, _("Subscription requested. The administrator can now contact you by phone."))
+        return redirect("dashboard" if request.user.is_authenticated else "login")
+    return render(request, "shops/subscription_request.html", {"shop": shop, "form": form})
 
 
 @login_not_required
