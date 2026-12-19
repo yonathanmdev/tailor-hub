@@ -79,13 +79,7 @@
             {% else %}
                 <div class="card assistant-result">
                     <div class="answer-metric">
-                        <span>
-                            {% if answer.intent == "paid" and period == "today" %}
-                                {% translate "Payments received today" %}
-                            {% else %}
-                                {{ answer.label }}
-                            {% endif %}
-                        </span>
+                        <span>{{ answer.label }}</span>
                         {% if answer.intent == "unpriced" or answer.intent == "count" %}
                             <strong>{{ answer.value }}</strong>
                         {% elif not answer.count and answer.basis != "payments" and answer.intent != "deposits" %}

@@ -1,11 +1,12 @@
 from django.contrib.auth import SESSION_KEY
 from django.core.cache import cache
-from django.test import Client, TestCase
+from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
 from .models import Branch, Shop, User
 
 
+@override_settings(LANGUAGE_CODE="en")
 class ShopApprovalTests(TestCase):
     password = "Satin-roll-827!"
 

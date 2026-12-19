@@ -68,7 +68,7 @@ class AdminLicenseTests(SigningFixture):
         self.assertFalse(LogEntry.objects.exists())
 
 
-@override_settings(CUSTOMER_MODE=True, ROOT_URLCONF=__name__,
+@override_settings(CUSTOMER_MODE=True, ROOT_URLCONF=__name__, LANGUAGE_CODE="en",
                    PASSWORD_HASHERS=["django.contrib.auth.hashers.MD5PasswordHasher"])
 class ActivationTests(SigningFixture):
     account = dict(username="localuser", full_name="Owner", branch_name="Home",
@@ -180,7 +180,8 @@ class ActivationTests(SigningFixture):
     def test_first_use_requires_local_signed_license(self):
         self.assertRedirects(self.client.get("/login/"), "/license/")
         self.assertContains(self.client.get("/license/"), self.device)
-        self.assertContains(self.client.get("/license/", HTTP_ACCEPT_LANGUAGE="am"), "የፈቃድ ፋይል")
+        with self.settings(LANGUAGE_CODE="am"):
+            self.assertContains(self.client.get("/license/"), "የፈቃድ ፋይል")
         self.assertNotContains(self.client.get("/license/", REMOTE_ADDR="192.168.1.5"), self.device, status_code=403)
         for path in ("/admin/", "/register/"):
             self.assertEqual(self.client.get(path).status_code, 404)

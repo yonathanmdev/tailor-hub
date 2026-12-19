@@ -110,6 +110,7 @@ class PasswordResetTests(TestCase):
         self.verify_code()
         self.assertRedirects(stranger.post(self.confirm, self.passwords), self.start)
 
+    @override_settings(LANGUAGE_CODE="en")
     def test_eligibility_is_private_and_unverified_contacts_never_receive_codes(self):
         User.objects.create_superuser(
             username="admin", full_name="Admin", password=self.password, recovery_email="admin@example.com",
@@ -254,6 +255,7 @@ class PasswordResetTests(TestCase):
         self.queue.assert_not_called()
 
     @override_settings(EMAIL_HOST="", SMS_API_KEY="")
+    @override_settings(LANGUAGE_CODE="en")
     def test_unconfigured_installation_offers_help_without_attempting_delivery(self):
         self.assertContains(self.client.get(reverse("login")), self.start)
         self.assertContains(self.client.get(self.start), "Ask your shop owner")

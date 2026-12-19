@@ -47,7 +47,8 @@ class CalendarTests(SimpleTestCase):
     def test_timestamps_follow_addis_midnight_and_localized_month_names(self):
         instant = datetime(2023, 9, 11, 21, 0, tzinfo=tz.utc)
         self.assertEqual(input_date(instant), "01/01/2016")
-        self.assertEqual(format_date(instant), "Meskerem 1, 2016 E.C.")
+        with translation.override("en"):
+            self.assertEqual(format_date(instant), "Meskerem 1, 2016 E.C.")
         with translation.override("am"):
             self.assertEqual(format_date(instant), "መስከረም 1 ቀን 2016 ዓ.ም.")
             self.assertIn("ጳጉሜ 6", format_date(instant - timedelta(seconds=1)))
@@ -73,6 +74,7 @@ class OrderDateTests(TestCase):
         self.client.force_login(self.staff)
 
     def test_ethiopian_forms_gregorian_records_and_immutable_snapshot(self):
+        self.client.post(reverse("set_language"), {"language": "en"})
         for url in (self.measure, self.add):
             page = self.client.get(url)
             self.assertContains(page, f'value="{input_date(timezone.localdate())}"')
@@ -100,7 +102,8 @@ class OrderDateTests(TestCase):
             self.assertContains(form_page, f'value="{self.data[field]}"')
         self.assertContains(form_page, "Keep saved sizes · Pagume 5, 2015 E.C.")
         self.assertNotContains(form_page, "2023-09-10")
-        page = self.client.get(response.url, HTTP_ACCEPT_LANGUAGE="am")
+        self.client.post(reverse("set_language"), {"language": "am"})
+        page = self.client.get(response.url)
         self.assertContains(page, "ጳጉሜ 5 ቀን 2015 ዓ.ም.", count=2)
         self.assertContains(page, "መስከረም 1 ቀን 2016 ዓ.ም.")
 
@@ -111,10 +114,11 @@ class OrderDateTests(TestCase):
             ("en", "Fitting date", "Fitting time", "Pickup date"),
         ):
             with self.subTest(language=language), translation.override(language):
-                form = self.client.get(self.add, HTTP_ACCEPT_LANGUAGE=language)
+                self.client.post(reverse("set_language"), {"language": language})
+                form = self.client.get(self.add)
                 for field, label in (("appointment_on", fitting), ("appointment_time", clock), ("delivery_on", pickup)):
                     self.assertContains(form, f'<label for="id_{field}">{label} ')
-                page = self.client.get(detail, HTTP_ACCEPT_LANGUAGE=language)
+                page = self.client.get(detail)
                 for label, value in (
                     (fitting, f"{format_date(date(2023, 9, 11))} · 14:30"),
                     (pickup, format_date(date(2023, 9, 12))),
@@ -158,7 +162,8 @@ class OrderDateTests(TestCase):
             (input_date(too_old), "am", "እስከ 30 ቀን"),
             (too_old.isoformat(), "en", "at most 30 days"),
         ):
-            page = self.client.post(self.add, {**data, "appointment_on": raw}, HTTP_ACCEPT_LANGUAGE=language)
+            self.client.post(reverse("set_language"), {"language": language})
+            page = self.client.post(self.add, {**data, "appointment_on": raw})
             self.assertContains(page, message)
             self.assertIn(message, page.context["form"].errors["appointment_on"][0])
         self.assertFalse(self.customer.orders.exists())

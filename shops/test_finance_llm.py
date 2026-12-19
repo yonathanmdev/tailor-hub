@@ -103,7 +103,7 @@ class LocalModelViewTests(TestCase):
         complete.assert_called_once_with(question)
         self.assertTrue(response.context["used_llm"])
         self.assertEqual(response.context["answer"]["start"], timezone.localdate())
-        self.assertContains(response, "ዛሬ የገባ ገንዘብ")
+        self.assertContains(response, "ዛሬ የተከፈለ ገንዘብ")
         self.assertContains(response, "31.41")
         self.assertNotContains(response, "99.95")
         self.assertNotContains(response, "Private name")
@@ -113,6 +113,7 @@ class LocalModelViewTests(TestCase):
             self.assertEqual(response.context["branch"], second)
             self.assertContains(response, "31.41")
             self.assertNotContains(response, "99.95")
+            self.client.post(reverse("set_language"), {"language": "en"})
             conflict = self.client.post(reverse("finance_assistant"), {
                 "branch": main.pk, "question": "How much did I make in Piazza today?",
             })

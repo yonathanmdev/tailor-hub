@@ -49,7 +49,7 @@ EXAMPLES = {
         "income", "make", "made", "earn", "earned", "bring in", "collect", "receive", "total cash collected",
         "money got", "total income", "income earned", "payments received", "till intake",
         "deposits and final payments", "deposits and payments at pickup",
-        "የገባ ገንዘብ", "ቀብድ እና ቀሪ ክፍያ", "ቀብድና ቀሪ ክፍያ", "ቀብድና ቀሪ ክፍያ ገባ",
+        "የተከፈለ ገንዘብ", "የገባ ገንዘብ", "ቀብድ እና ቀሪ ክፍያ", "ቀብድና ቀሪ ክፍያ", "ቀብድና ቀሪ ክፍያ ገባ",
         "የተከፈለ", "የተከፈለው ገንዘብ", "ተከፈለ", "ተከፍሏል", "ገቢ", "ገቢው", "ገቢዬ", "ገቢያችን", "ገባ", "አገኘሁ", "ክፍያ",
         "ሰራሁ", "ገንዘብ ሰራሁ", "ገቢ ሰራሁ",
     ),
@@ -293,7 +293,8 @@ def answer_question(shop, branch_id, period, intent, today):
     if branch_id:
         query["branch"] = branch_id
     return {
-        "intent": intent, "label": LABELS[intent], "value": value, "totals": totals, "customers": customers,
+        "intent": intent, "value": value, "totals": totals, "customers": customers,
+        "label": _("Payments received today") if intent == "paid" and period == "today" else LABELS[intent],
         "basis": basis, "count": count, "unpriced": unpriced,
         "start": start, "end": end, "report_url": reverse("finance", query=query),
     }

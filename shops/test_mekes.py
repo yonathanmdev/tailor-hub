@@ -10,12 +10,16 @@ class PublicPageTests(TestCase):
         self.assertEqual(response.url, "https://mekes.ltbdev.com" + page)
         self.assertEqual(self.client.get(page, HTTP_HOST="mekes.ltbdev.com", secure=True).status_code, 200)
 
-    def test_languages(self):
-        for lang, slogan in (("en", "From first fitting"), ("am", "ከመጀመሪያው ልክ")):
-            response = self.client.get("/", HTTP_ACCEPT_LANGUAGE=lang)
-            self.assertContains(response, slogan)
-            self.assertContains(response, "MEKES")
-            self.assertContains(response, "landing.css")
+    def test_default_landing_and_english_choice(self):
+        response = self.client.get("/", HTTP_ACCEPT_LANGUAGE="en")
+        self.assertEqual(response["Content-Language"], "am")
+        self.assertContains(response, "<h1>ከልኬት <br><em>እስከ ርክክብ።</em></h1>", html=True)
+        self.assertContains(response, "የደንበኛ ልኬት")
+        self.assertContains(response, "ሱቅዎን ይመዝግቡ")
+        self.assertContains(response, "MEKES")
+        self.assertContains(response, "landing.css")
+        self.client.post("/language/", {"language": "en", "next": "/"})
+        self.assertContains(self.client.get("/"), "From first fitting")
 
     def test_public_boundary(self):
         self.assertEqual(self.client.post("/").status_code, 405)

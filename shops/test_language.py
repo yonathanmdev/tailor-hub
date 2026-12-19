@@ -23,15 +23,16 @@ class LanguageTests(TestCase):
 
     def test_public_pages_switch_both_ways_and_remember_the_language(self):
         login = reverse("login") + "?next=/team/"
-        page = self.client.get(login)
-        self.assert_language(page, "en")
-        self.assertContains(page, "አማርኛ")
-        page = self.switch("am", login)
+        page = self.client.get(login, HTTP_ACCEPT_LANGUAGE="en-US,en;q=0.9")
+        self.assert_language(page, "am")
+        self.assertContains(page, "ሱቅዎን ይመዝግቡ")
         self.assertContains(page, "English")
         self.assertNotContains(page, "Welcome back")
         self.assertRegex(str(page.context["form"]["username"].label), ETHIOPIC)
-        self.assert_language(self.client.get(reverse("register")), "am")
+        self.assertContains(self.client.get(reverse("register")), "ሱቅዎን ይመዝግቡ")
         self.assertContains(self.switch("en", login), "Welcome back")
+        self.assert_language(self.client.get(reverse("register")), "en")
+        self.assertContains(self.switch("am", login), "ሱቅዎን ይመዝግቡ")
 
     def test_auth_tagline_and_loading_feedback_follow_the_shop_language(self):
         for language, shop, tagline, loading, wait, stop in (
@@ -92,9 +93,9 @@ class LanguageTests(TestCase):
         self.client.post(reverse("admin:logout"))
         self.assert_language(self.client.get(reverse("login")), "am")
 
-    def test_unsupported_preference_falls_back_to_english(self):
+    def test_unsupported_preference_falls_back_to_amharic(self):
         self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "zz"
-        self.assert_language(self.client.get(reverse("login")), "en")
+        self.assert_language(self.client.get(reverse("login")), "am")
 
     def test_language_change_requires_csrf_and_keeps_redirects_local(self):
         endpoint = reverse("set_language")

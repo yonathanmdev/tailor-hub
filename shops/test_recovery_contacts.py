@@ -23,6 +23,7 @@ from .recovery import send_reserved_code
     SMS_API_URL="https://smsethiopia.et/api/sms/send", SMS_API_KEY="test",
     PASSWORD_HASHERS=["django.contrib.auth.hashers.MD5PasswordHasher"],
 )
+@override_settings(LANGUAGE_CODE="en")
 class RecoveryContactTests(TestCase):
     password = "My-secret-490!"
     email = "personal@example.com"
@@ -260,6 +261,7 @@ class ShopEmailSetupTests(TestCase):
             self.assertContains(self.client.get(home), "Email delivery is off")
 
         public = Client()
+        public.post(reverse("set_language"), {"language": "en"})
         start = reverse("password_reset")
         code_page = reverse("password_reset_code")
         self.assertContains(public.get(start), "Shop owners and staff")

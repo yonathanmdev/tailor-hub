@@ -2,7 +2,7 @@ from uuid import UUID
 
 from django.core.cache import cache
 from django.db import IntegrityError, transaction
-from django.test import Client, TestCase
+from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
 from .models import Branch, Shop, User
@@ -199,6 +199,7 @@ class ShopAccessTests(TestCase):
         self.assertEqual(self.second.name, data["name"])
         self.assertEqual(Shop.objects.get(pk=self.outside.shop_id).name, "Cotton House")
 
+    @override_settings(LANGUAGE_CODE="en")
     def test_throttle_cannot_be_cleared_with_a_blank_login(self):
         browser = Client(REMOTE_ADDR="127.0.0.2")
         key = "sign-in:127.0.0.2"

@@ -9,14 +9,17 @@ from django.utils.cache import add_never_cache_headers
 
 
 class ShopLocaleMiddleware(LocaleMiddleware):
-    """Use the browser's shop language everywhere except the English admin site."""
+    """Start shops in Amharic and honor the language switch, even on English browsers."""
 
     def process_request(self, request):
         if not settings.CUSTOMER_MODE and request.path_info.startswith(reverse("admin:index")):
-            translation.activate("en")
-            request.LANGUAGE_CODE = "en"
+            language = "en"
         else:
-            super().process_request(request)
+            language = request.COOKIES.get(settings.LANGUAGE_COOKIE_NAME)
+            if language not in dict(settings.LANGUAGES):
+                language = settings.LANGUAGE_CODE
+        translation.activate(language)
+        request.LANGUAGE_CODE = translation.get_language()
 
 
 class AccountLoginMiddleware(LoginRequiredMiddleware):

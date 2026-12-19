@@ -2,7 +2,7 @@ from decimal import Decimal
 
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
@@ -10,6 +10,7 @@ from .ethiopian import input_date
 from .models import Customer, Order, Shop, User
 
 
+@override_settings(LANGUAGE_CODE="en")
 class OrderPaymentTests(TestCase):
     @classmethod
     def setUpTestData(cls):
