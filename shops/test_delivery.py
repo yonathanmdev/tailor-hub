@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from django.core import mail
 from django.test import SimpleTestCase, override_settings
+from django.utils import translation
 
 from .delivery import MAX_RESPONSE_BYTES, VerificationEmailError, available_channels, send_code
 
@@ -20,6 +21,9 @@ from .delivery import MAX_RESPONSE_BYTES, VerificationEmailError, available_chan
 class CodeDeliveryTests(SimpleTestCase):
     address = "owner@example.com"
     number = "+251911234567"
+
+    def setUp(self):
+        self.enterContext(translation.override("en"))
 
     @override_settings(EMAIL_HOST="", SMS_API_KEY="")
     def test_disabled_channels_do_not_send(self):

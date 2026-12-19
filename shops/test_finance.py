@@ -2,7 +2,7 @@ from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from unittest.mock import patch
 
-from django.test import Client, TestCase
+from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
@@ -40,6 +40,7 @@ class FinanceTests(TestCase):
         self.assertEqual(response.status_code, 200)
         return response.context
 
+    @override_settings(LANGUAGE_CODE="en")
     def test_overview_and_report_count_deposits_once_and_preserve_archived_business(self):
         open_order = self.order("19.95", "9.83", quantity=3)
         delivered = self.order("31.40", "7.10", quantity=2, status="delivered", is_archived=True)

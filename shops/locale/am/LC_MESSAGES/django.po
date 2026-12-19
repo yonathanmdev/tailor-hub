@@ -241,7 +241,7 @@ msgstr "ለMEKES አዲስ ነዎት?"
 
 #: shops/templates/shops/login.html:16 shops/templates/shops/register.html:3
 msgid "Register a shop"
-msgstr "ሱቅ ይመዝግቡ"
+msgstr "ሱቅዎን ይመዝግቡ"
 
 #: shops/templates/shops/pagination.html:3
 msgid "Pages"
@@ -1670,7 +1670,7 @@ msgid "Period"
 msgstr "ጊዜ"
 
 msgid "Payments received"
-msgstr "የገባ ገንዘብ"
+msgstr "የተከፈለ ገንዘብ"
 
 msgid "Payments at pickup"
 msgstr "የተከፈለ ቀሪ ሂሳብ"
@@ -1688,7 +1688,7 @@ msgstr[0] "%(count)s ትዕዛዝ ተመዝግቧል"
 msgstr[1] "%(count)s ትዕዛዞች ተመዝግበዋል"
 
 msgid "No payments received in this period."
-msgstr "በዚህ ጊዜ ውስጥ የገባ ገንዘብ የለም።"
+msgstr "በዚህ ጊዜ ውስጥ የተከፈለ ገንዘብ የለም።"
 
 msgid "Until the price is set, only the deposit counts towards the amount paid."
 msgstr "ዋጋ እስኪወሰን ድረስ እንደተከፈለ የሚቆጠረው ቀብዱ ብቻ ነው።"
@@ -1750,7 +1750,7 @@ msgid "Ask in your own words"
 msgstr "በራስዎ አነጋገር ይጠይቁ"
 
 msgid "How much did I make today?"
-msgstr "ዛሬ ስንት ሠራሁ?"
+msgstr "ዛሬ ስንት ብር ሠራሁ?"
 
 msgid "Local AI"
 msgstr "በዚህ ኮምፒውተር ላይ የሚሠራ AI"
@@ -1768,7 +1768,7 @@ msgid "Quick reports"
 msgstr "ፈጣን ሪፖርቶች"
 
 msgid "Payments received today"
-msgstr "ዛሬ የገባ ገንዘብ"
+msgstr "ዛሬ የተከፈለ ገንዘብ"
 
 msgid "Ask"
 msgstr "ይጠይቁ"

@@ -144,6 +144,7 @@ class FinanceAssistantTests(TestCase):
         answer = response.context["answer"]
         self.assertEqual(answer["value"], 700)
         self.assertContains(response, "700.00")
+        self.assertContains(response, "ዛሬ የተከፈለ ገንዘብ")
         self.assertContains(response, "የተከፈለ ቀሪ ሂሳብ")
         self.assertNotContains(response, "አይመዘግብም")
         self.assertEqual(self.ask("Amount paid yesterday", branch=branch)["value"], 300)
@@ -152,7 +153,7 @@ class FinanceAssistantTests(TestCase):
         self.assertEqual(list(self.client.get(sale["report_url"]).context["page"]), [earlier])
         summary = self.client.post(self.url, {"question": "Financial summary today", "branch": branch})
         self.assertContains(summary, "700.00")
-        self.assertContains(summary, "0 orders placed")
+        self.assertContains(summary, "0 ትዕዛዞች ተመዝግበዋል")
         self.assertEqual(self.ask("ዛሬ ቀብድ ስንት ተቀበልኩ?")["value"], 50)
         self.assertEqual(self.ask("zare sint seraw")["value"], 1200)
         self.assertEqual(self.ask("ዛሬ ቀሪ ክፍያ ስንት ተከፈለ?")["value"], 1150)
@@ -198,6 +199,7 @@ class FinanceAssistantTests(TestCase):
         self.assertEqual(report["finance"]["count"], 8)
         self.assertEqual(report["finance"]["balance"], answer["value"])
 
+    @override_settings(LANGUAGE_CODE="en")
     def test_empty_result_and_example_with_branch_still_display_scope(self):
         response = self.client.post(self.url, {
             "question": "Amount paid", "example": "Delivered sales", "branch": self.second.branch_id,

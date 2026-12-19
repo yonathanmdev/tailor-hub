@@ -3,7 +3,7 @@
 {% block title %}{% if LANGUAGE_CODE == 'am' %}የልብስ ስፌት ሱቅ አስተዳደር{% else %}Tailor shop management{% endif %}{% endblock %}
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'shops/landing.css' %}">
-<meta name="description" content="{% if LANGUAGE_CODE == 'am' %}በመቀስ የደንበኞችን ልክ፣ ትዕዛዝ፣ ቀጠሮና ክፍያ በአንድ ቦታ ይቆጣጠሩ።{% else %}Bring measurements, orders, fittings and payments together in MEKES, a bilingual workspace for Ethiopian tailors.{% endif %}">
+<meta name="description" content="{% if LANGUAGE_CODE == 'am' %}በመቀስ የደንበኞችን ልኬት፣ ትዕዛዝ፣ ቀጠሮና ክፍያ በአንድ ቦታ ይቆጣጠሩ።{% else %}Bring measurements, orders, fittings and payments together in MEKES, a bilingual workspace for Ethiopian tailors.{% endif %}">
 {% endblock %}
 {% block layout %}
 {% with lang=LANGUAGE_CODE %}
@@ -17,8 +17,8 @@
             <div>
                 <p class="mk-tag">{% if lang == "am" %}መቀስ · ለኢትዮጵያ ልብስ ሰፊዎች{% else %}መቀስ &nbsp; / &nbsp; Made for Ethiopian tailors{% endif %}</p>
                 {% if lang == "am" %}
-                <h1>ከመጀመሪያው ልክ<br><em>እስከ ርክክብ።</em></h1>
-                <p class="mk-lead">የደንበኞችዎን ልክ፣ ትዕዛዝና ክፍያ በአንድ ቦታ ይያዙ። ዛሬ ማን ቀጠሮ እንዳለውና የትኛው ልብስ ለርክክብ እንደደረሰ ይወቁ።</p>
+                <h1>ከልኬት <br><em>እስከ ርክክብ።</em></h1>
+                <p class="mk-lead">የደንበኞችዎን ልኬት፣ ትዕዛዝና ክፍያ በአንድ ቦታ ይያዙ። ዛሬ ማን ቀጠሮ እንዳለውና የትኛው ልብስ ለርክክብ እንደደረሰ ይወቁ።</p>
                 {% else %}
                 <h1>From first fitting<br><em>to final stitch.</em></h1>
                 <p class="mk-lead">Keep measurements, orders and payments together. See who’s coming in today and which garments are ready for pickup.</p>
@@ -36,7 +36,7 @@
         <section class="mk-features" id="features">
             <div class="wrap">
                 <article>{% include "shops/icon.html" with name="ruler" %}
-                    {% if lang == "am" %}<h2>የደንበኛ ልክ</h2><p>ለእያንዳንዱ ልብስ የተወሰደውን ልክ ይመዝግቡ። ደንበኛዎ ሲመለስ ቀድሞ የተሰፋለትን በቀላሉ ያግኙ።</p>
+                    {% if lang == "am" %}<h2>የደንበኛ ልኬት</h2><p>ለእያንዳንዱ ልብስ የተወሰደውን ልኬት ይመዝግቡ። ደንበኛዎ ሲመለስ የቀድሞውን ልኬት በቀላሉ ያግኙ።</p>
                     {% else %}<h2>Remember every fit</h2><p>Save sizes by garment and find a returning customer’s previous measurements in seconds.</p>{% endif %}
                 </article>
                 <article>{% include "shops/icon.html" with name="calendar" %}

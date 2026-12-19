@@ -10,6 +10,7 @@ from .models import AssistantPolicy, Customer, Order, Shop, User
 
 
 @override_settings(FINANCE_AI_DIR=None)
+@override_settings(LANGUAGE_CODE="en")
 class ShopAssistantTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -30,6 +31,17 @@ class ShopAssistantTests(TestCase):
 
     def ask(self, text, **fields):
         return self.client.post(self.url, {"question": text, **fields}, HTTP_X_ASSISTANT="reply")
+
+    def test_amharic_payment_label_in_both_assistants(self):
+        self.client.post(reverse("set_language"), {"language": "am"})
+        for question in ("ዛሬ ስንት ብር ሠራሁ?", "zare sint birr serahu", "ዛሬ የተከፈለ ገንዘብ"):
+            for url in (self.url, reverse("finance_assistant")):
+                with self.subTest(question=question, url=url):
+                    page = self.client.post(url, {"question": question, "branch": self.main.pk})
+                    self.assertContains(page, "ዛሬ የተከፈለ ገንዘብ")
+                    self.assertContains(page, "100.00")
+                    self.assertNotContains(page, "የገባ ገንዘብ")
+        self.assertNotContains(self.ask("Yesterday?", previous="paid"), "ዛሬ የተከፈለ")
 
     def test_summary_and_finance_followup(self):
         page = self.client.get(self.url)
@@ -138,7 +150,9 @@ class ShopAssistantTests(TestCase):
 
     def test_dashboard_language_csrf_and_limits(self):
         self.assertContains(self.client.get(reverse("dashboard")), 'class="th-launch"')
-        self.assertContains(self.client.get(self.url,HTTP_ACCEPT_LANGUAGE="am"), "የዛሬ ገቢ")
+        self.client.post(reverse("set_language"), {"language": "am"})
+        self.assertContains(self.client.get(self.url), "የዛሬ ገቢ")
+        self.client.post(reverse("set_language"), {"language": "en"})
         self.assertContains(self.ask("የዘገዩ ትዕዛዞች"), "Overdue orders")
         self.assertNotContains(self.ask("<script>alert(1)</script>"),"<script>")
         browser = Client(enforce_csrf_checks=True)
