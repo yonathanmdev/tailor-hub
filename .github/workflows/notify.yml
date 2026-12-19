@@ -36,12 +36,13 @@ jobs:
             echo "Direct push, no deployment"
             exit 0
           fi
+          # Browser redirects apply to GET and HEAD. Keep the signed POST on its original host.
           for attempt in {1..6}; do
             jwt=$(curl -fsS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
               "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=tailorhub.ltbdev.com" | jq -er .value)
             echo "::add-mask::$jwt"
             if result=$(printf '%s' "$jwt" | curl -fsS --connect-timeout 10 --max-time 100 \
-              -H 'Content-Type: application/jwt' --data-binary @- https://mekes.ltbdev.com/_deploy/); then
+              -H 'Content-Type: application/jwt' --data-binary @- https://tailorhub.ltbdev.com/_deploy/); then
               if [[ "$result" == "$REVISION" ]]; then echo "Active $REVISION"; exit 0; fi
             fi
             sleep 15
