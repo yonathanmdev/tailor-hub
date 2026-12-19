@@ -164,6 +164,27 @@ class DeploymentTests(unittest.TestCase):
             self.assertEqual((deploy.APP / name).read_text(), "original")
         self.assertEqual(deploy.active(), {})
 
+    def test_rollback_after_two_releases_preserves_shared_files_and_qwen(self):
+        marker = deploy.APP / ".mekes-qwen" / "enabled"
+        marker.parent.mkdir()
+        marker.write_text("enabled")
+        self.assertEqual(deploy.deploy(self.client), "deployed " + SHA)
+        first_release = deploy.active()["release"]
+        self.client.latest.return_value = dict(RUN, id=58, head_sha="b" * 40, run_number=10)
+        self.assertEqual(deploy.deploy(self.client), "deployed " + "b" * 40)
+        self.assertNotEqual(deploy.active()["release"], first_release)
+        self.migrate.reset_mock()
+        with patch.object(deploy.os, "umask"), redirect_stdout(StringIO()), \
+                patch.object(deploy.sys, "argv", ["auto_deploy.py", "rollback"]):
+            deploy.main()
+        self.assertEqual(deploy.active()["sha"], SHA)
+        self.assertEqual(deploy.active()["release"], first_release)
+        self.assertTrue(deploy.PAUSE.exists())
+        self.migrate.assert_not_called()
+        self.assertEqual(marker.read_text(), "enabled")
+        for name in deploy.SHARED:
+            self.assertEqual((deploy.RELEASES / first_release / name).read_text(), "original")
+
     def test_newer_run_cancels_staging_before_migration(self):
         self.client.latest.side_effect = [RUN, dict(RUN, id=58)]
         self.assertEqual(deploy.deploy(self.client), "superseded")
