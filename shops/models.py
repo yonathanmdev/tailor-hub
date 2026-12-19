@@ -139,19 +139,22 @@ class BranchNameConstraint(models.UniqueConstraint):
                 or not any(issue.id == "models.W044" for issue in issues)):
             return issues
         with connection.cursor() as cursor:
+            # A join between metadata tables can scan every tenant on shared MariaDB.
+            table = [connection.settings_dict["NAME"], model._meta.db_table]
             cursor.execute("""
-                SELECT s.COLUMN_NAME, c.GENERATION_EXPRESSION
-                  FROM information_schema.STATISTICS s
-                  JOIN information_schema.COLUMNS c
-                    ON c.TABLE_SCHEMA=s.TABLE_SCHEMA AND c.TABLE_NAME=s.TABLE_NAME
-                   AND c.COLUMN_NAME=s.COLUMN_NAME
-                 WHERE s.TABLE_SCHEMA=DATABASE() AND s.TABLE_NAME=%s AND s.INDEX_NAME=%s
-                   AND s.NON_UNIQUE=0 AND s.SUB_PART IS NULL
-                 ORDER BY s.SEQ_IN_INDEX
-            """, [model._meta.db_table, self.name])
-            rows = cursor.fetchall()
-        if [row[0] for row in rows] == ["name_lower", "shop_id"]:
-            expression = (rows[0][1] or "").lower().replace("`", "").replace(" ", "")
+                SELECT COLUMN_NAME, NON_UNIQUE, SUB_PART FROM information_schema.STATISTICS
+                 WHERE TABLE_SCHEMA=%s AND TABLE_NAME=%s AND INDEX_NAME=%s
+                 ORDER BY SEQ_IN_INDEX
+            """, [*table, self.name])
+            if list(cursor.fetchall()) != [("name_lower", 0, None), ("shop_id", 0, None)]:
+                return issues
+            cursor.execute("""
+                SELECT GENERATION_EXPRESSION FROM information_schema.COLUMNS
+                 WHERE TABLE_SCHEMA=%s AND TABLE_NAME=%s AND COLUMN_NAME='name_lower'
+            """, table)
+            row = cursor.fetchone()
+        if row:
+            expression = (row[0] or "").lower().replace("`", "").replace(" ", "")
             if expression in ("lcase(name)", "lower(name)"):
                 return [issue for issue in issues if issue.id != "models.W044"]
         return issues
