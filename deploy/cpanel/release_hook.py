@@ -67,25 +67,6 @@ def release(request):
     except OSError:
         return HttpResponse(status=503)
     active = STATE / "active.json"
-    if request.headers.get("X-Mekes-Install") == "qwen":
-        current = json.loads(active.read_text())
-        if current["sha"] != sha or current["release"] != Path(__file__).resolve().parents[1].name:
-            return HttpResponse(status=409)
-        folder = STATE / "releases" / current["release"]
-        marker = STATE / ("qwen-check-" + sha)
-        try:
-            marker.touch(exist_ok=False)
-        except FileExistsError:
-            return HttpResponse(status=409)
-        with (STATE / "deploy.log").open("ab") as log:
-            result = subprocess.run(
-                [PYTHON, "-u", "-m", "config.hosted_qwen"], cwd=folder,
-                env={"PYTHONPATH": str(folder / "_packages"), "DJANGO_SETTINGS_MODULE": "config.settings",
-                     "DJANGO_DEBUG": "0", "DJANGO_HTTPS": "1", "TAILOR_HOST": HOST},
-                timeout=210, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=log,
-            )
-            log.write(result.stdout)
-        return HttpResponse(result.stdout, status=200 if result.returncode == 0 else 422, content_type="text/plain")
     if json.loads(active.read_text()).get("sha") != sha:
         # The installer independently validates workflow, repository, branch, digest
         # and latest run, serializes updates and pauses on migration failure.

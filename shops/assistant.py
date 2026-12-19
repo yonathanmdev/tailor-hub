@@ -1,6 +1,7 @@
 """Private bilingual shop assistant. Qwen can select a topic, never a query or an account."""
 import re
 
+from django.conf import settings
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db.models import Count
 from django.shortcuts import render
@@ -225,6 +226,7 @@ def chat(request):
     if not user.is_owner:
         branch = user.branch
     ctx = {"branches": branches, "branch": branch, "model_ready": finance_llm.installed(),
+           "hosted_qwen": settings.HOSTED_QWEN,
            "am": translation.get_language() == "am",
            "suggestions": [local(*pair) for key, pair in SHORTCUTS.items()
                            if key in TOPICS or user.is_owner]}

@@ -245,6 +245,7 @@ def finance_assistant(request):
     context = {
         "branches": branches, "branch": branch, "periods": PERIODS, "suggestions": SUGGESTIONS,
         "llm_installed": finance_llm.installed(),
+        "hosted_qwen": settings.HOSTED_QWEN,
     }
     if asking:
         question = params.get("example", params.get("question", "")).strip()
