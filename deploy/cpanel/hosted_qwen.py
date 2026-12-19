@@ -6,6 +6,7 @@ import os
 import resource
 import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
 import time
@@ -66,6 +67,7 @@ def runtime(tmp, stage):
 
 def probe(stage):
     import django
+    from unittest.mock import patch
     django.setup()
     from django.conf import settings
     from shops.assistant import TOPICS
@@ -75,7 +77,20 @@ def probe(stage):
         raise RuntimeError("Hosted safeguards required")
     (stage / "enabled").touch()
     before = time.monotonic()
-    topic = finance_llm.predict("How much came into the till today?", extra=TOPICS)
+    # Record diagnostics for this synthetic input only. Production queries never log text.
+    run = subprocess.run
+
+    def run_sample(command, **kwargs):
+        kwargs.update(check=False, stderr=subprocess.PIPE)
+        result = run(command, **kwargs)
+        print("Classifier status", result.returncode, "response", repr(result.stdout[:80]), flush=True)
+        if result.returncode:
+            print("Classifier error", result.stderr[-450:], file=sys.stderr)
+        result.check_returncode()
+        return result
+
+    with patch.object(subprocess, "run", side_effect=run_sample):
+        topic = finance_llm.predict("How much came into the till today?", extra=TOPICS)
     elapsed = time.monotonic() - before
     usage = resource.getrusage(resource.RUSAGE_CHILDREN)
     peak = usage.ru_maxrss / 1024

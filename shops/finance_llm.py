@@ -24,13 +24,13 @@ REPORTS = {
 GRAMMAR = "root ::= " + " | ".join(json.dumps(word) for word in [*REPORTS, "other"])
 SYSTEM = """Which topic best matches the shop owner's question? Understand English, Amharic and Romanized Amharic. Respond with just one keyword.
 
-income: amount paid, money received, till intake, takings or earnings. ገቢ, ብር ገባ, ስንት ሰራው, sint seraw
+income: money customers paid the shop, cash coming in, money in the till, takings, earnings. ገቢ, ብር ገባ, ስንት ሰራው, sint seraw
 balance: unpaid amount, money still owed, ቀሪ ሂሳብ
 debtors: WHO still owes money? names of debtors ማን አልከፈለም
 deposit: up-front amounts, down payments, advances, ቀብድ, kebd
 pickup: final payments received when customers collect their garments, ቀሪ ክፍያ ተከፈለ
 sales: delivered sales, ሽያጭ
-total: total value of all orders
+total: order value including unpaid amounts
 average: average order value
 missing: orders with no price set
 count: number of orders
@@ -39,6 +39,7 @@ other: everything else including unsupported requests, costs, weather and unrela
 
 Examples:
 How much did we make today? income
+What's the amount of cash we took in yesterday? income
 ዛሬ ምን ያህል ሰራሁ? income
 zare sint seraw? income
 How much came in from deposits and final payments? income
@@ -86,7 +87,7 @@ def _complete(question, system=SYSTEM, grammar=GRAMMAR):
         if settings.HOSTED_QWEN:
             from . import qwen_guard
             slot = qwen_guard.inference_slot(settings.FINANCE_AI_DIR)
-            env.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
+            env.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MALLOC_ARENA_MAX="2")
             command = [sys.executable, "-I", "-S", qwen_guard.__file__, *command,
                        "-t", "1", "-tb", "1", "-b", "64", "-ub", "64"]
         else:

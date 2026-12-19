@@ -57,7 +57,7 @@ jobs:
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" |
             jq -e --arg sha "$GITHUB_SHA" --arg repo "$GITHUB_REPOSITORY" \
-              'any(.[]; .merged_at and .base.ref=="main" and .head.repo.full_name==$repo and .head.ref=="mekes-qwen-limits" and .merge_commit_sha==$sha)' >/dev/null || exit 0
+              'any(.[]; .merged_at and .base.ref=="main" and .head.repo.full_name==$repo and .head.ref=="mekes-qwen-finalize" and .merge_commit_sha==$sha)' >/dev/null || exit 0
           sleep 8
           jwt=$(curl -fsS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
             "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=tailorhub.ltbdev.com" | jq -er .value)
