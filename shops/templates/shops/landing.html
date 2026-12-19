@@ -2,7 +2,7 @@
 {% load i18n static %}
 {% block title %}{% if LANGUAGE_CODE == 'am' %}የልብስ ስፌት ሱቅ አስተዳደር{% else %}Tailor shop management{% endif %}{% endblock %}
 {% block extra_head %}
-<link rel="stylesheet" href="{% static 'shops/landing.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'shops/landing.css' %}?v=3">
 <meta name="description" content="{% if LANGUAGE_CODE == 'am' %}በመቀስ የደንበኞችን ልኬት፣ ትዕዛዝ፣ ቀጠሮና ክፍያ በአንድ ቦታ ይቆጣጠሩ።{% else %}Bring measurements, orders, fittings and payments together in MEKES, a bilingual workspace for Ethiopian tailors.{% endif %}">
 {% endblock %}
 {% block layout %}
@@ -27,7 +27,10 @@
                     <a class="button primary" href="{% url 'demo' %}">{% translate "Try the demo" %} {% include "shops/icon.html" with name="arrow" %}</a>
                     <a class="button outline" href="{% url 'trial' %}">{% translate "Start a 14-day free trial" %}</a>
                 </div>
-                <p class="mk-note">{% if lang == "am" %}በማሳያ ሱቁ ውስጥ ትዕዛዝ ይመዝግቡ፣ ክፍያ ይቀበሉ። ሲዘጋጁ የራስዎን ሱቅ ይክፈቱ።{% else %}Explore a sample shop without signing up. Start your own when you’re ready.{% endif %}</p>
+                <p class="mk-note">
+                    {% if lang == "am" %}በማሳያ ሱቁ ውስጥ ትዕዛዝ ይመዝግቡ፣ ክፍያ ይቀበሉ።<br>ሲዘጋጁ{% else %}Explore a sample shop without signing up.<br>Ready to get started?{% endif %}
+                    <a href="{% url 'register' %}">{% translate "Register a shop" %}</a>{% if lang == "am" %}።{% endif %}
+                </p>
             </div>
             <div class="mk-art" aria-hidden="true">
                 <img src="{% static 'shops/machine.svg' %}" width="500" height="320" alt="">
@@ -66,10 +69,7 @@
     </main>
     <footer class="wrap">
         {% include "shops/brand.html" %}
-        <nav>
-            <a href="{% url 'register' %}">{% translate "Register a shop" %}</a>
-            <a href="{% url 'login' %}">{% translate "Sign in" %} →</a>
-        </nav>
+        <a href="{% url 'login' %}">{% translate "Sign in" %} →</a>
     </footer>
 </div>
 {% endwith %}

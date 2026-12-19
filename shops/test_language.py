@@ -34,6 +34,18 @@ class LanguageTests(TestCase):
         self.assert_language(self.client.get(reverse("register")), "en")
         self.assertContains(self.switch("am", login), "ሱቅዎን ይመዝግቡ")
 
+    def test_homepage_registration_link_and_trial_account_wording(self):
+        link = f'href="{reverse("register")}"'
+        for language, invitation in (
+            ("am", "ለሱቅዎ ዛሬውኑ መለያ ይክፈቱ"),
+            ("en", "Create an account for your shop today"),
+        ):
+            with self.subTest(language=language):
+                page = self.switch(language, reverse("landing"))
+                self.assertContains(page, link, count=1)
+                self.assertLess(page.text.index(link), page.text.index('id="features"'))
+                self.assertContains(self.client.get(reverse("trial")), invitation)
+
     def test_auth_tagline_and_loading_feedback_follow_the_shop_language(self):
         for language, shop, tagline, loading, wait, stop in (
             ("en", "Your shop,", "in good order.", "Loading…", "Please wait…", "Stop waiting"),
