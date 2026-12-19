@@ -191,6 +191,16 @@ input:focus, select:focus, textarea:focus {
     display: flex; align-items: center; gap: 10px; background: #e4f1e5;
     padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; color: var(--green);
 }
+.trial-notice {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
+    margin-bottom: 18px; padding: 12px 18px; border-radius: 12px;
+    background: #e7f1e9; color: var(--green); font-size: .935rem;
+}
+.trial-notice > div { flex: 1 1 200px; }
+.trial-notice small { display: block; color: inherit; }
+.trial-notice a, .trial-notice span { display: inline-flex; align-items: center; gap: 8px; padding-block: 6px; }
+.trial-notice a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.trial-ending { background: #faeace; color: #723518; }
 
 /* Shop overview and directories */
 .banner {

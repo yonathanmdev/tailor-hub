@@ -2,7 +2,7 @@
 {% load i18n static %}
 {% block title %}{% if LANGUAGE_CODE == 'am' %}የልብስ ስፌት ሱቅ አስተዳደር{% else %}Tailor shop management{% endif %}{% endblock %}
 {% block extra_head %}
-<link rel="stylesheet" href="{% static 'shops/landing.css' %}">
+<link rel="stylesheet" href="{% static 'shops/landing.css' %}?v=2">
 <meta name="description" content="{% if LANGUAGE_CODE == 'am' %}በመቀስ የደንበኞችን ልኬት፣ ትዕዛዝ፣ ቀጠሮና ክፍያ በአንድ ቦታ ይቆጣጠሩ።{% else %}Bring measurements, orders, fittings and payments together in MEKES, a bilingual workspace for Ethiopian tailors.{% endif %}">
 {% endblock %}
 {% block layout %}
@@ -24,9 +24,10 @@
                 <p class="mk-lead">Keep measurements, orders and payments together. See who’s coming in today and which garments are ready for pickup.</p>
                 {% endif %}
                 <div class="mk-actions">
-                    <a class="button primary" href="{% url 'register' %}">{% translate "Register a shop" %} {% include "shops/icon.html" with name="arrow" %}</a>
-                    <a href="#features">{% if lang == "am" %}አሠራሩን ይመልከቱ{% else %}How it works{% endif %} ↓</a>
+                    <a class="button primary" href="{% url 'demo' %}">{% translate "Try the demo" %} {% include "shops/icon.html" with name="arrow" %}</a>
+                    <a class="button outline" href="{% url 'trial' %}">{% translate "Start a 14-day free trial" %}</a>
                 </div>
+                <p class="mk-note">{% if lang == "am" %}በማሳያ ሱቁ ውስጥ ትዕዛዝ ይመዝግቡ፣ ክፍያ ይቀበሉ። ሲዘጋጁ የራስዎን ሱቅ ይክፈቱ።{% else %}Explore a sample shop without signing up. Start your own when you’re ready.{% endif %}</p>
             </div>
             <div class="mk-art" aria-hidden="true">
                 <img src="{% static 'shops/machine.svg' %}" width="500" height="320" alt="">
@@ -53,16 +54,23 @@
             <div><p class="mk-tag">MEKES AI</p>
                 {% if lang == "am" %}<h2>መቀስን ይጠይቁ።</h2><p>በአማርኛ ወይም በእንግሊዝኛ ይጠይቁ። ባለቤቶች የሁሉንም ቅርንጫፎች ሪፖርት፣ ሠራተኞች ደግሞ የቅርንጫፋቸውን ትዕዛዞች ያያሉ።</p>
                 {% else %}<h2>Just ask MEKES.</h2><p>Ask in Amharic or English. Owners can compare branches and check payments. Staff see orders for their own branch.</p>{% endif %}
+                <a class="mk-link" href="{% url 'demo' %}#assistant">{% if lang == "am" %}በማሳያ ሱቁ ውስጥ ይጠይቁ{% else %}Ask a question in the demo{% endif %} {% include "shops/icon.html" with name="arrow" %}</a>
             </div>
             <div class="mk-sample">
                 <small>{% if lang == "am" %}የማሳያ መረጃ{% else %}Sample conversation{% endif %}</small>
-                <p>{% if lang == "am" %}ስንት ትዕዛዞች ለርክክብ ዝግጁ ናቸው?{% else %}How many orders are ready for pickup?{% endif %}</p>
-                <strong>{% include "shops/icon.html" with name="chat" %} {% if lang == "am" %}8 ትዕዛዞች ዝግጁ ናቸው።{% else %}8 orders are ready.{% endif %}</strong>
-                <div><span>{% if lang == "am" %}ቦሌ{% else %}Bole{% endif %} <b>5</b></span><span>{% if lang == "am" %}ፒያሳ{% else %}Piazza{% endif %} <b>3</b></span></div>
+                <p>{% translate "How much did I make today?" %}</p>
+                <strong>{% include "shops/icon.html" with name="chat" %} {% translate "Payments received today" %} · 2,100 {% translate "ETB" %}</strong>
+                <div><span>{% translate "Deposits" %} <b>500 {% translate "ETB" %}</b></span><span>{% translate "Payments at pickup" %} <b>1,600 {% translate "ETB" %}</b></span></div>
             </div>
         </section>
     </main>
-    <footer class="wrap">{% include "shops/brand.html" %}<a href="{% url 'login' %}">{% translate "Sign in" %} →</a></footer>
+    <footer class="wrap">
+        {% include "shops/brand.html" %}
+        <nav>
+            <a href="{% url 'register' %}">{% translate "Register a shop" %}</a>
+            <a href="{% url 'login' %}">{% translate "Sign in" %} →</a>
+        </nav>
+    </footer>
 </div>
 {% endwith %}
 {% endblock %}

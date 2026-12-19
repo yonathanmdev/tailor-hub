@@ -17,7 +17,10 @@ from .ethiopian import EthiopianDateField, format_date
 from .forms import RegistrationForm, SignInForm
 from .issuer import issue_license
 from .licensing import LicenseError
+from .limits import TRIAL_QUESTIONS
 from .models import AssistantPolicy, Branch, Shop, User
+
+UPGRADE_REQUESTED = Q(is_trial=True, upgrade_requested_at__isnull=False)
 
 
 class SuperAdminLoginForm(SignInForm):
@@ -41,14 +44,18 @@ class SuperAdminSite(admin.AdminSite):
         return super().has_permission(request) and request.user.is_superuser
 
     def index(self, request, extra_context=None):
-        pending = Shop.objects.filter(status=Shop.Status.PENDING).count()
+        counts = Shop.objects.aggregate(
+            pending_count=Count("pk", filter=Q(status=Shop.Status.PENDING)),
+            upgrade_count=Count("pk", filter=UPGRADE_REQUESTED),
+        )
         # This site runs only on the management server. Never show personal addresses here.
         accounts = User.objects.filter(
-            Q(branch__shop__expires_on__isnull=True) | Q(branch__shop__expires_on__gte=timezone.localdate()),
+            Q(branch__shop__expires_on__isnull=True, branch__shop__is_trial=False)
+            | Q(branch__shop__expires_on__gte=timezone.localdate()),
             branch__shop__status=Shop.Status.ACTIVE, is_active=True, is_superuser=False,
         ).exclude(password__startswith=UNUSABLE_PASSWORD_PREFIX)
         return super().index(request, {
-            **(extra_context or {}), "pending_count": pending,
+            **(extra_context or {}), **counts,
             "email_configured": "email" in available_channels(),
             "recovery_accounts": accounts.aggregate(
                 total=Count("pk"), verified=Count("pk", filter=~Q(recovery_email="")),
@@ -91,8 +98,16 @@ class IssueLicenseForm(forms.Form):
 class ShopAdminForm(forms.ModelForm):
     expires_on = EthiopianDateField(
         required=False, label="Expires on",
-        help_text="Last day of access in the Ethiopian calendar. Leave blank for no expiry.",
+        help_text="Last day of access in the Ethiopian calendar. Only subscriptions can have no expiry.",
     )
+
+    def clean(self):
+        data = super().clean()
+        if self.instance.is_trial and not data.get("is_trial"):
+            expiry = data.get("expires_on")
+            if expiry and expiry < timezone.localdate():
+                self.add_error("expires_on", "Choose a new subscription expiry or clear the date for no expiry.")
+        return data
 
 
 def local_timestamp(value):
@@ -109,11 +124,23 @@ def created_date(obj):
 
 @admin.register(AssistantPolicy, site=admin_site)
 class AssistantAdmin(admin.ModelAdmin):
-    list_display = ("shop", "enabled", "daily_limit", "used", "usage_date")
+    list_display = ("shop", "enabled", "effective_limit", "used", "usage_date")
     list_filter = ("enabled",)
     search_fields = ("shop__name",)
     list_select_related = ("shop",)
     autocomplete_fields = ("shop",)
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        if db_field.name == "daily_limit":
+            kwargs["help_text"] = (
+                f"Questions per shop per local day. Free trials are capped at {TRIAL_QUESTIONS}. "
+                "The configured limit applies in full after the shop upgrades."
+            )
+        return super().formfield_for_dbfield(db_field, request, **kwargs)
+
+    @admin.display(description="Daily limit")
+    def effective_limit(self, obj):
+        return obj.limit_for(obj.shop)
 
     def get_readonly_fields(self, request, obj=None):
         return ("usage_date", "used", "shop") if obj else ("usage_date", "used")
@@ -122,26 +149,62 @@ class AssistantAdmin(admin.ModelAdmin):
         return False
 
 
+class SubscriptionFilter(admin.SimpleListFilter):
+    title = "subscription"
+    parameter_name = "subscription"
+
+    def lookups(self, request, model_admin):
+        return [("requested", "Upgrade requested"), ("trial", "Free trial"), ("ended", "Expired trial")]
+
+    def queryset(self, request, queryset):
+        if self.value() == "requested":
+            return queryset.filter(UPGRADE_REQUESTED)
+        if self.value() == "trial":
+            return queryset.filter(is_trial=True)
+        if self.value() == "ended":
+            return queryset.filter(is_trial=True).exclude(expires_on__gte=timezone.localdate())
+        return queryset
+
+
 @admin.register(Shop, site=admin_site)
 class ShopAdmin(admin.ModelAdmin):
     form = ShopAdminForm
-    list_display = ("name", "status", "owner", "plan", "expiry_date", "license_link", "phone", created_date)
-    list_filter = ("status", "plan")
+    list_display = (
+        "name", "status", "owner", "plan", "trial_status", "expiry_date", "license_link", "phone", created_date,
+    )
+    list_filter = ("status", SubscriptionFilter, "plan")
     ordering = ("-created_at",)
     search_fields = ("name", "phone", "branches__members__username")
-    readonly_fields = ("id", created_date, "license_link", "assistant_link")
+    readonly_fields = ("id", created_date, "upgrade_request", "license_link", "assistant_link")
     fieldsets = (
         (None, {"fields": ("name", "phone", "status", "id", created_date)}),
         ("Subscription", {
-            "fields": ("plan", "max_branches", "max_users", "expires_on", "license_link", "assistant_link"),
+            "fields": ("upgrade_request", "is_trial", "plan", "max_branches", "max_users", "expires_on",
+                       "license_link", "assistant_link"),
             "description": "Branches / active users by plan – Basic 1 / 3, Standard 3 / 10, "
-                           "Premium 10 / 30, Enterprise unlimited. Save changes before issuing a license.",
+                           "Premium 10 / 30, Enterprise unlimited. Save changes before issuing a license. "
+                           f"Free trials allow one branch and up to {TRIAL_QUESTIONS} AI questions per day. "
+                           "After confirming payment, clear Free trial, choose the plan and expiry, then save.",
         }),
     )
     actions = ("approve_shops", "reject_shops", "suspend_shops", "activate_shops")
 
+    @admin.display(description="Trial")
+    def trial_status(self, obj):
+        if not obj.is_trial:
+            return "—"
+        if obj.upgrade_requested_at:
+            return "Upgrade requested"
+        return "Free trial" if obj.trial_days_remaining else "Expired trial"
+
+    @admin.display(description="Upgrade requested")
+    def upgrade_request(self, obj):
+        return local_timestamp(obj.upgrade_requested_at)
+
     @admin.display(description="Expires on", ordering="expires_on")
     def expiry_date(self, obj):
+        if obj.is_trial and not obj.expires_on:
+            return "Missing trial expiry"
         return format_date(obj.expires_on) if obj.expires_on else "No expiry"
 
     def get_urls(self):
@@ -157,21 +220,22 @@ class ShopAdmin(admin.ModelAdmin):
         policy = getattr(obj, "assistant_policy", None)
         if policy is None:
             url = reverse("admin:shops_assistantpolicy_add", query={"shop": obj.pk})
-            return format_html('<a href="{}">Enabled by default · Configure daily limit or disable</a>', url)
+            return format_html('<a href="{}">Enabled by default · {} questions per day · Configure</a>',
+                               url, AssistantPolicy().limit_for(obj))
         url = reverse("admin:shops_assistantpolicy_change", args=[obj.pk])
         return format_html('<a href="{}">{} · {} questions per day</a>', url,
-                           "Enabled" if policy.enabled else "Disabled", policy.daily_limit)
+                           "Enabled" if policy.enabled else "Disabled", policy.limit_for(obj))
 
     @admin.display(description="Offline license")
     def license_link(self, obj):
-        if not obj or obj._state.adding or obj.status != Shop.Status.ACTIVE:
+        if not obj or obj._state.adding or obj.status != Shop.Status.ACTIVE or obj.is_trial:
             return "—"
         url = reverse("admin:shops_shop_license", args=[obj.pk])
         return format_html('<a href="{}">Issue license</a>', url)
 
     @transaction.atomic
     def download_license(self, request, pk):
-        shop = get_object_or_404(Shop.objects.select_for_update(), pk=pk)
+        shop = get_object_or_404(Shop.objects.select_for_update(), pk=pk, is_trial=False)
         form = IssueLicenseForm(request.POST if request.method == "POST" else None)
         if form.is_valid():
             device = form.cleaned_data["device"]
@@ -200,8 +264,10 @@ class ShopAdmin(admin.ModelAdmin):
         return obj.owner_name
 
     def save_model(self, request, obj, form, change):
+        if not obj.is_trial:
+            obj.upgrade_requested_at = None
         super().save_model(request, obj, form, change)
-        if change and ("expires_on" in form.changed_data or (
+        if change and ({"expires_on", "is_trial"}.intersection(form.changed_data) or (
             "status" in form.changed_data and obj.status != Shop.Status.ACTIVE
         )):
             self.revoke_sessions([obj.pk])

@@ -4,6 +4,9 @@
     <a href="{% url 'admin:shops_shop_changelist' %}?status__exact=pending">
         <strong>{{ pending_count }}</strong> shop{{ pending_count|pluralize }} pending approval
     </a>
+    <a href="{% url 'admin:shops_shop_changelist' %}?subscription=requested">
+        <strong>{{ upgrade_count }}</strong> upgrade request{{ upgrade_count|pluralize }}
+    </a>
     <a class="button" href="{% url 'admin:register_shop' %}">Register shop with owner</a>
 </section>
 <section class="module" aria-label="Shop password recovery">

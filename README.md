@@ -20,7 +20,7 @@ On Windows run
 py -3 start.py
 ```
 
-Open **http://127.0.0.1:8000/** and click **Register a shop**. To stop the server, press **Ctrl+C**. The same command starts it again. If the port is busy, use `python3 start.py --port 8001` and open the printed address.
+Open **http://127.0.0.1:8000/**. Choose **Try the demo** to explore without an account, **Start a 14-day free trial** to open your own shop, or **Sign in** to return to work. To stop the server, press **Ctrl+C**. The same command starts it again. If the port is busy, use `python3 start.py --port 8001` and open the printed address.
 
 The launcher creates `.venv` if needed, installs the packages from `wheels/` without contacting a package index, applies Django migrations, and runs Waitress. WhiteNoise serves local CSS, fonts, icons, and JavaScript. Use `python3 start.py --setup` to install without starting the server.
 
@@ -28,13 +28,25 @@ The launcher creates `.venv` if needed, installs the packages from `wheels/` wit
 
 ገጹን በአማርኛ ለማየት **አማርኛ** የሚለውን ቁልፍ ይጫኑ። ወደ እንግሊዝኛ ለመመለስ **English** ይጫኑ።
 
-Use the language button at the top of the sign-in, registration, or shop page. It reloads the same page, so switch before filling out a form. The browser remembers the choice for one year, including after sign-out. On the first visit, Tailor Hub follows the browser's preferred supported language and falls back to English.
+MEKES opens in Amharic on the first visit. Use the language button at the top of the page to switch to English. It reloads the same page, so switch before filling out a form. The browser remembers the choice for one year, including after sign-out.
 
 Saved shop names, branch names, and personal details stay as entered. Super Admin pages always use English. The Amharic language pack and Noto Sans Ethiopic font are bundled for offline use.
 
 ## 2. Register and manage a shop
 
-1. Enter your shop name, first branch, full name, username, and password. Select **Submit for approval**. The shop starts as **Pending**. After the Super Admin approves it, sign in as the owner. There is no default password.
+### Try MEKES · መቀስን ይሞክሩ
+
+**ያለ ምዝገባ ይሞክሩ** የሚለውን ይጫኑ። በማሳያ ሱቁ ውስጥ የሰላምን ልብስ **አስረክብ** ብለው የዛሬው ገቢ እንዴት እንደሚጨምር ይመልከቱ። የራስዎን ሱቅ ለመክፈት **ለ14 ቀናት በነፃ ይጀምሩ** ይምረጡ። የሙከራ ጊዜው ሲያልቅ መረጃዎ ተጠብቆ ይቆያል። ሥራዎን ለመቀጠል የደንበኝነት ጥያቄ ያቅርቡ።
+
+- **Demo** (`/demo/`). Explore fictional measurements, orders, deposits and pickups. Confirm Selam’s pickup to see today’s receipts change from 2,100 to 4,100 ETB. The demo answers five basic questions per browser per day without running Qwen. Signed cookies keep samples separate from shop records. Reset the samples manually or leave the demo idle for 30 minutes. Resetting orders keeps the daily question count.
+- **Free trial** (`/trial/`). Registration signs the owner in immediately. The shop starts empty with one branch and up to 20 assistant questions per shop per day. Registration day counts as day one. The owner sees the last day in MEKES, with a highlighted reminder during the final three days.
+- **Subscription**. Select **Request a subscription** and enter the shop phone number. After expiry, the owner can enter their credentials on **Sign in** and submit a request within 10 minutes. Shop data stays saved and access pauses until activation. The request sends no payment. In **Super Admin → Upgrade requests**, contact the owner, confirm payment, open the shop, clear **Free trial**, choose the plan and expiry, then save. The owner signs back in with the same account.
+
+The [Android app](android/README.md) opens the hosted welcome page for guests and the dashboard for signed-in users. Deploy the matching web release and apply migrations to enable the new pages. The installed Windows edition still requires an offline license.
+
+### Register with approval
+
+1. Choose **Register a shop** on the sign-in page or in the homepage footer. Enter your shop name, first branch, full name, username, and password. Select **Submit for approval**. The shop starts as **Pending**. After the Super Admin approves it, sign in as the owner. There is no default password.
 2. Once signed in, use **Branches → Add branch** to create a location. Click an existing branch to edit its name, address, or phone number.
 3. Use **Team → Add member** to create a staff login for a branch. Select the member to move them, change their name, reset their password, or deactivate their account.
 4. Use **Shop** to edit business details. Click your initial to open **My profile** and change your own password.
@@ -279,12 +291,14 @@ The phone can then open **http://192.168.1.20:8077/**. Activation stays on the P
 - [ ] 6. Notifications
   - [x] Verified SMS Ethiopia and email password recovery with request and attempt limits
   - [x] Save SMS and email delivery settings in a private `.env` file across restarts
+  - [x] In-app trial reminders for owners and subscription requests in Super Admin
 - [ ] 7. Payment & Expense Management
   - [x] Record order deposits, calculate balances and mark delivered orders paid in full
 - [ ] 8. Dashboard & Reports
   - [x] Owner finance summary and report by branch, period and order status
   - [x] Daily receipts in the report and assistant, with deposits on the order date and final payments on pickup
   - [x] Offline Qwen language model for free-form finance questions in English and Amharic, with customer balances and links to matching orders
+- [x] 9. Public demo, 14-day shop trial and Android welcome page
 
 ሁሉም ክፍሎች ከነባሩ Tenant (Shop)፣ Branch፣ User እና License System ጋር ተገናኝተው ይሠራሉ።
 

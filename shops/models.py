@@ -11,7 +11,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from .ethiopian import format_date
-from .limits import PLANS, check_capacity
+from .limits import PLANS, TRIAL_QUESTIONS, check_capacity
 
 
 phone_number = RegexValidator(
@@ -52,12 +52,24 @@ class Shop(models.Model):
         help_text="Optional override. Counts active accounts including owners.",
     )
     expires_on = models.DateField(null=True, blank=True, help_text="Last day of access. Blank means no expiry.")
+    is_trial = models.BooleanField("Free trial", default=False, db_default=False)
+    upgrade_requested_at = models.DateTimeField(null=True, editable=False)
     offline_license = models.BinaryField(default=bytes, editable=False)
     license_issued_at = models.DateTimeField(null=True, editable=False)
 
     @property
     def branch_limit(self):
+        if self.is_trial:
+            return 1
         return self.max_branches if self.max_branches is not None else PLANS[self.plan][0]
+
+    @property
+    def trial_days_remaining(self):
+        if not self.is_trial:
+            return None
+        if not self.expires_on:
+            return 0
+        return max(0, (self.expires_on - timezone.localdate()).days + 1)
 
     @property
     def user_limit(self):
@@ -69,6 +81,8 @@ class Shop(models.Model):
 
     def clean(self):
         super().clean()
+        if self.is_trial and not self.expires_on:
+            raise ValidationError({"expires_on": "Set the last day of the free trial."})
         if self._state.adding or self.plan not in PLANS:
             return
         if self.branch_limit is not None and self.branches.count() > self.branch_limit:
@@ -104,6 +118,10 @@ class AssistantPolicy(models.Model):
     def __str__(self):
         return self.shop.name
 
+    def limit_for(self, shop):
+        # Preserve the configured allowance for the day the shop upgrades.
+        return min(self.daily_limit, TRIAL_QUESTIONS) if shop.is_trial else self.daily_limit
+
     @classmethod
     def available(cls, shop):
         return not cls.objects.filter(shop=shop, enabled=False).exists()
@@ -118,7 +136,7 @@ class AssistantPolicy(models.Model):
             raise PermissionDenied
         if policy.usage_date != today:
             policy.used, policy.usage_date = 0, today
-        if policy.used >= policy.daily_limit:
+        if policy.used >= policy.limit_for(shop):
             return False
         policy.used += 1
         policy.save(update_fields=["usage_date", "used"])

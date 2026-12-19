@@ -1,0 +1,16 @@
+{% load i18n ethiopian %}
+<aside class="trial-notice{% if days <= 3 %} trial-ending{% endif %}">
+    {% include "shops/icon.html" with name="calendar" %}
+    <div>
+        <strong>
+            {% if days == 1 %}{% translate "Your free trial ends today" %}
+            {% else %}{% blocktranslate %}Free trial · {{ days }} days left{% endblocktranslate %}{% endif %}
+        </strong>
+        <small>{% if LANGUAGE_CODE == "am" %}የመጨረሻ ቀን · {{ shop.expires_on|ethiopian_date }}{% else %}Last day · {{ shop.expires_on|ethiopian_date }}{% endif %}</small>
+    </div>
+    {% if shop.upgrade_requested_at %}
+        <span>{% translate "Subscription requested" %} {% include "shops/icon.html" with name="check" %}</span>
+    {% else %}
+        <a href="{% url 'subscription_request' %}">{% translate "Request a subscription" %} {% include "shops/icon.html" with name="arrow" %}</a>
+    {% endif %}
+</aside>

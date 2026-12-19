@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fitsSystemWindows="true" android:background="@color/paper">
+    <WebView android:id="@+id/shop"
+        android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ProgressBar android:id="@+id/loading" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="4dp"
+        android:indeterminate="true" />
+    <LinearLayout android:id="@+id/error"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:gravity="center"
+        android:padding="28dp" android:background="@color/paper" android:visibility="gone">
+        <ImageView android:layout_width="84dp" android:layout_height="84dp"
+            android:src="@mipmap/launcher" android:contentDescription="@null" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginVertical="20dp" android:maxWidth="360dp"
+            android:gravity="center" android:textSize="17sp" android:textColor="@color/green"
+            android:text="@string/unavailable" />
+        <Button android:id="@+id/retry"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:paddingHorizontal="24dp" android:backgroundTint="@color/green"
+            android:textColor="@android:color/white" android:text="@string/retry" />
+    </LinearLayout>
+</FrameLayout>

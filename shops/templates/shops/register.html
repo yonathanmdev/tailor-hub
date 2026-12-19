@@ -1,16 +1,23 @@
 {% extends "shops/auth.html" %}
 {% load i18n %}
-{% block title %}{% if admin_registration %}Register shop with owner{% else %}{% translate "Register a shop" %}{% endif %}{% endblock %}
+{% block title %}{% if admin_registration %}Register shop with owner{% elif free_trial %}{% translate "Start a 14-day free trial" %}{% else %}{% translate "Register a shop" %}{% endif %}{% endblock %}
 {% block form_class %}wide{% endblock %}
 {% block form_content %}
 {% if admin_registration %}
     <p class="eyebrow">Super Admin</p>
     <h1>Register a shop</h1>
     <p class="subtitle">This creates an active shop, its first branch and the owner's sign-in.</p>
+{% elif free_trial %}
+    <h1>{% if LANGUAGE_CODE == "am" %}{% translate "Start a 14-day free trial" %}{% else %}Try MEKES for {{ trial_days }} days{% endif %}</h1>
+    <p class="subtitle">
+        {% if LANGUAGE_CODE == "am" %}ሱቅዎን ዛሬውኑ ይክፈቱ። አንድ ቅርንጫፍና በቀን እስከ {{ trial_questions }} የAI ጥያቄዎች ያገኛሉ። ከ{{ trial_days }} ቀናት በኋላ ለመቀጠል የደንበኝነት ጥያቄ ያቅርቡ። መረጃዎ ይቀመጣል።
+        {% else %}Open your shop now with one branch and up to {{ trial_questions }} AI questions a day. After {{ trial_days }} days, request a subscription to continue. Your records stay in your shop.{% endif %}
+    </p>
 {% else %}
     <h1>{% translate "Register your shop" %}</h1>
     <p class="subtitle">{% translate "Set up your first branch and owner account. The Super Admin will review your registration before you can sign in." %}</p>
 {% endif %}
+{% if throttled %}<p class="errorlist nonfield" role="alert">{% translate "Too many attempts. Please wait a minute and try again." %}</p>{% endif %}
 <form method="post" class="stack">
     {% csrf_token %}
     {{ form.non_field_errors }}
@@ -25,7 +32,7 @@
     {% include "shops/field.html" with field=form.password1 %}
     {% include "shops/field.html" with field=form.password2 %}
     <button class="button primary">
-        {% if admin_registration %}Create and approve shop{% else %}{% translate "Submit for approval" %}{% endif %}
+        {% if admin_registration %}Create and approve shop{% elif free_trial %}{% translate "Start my free trial" %}{% else %}{% translate "Submit for approval" %}{% endif %}
         {% include "shops/icon.html" with name="arrow" %}
     </button>
 </form>
@@ -33,5 +40,6 @@
     <p class="alternative"><a href="{% url 'admin:index' %}">Back to administration</a></p>
 {% else %}
     <p class="alternative">{% translate "Already have an account?" %} <a href="{% url 'login' %}">{% translate "Sign in" %}</a></p>
+    <p class="alternative">{% if free_trial %}<a href="{% url 'demo' %}">{% translate "Try the demo" %}</a>{% else %}<a href="{% url 'trial' %}">{% translate "Start a 14-day free trial" %}</a>{% endif %}</p>
 {% endif %}
 {% endblock %}

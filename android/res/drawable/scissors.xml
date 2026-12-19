@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scissors from static/shops/mark.svg, inset for adaptive launcher masks. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <group android:pivotX="24" android:pivotY="24" android:scaleX="0.84" android:scaleY="0.84">
+        <path android:strokeWidth="2.3" android:strokeColor="#FFF6DD" android:strokeLineCap="round"
+            android:pathData="M9.1,17a4.4,4.4 0,1 0,8.8 0a4.4,4.4 0,1 0,-8.8 0 M9.1,31a4.4,4.4 0,1 0,8.8 0a4.4,4.4 0,1 0,-8.8 0 M17,20L36,34Q37,32 27,25M17,28L36,14Q37,16 27,23" />
+        <path android:fillColor="#E9AC6C" android:strokeWidth="1" android:strokeColor="@color/green"
+            android:pathData="M21.6,24a2,2 0,1 0,4 0a2,2 0,1 0,-4 0" />
+    </group>
+</vector>

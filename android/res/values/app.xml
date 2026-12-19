@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="green">#17483D</color>
+    <color name="paper">#FAF9F4</color>
+    <style name="Mekes" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:statusBarColor">@color/paper</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">@color/green</item>
+    </style>
+    <string name="unavailable">Couldn’t reach MEKES. Check your internet connection and try again.</string>
+    <string name="retry">Try again</string>
+    <string name="no_dialer">No phone app is available on this device.</string>
+</resources>

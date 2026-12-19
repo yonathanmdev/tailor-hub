@@ -30,6 +30,8 @@ def issue_license(shop, device: str) -> bytes:
     """Issue one signed snapshot of the active shop's current entitlement."""
     if shop.status != "active":
         raise LicenseError("inactive")
+    if shop.is_trial:
+        raise LicenseError("hosted_trial")
     device = validate_device_id(device)
     key = read_signing_key()
     try:

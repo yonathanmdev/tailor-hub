@@ -1,0 +1,174 @@
+{% extends "shops/base.html" %}
+{% load static i18n ethiopian %}
+{% block title %}{% if am %}የማሳያ ሱቅ{% else %}Demo shop{% endif %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'shops/demo.css' %}">{% endblock %}
+{% block layout %}
+<header class="topbar">
+    <div class="wrap demo-bar">
+        {% include "shops/brand.html" %}
+        {% include "shops/language.html" %}
+        <a href="{% url 'login' %}">{% translate "Sign in" %}</a>
+    </div>
+</header>
+<main class="wrap sample">
+    <div class="demo-intro">
+        <div>
+            <p class="eyebrow">{% if am %}የማሳያ ሱቅ{% else %}Interactive demo{% endif %} · {{ today|ethiopian_date }}</p>
+            <h1>{% if am %}ሳባ ልብስ ስፌት{% else %}Saba Tailoring{% endif %}</h1>
+            <p class="subtitle">{% if am %}በእነዚህ የማሳያ ደንበኞች ትዕዛዝ ይመዝግቡ፣ ልብስ ያስረክቡ፣ የዛሬን ገቢ ይመልከቱ።{% else %}Create an order, hand over a garment and watch today’s payments change. All customers are fictional.{% endif %}</p>
+        </div>
+        <a class="button primary" href="{% url 'trial' %}">{% translate "Start a 14-day free trial" %}{% include "shops/icon.html" with name="arrow" %}</a>
+    </div>
+
+    <section id="overview" class="demo-summary" aria-label="{% translate 'Finance' %}">
+        <div>
+            <span>{% translate "Payments received today" %}</span>
+            <strong>{{ receipts.paid|floatformat:"2g" }} <small>{% translate "ETB" %}</small></strong>
+        </div>
+        <div>
+            <span>{% if am %}የዛሬ ቀብድ{% else %}Today’s deposits{% endif %}</span>
+            <strong>{{ receipts.deposits|floatformat:"2g" }} <small>{% translate "ETB" %}</small></strong>
+        </div>
+        <div>
+            <span>{% if am %}ዛሬ ሲረከቡ የተከፈለ{% else %}At pickup today{% endif %}</span>
+            <strong>{{ receipts.final_payments|floatformat:"2g" }} <small>{% translate "ETB" %}</small></strong>
+        </div>
+        <div>
+            <span>{% translate "Balance due" %}</span>
+            <strong>{{ totals.balance|floatformat:"2g" }} <small>{% translate "ETB" %}</small></strong>
+        </div>
+    </section>
+    <nav class="demo-nav">
+        <a href="#new-order">{% include "shops/icon.html" with name="plus" %}{% translate "New order" %}</a>
+        <a href="#orders">{% include "shops/icon.html" with name="orders" %}{% translate "Orders" %} ({{ totals.count }})</a>
+        <a href="#assistant">{% include "shops/icon.html" with name="chat" %}MEKES AI</a>
+    </nav>
+
+    <div class="demo-columns">
+        <section class="card" id="new-order">
+            <h2>{% translate "New order" %}</h2>
+            {% if full %}
+                <p>{% if am %}የማሳያ ሱቁ ሞልቷል። ተጨማሪ ትዕዛዝ ለመመዝገብ እንደገና ይጀምሩ።{% else %}The sample shop is full. Reset the demo to add more orders.{% endif %}</p>
+            {% else %}
+                <form action="{% url 'demo' %}#new-order" method="post" class="stack">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="order">
+                    <fieldset class="demo-customers">
+                        <legend>{% if am %}ደንበኛ መርጠው ልኬቱን ይመልከቱ{% else %}Choose a customer to see measurements{% endif %}</legend>
+                        {% for key, name, sizes in customers %}
+                            <input id="customer-{{ key }}" type="radio" class="sr-only" name="customer" required value="{{ key }}"{% if form.customer.value == key %} checked{% endif %}>
+                            <label for="customer-{{ key }}">{{ name }}</label>
+                            <dl>
+                                <div><dt>{% translate "Chest / bust" %}</dt><dd>{{ sizes.0 }} cm</dd></div>
+                                <div><dt>{% translate "Waist" %}</dt><dd>{{ sizes.1 }} cm</dd></div>
+                                <div><dt>{% translate "Hips" %}</dt><dd>{{ sizes.2 }} cm</dd></div>
+                                <div><dt>{% translate "Shoulder width" %}</dt><dd>{{ sizes.3 }} cm</dd></div>
+                            </dl>
+                        {% endfor %}
+                        {{ form.customer.errors }}
+                    </fieldset>
+                    <div class="pair">
+                        {% include "shops/field.html" with field=form.garment %}
+                        {% include "shops/field.html" with field=form.quantity %}
+                    </div>
+                    <div class="pair">
+                        {% include "shops/field.html" with field=form.unit_price %}
+                        {% include "shops/field.html" with field=form.deposit %}
+                    </div>
+                    <div class="demo-preview" data-order-preview hidden>
+                        <span>{% translate "Total" %} <output></output> {% translate "ETB" %}</span>
+                        <span data-balance-preview>{% translate "Balance due" %} <output></output> {% translate "ETB" %}</span>
+                    </div>
+                    <button class="button primary">{% include "shops/icon.html" with name="plus" %}{% if am %}ትዕዛዝ ይመዝግቡ{% else %}Create order{% endif %}</button>
+                </form>
+            {% endif %}
+        </section>
+        <section class="card" id="orders">
+            <h2>{% translate "Orders" %} <small>· {% translate "Amounts in ETB" %}</small></h2>
+            <p class="demo-help">{% if am %}ልብሱ ዝግጁ ሲሆን ቀሪ ክፍያው አይቆጠርም። ደንበኛው ሲወስድ «አስረክብ» ይጫኑ።{% else %}Mark an order ready, then confirm pickup to collect the balance. The deposit is counted once, on the order date.{% endif %}</p>
+            {% for order in orders %}
+                <article class="demo-order">
+                    <div class="demo-row">
+                        <div>
+                            <b>{{ order.name }}</b>
+                            <small>{{ order.item }} × {{ order.quantity }} · {{ order.placed|ethiopian_date }}</small>
+                        </div>
+                        {% if order.picked_up %}
+                            <span class="demo-paid">{% include "shops/icon.html" with name="check" %}{% translate "Paid in full" %}</span>
+                        {% else %}
+                            <form action="{% url 'demo' %}" method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="order" value="{{ order.id }}">
+                                {% if order.ready %}
+                                    <button class="button primary" name="action" value="pickup">{% if am %}አስረክብ{% else %}Confirm pickup{% endif %}</button>
+                                {% else %}
+                                    <button class="button secondary" name="action" value="ready">{% if am %}ዝግጁ ነው{% else %}Mark ready{% endif %}</button>
+                                {% endif %}
+                            </form>
+                        {% endif %}
+                    </div>
+                    <dl>
+                        <div><dt>{% translate "Total" %}</dt><dd>{{ order.total|floatformat:"2g" }}</dd></div>
+                        <div><dt>{% translate "Deposit" %}</dt><dd>{{ order.deposit|floatformat:"2g" }}</dd></div>
+                        <div><dt>{% translate "Balance due" %}</dt><dd>{{ order.due|floatformat:"2g" }}</dd></div>
+                    </dl>
+                    <small>{% if order.picked_up %}{% translate "Delivered on" %} {{ order.picked_up|ethiopian_date }}{% elif order.ready %}{% translate "Ready" %}{% else %}{% translate "Sewing" %}{% endif %}</small>
+                </article>
+            {% endfor %}
+        </section>
+    </div>
+
+    <section class="card" id="assistant">
+        <div class="demo-row">
+            <h2>{% include "shops/icon.html" with name="chat" %} MEKES AI</h2>
+            <small>{% if am %}ዛሬ {{ remaining }} ከ5 ጥያቄዎች ቀርተዋል{% else %}{{ remaining }} of 5 questions left today{% endif %}</small>
+        </div>
+        {% if answer %}
+            <div class="demo-answer" role="status">
+                <p>{{ answer.label }}{% if answer.period %} · {{ answer.period }}{% endif %}</p>
+                {% if answer.intent == "count" or answer.intent == "unpriced" %}
+                    <strong>{{ answer.value }}</strong>
+                {% elif answer.value == None %}
+                    <strong>{% translate "No orders match these filters." %}</strong>
+                {% else %}
+                    <strong>{{ answer.value|floatformat:"2g" }} {% translate "ETB" %}</strong>
+                {% endif %}
+                {% if answer.intent == "debtors" %}
+                    {% for name, amount in answer.figures.debtors.items %}
+                        <p>{{ name }} · {{ amount|floatformat:"2g" }} {% translate "ETB" %}</p>
+                    {% endfor %}
+                {% elif answer.intent == "paid" or answer.intent == "summary" %}
+                    <p>{% translate "Deposits" %} {{ answer.figures.deposits|floatformat:"2g" }} · {% translate "Payments at pickup" %} {{ answer.figures.final_payments|floatformat:"2g" }}</p>
+                    {% if answer.intent == "summary" %}<p>{% translate "Orders" %} {{ answer.figures.count }} · {% translate "Balance due" %} {{ answer.figures.balance|floatformat:"2g" }} {% translate "ETB" %}</p>{% endif %}
+                {% endif %}
+            </div>
+        {% elif error %}
+            <p class="errorlist" role="alert">{{ error }}</p>
+        {% endif %}
+        {% if remaining %}
+            <form action="{% url 'demo' %}#assistant" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="ask">
+                <label for="demo-question">{% if am %}ስለ ማሳያ ሱቁ ክፍያና ትዕዛዝ ይጠይቁ። ይህ ማሳያ መሠረታዊ ጥያቄዎችን ይመልሳል።{% else %}Ask about sample orders and payments. This demo uses basic mode.{% endif %}</label>
+                <div class="demo-ask">
+                    <input id="demo-question" name="question" maxlength="200" placeholder="{{ prompts.0 }}" required autocomplete="off">
+                    <button class="button primary">{% translate "Ask" %}</button>
+                </div>
+                <div class="demo-prompts">
+                    {% for prompt in prompts %}<button name="prompt" value="{{ prompt }}" formnovalidate>{{ prompt }}</button>{% endfor %}
+                </div>
+            </form>
+        {% else %}
+            <p>{% if am %}የዛሬን 5 ጥያቄዎች ጨርሰዋል። ነገ ይመለሱ ወይም የነፃ ሙከራዎን ይጀምሩ።{% else %}You’ve used today’s 5 questions. Come back tomorrow or start your free trial.{% endif %}</p>
+        {% endif %}
+    </section>
+    <footer class="demo-row">
+        <form method="post" action="{% url 'demo' %}">
+            {% csrf_token %}
+            <button class="text-button" name="action" value="reset">{% if am %}ማሳያውን እንደገና ጀምር{% else %}Reset demo{% endif %}</button>
+            <small>{% if am %}ለ30 ደቂቃ ካልተጠቀሙበት የማሳያ መረጃው ወደ መጀመሪያው ይመለሳል።{% else %}Sample orders reset after 30 minutes of inactivity.{% endif %}</small>
+        </form>
+        <a class="button primary" href="{% url 'trial' %}">{% translate "Start a 14-day free trial" %}{% include "shops/icon.html" with name="arrow" %}</a>
+    </footer>
+</main>
+{% endblock %}

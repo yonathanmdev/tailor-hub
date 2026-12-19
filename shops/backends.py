@@ -25,6 +25,8 @@ class ShopBackend(ModelBackend):
         if error:
             if request is not None:
                 request.subscription_error = error
+                if not settings.CUSTOMER_MODE and user.is_owner and user.shop.is_trial:
+                    request.expired_trial_owner = user
             return None
         return user
 

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unavailable">ከMEKES ጋር መገናኘት አልተቻለም። የኢንተርኔት ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።</string>
+    <string name="retry">እንደገና ሞክር</string>
+    <string name="no_dialer">በዚህ መሣሪያ ላይ ለመደወል የሚያስችል መተግበሪያ የለም።</string>
+</resources>

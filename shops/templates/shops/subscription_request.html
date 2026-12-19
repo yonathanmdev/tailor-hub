@@ -1,0 +1,24 @@
+{% extends "shops/auth.html" %}
+{% load i18n %}
+{% block title %}{% translate "Request a subscription" %}{% endblock %}
+{% block form_content %}
+<p class="eyebrow">{{ shop.name }}</p>
+<h1>{% translate "Request a subscription" %}</h1>
+{% if shop.upgrade_requested_at %}
+    <p class="subtitle">{% translate "Subscription requested. The administrator can now contact you by phone." %}</p>
+{% else %}
+    <p class="subtitle">
+        {% if LANGUAGE_CODE == "am" %}ይህ ቁጥር የሱቅዎ ስልክ ሆኖ ይመዘገባል። የMEKES አስተዳዳሪ ስለ ደንበኝነት አማራጮችና ክፍያ ለማነጋገር ይጠቀምበታል። ጥያቄውን ሲልኩ ክፍያ አይፈጸምም።
+        {% else %}We’ll save this as your shop phone number so the MEKES administrator can contact you about plans and payment. Sending a request won’t charge you or change your trial dates.{% endif %}
+    </p>
+    <form method="post" class="stack">
+        {% csrf_token %}
+        {% include "shops/field.html" with field=form.phone %}
+        <button class="button primary" type="submit">{% translate "Send request" %} {% include "shops/icon.html" with name="arrow" %}</button>
+    </form>
+{% endif %}
+<p class="alternative">
+    {% if user.is_authenticated %}<a href="{% url 'dashboard' %}">{% translate "Overview" %}</a>
+    {% else %}<a href="{% url 'login' %}">{% translate "Back to sign in" %}</a>{% endif %}
+</p>
+{% endblock %}
