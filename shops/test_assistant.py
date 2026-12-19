@@ -119,6 +119,44 @@ class ShopAssistantTests(TestCase):
             number = Order.objects.get(customer__branch=branch).number
             self.assertEqual(self.ask(number).context["count"], 0)
 
+    def test_amharic_customer_search_uses_name_first_in_both_scripts(self):
+        self.client.post(reverse("set_language"), {"language": "am"})
+        page = self.client.get(self.url)
+        self.assertContains(page, "«ሰላምን ፈልግልኝ»")
+        self.assertNotContains(page, "«ፈልግ ሰላም»")
+        with patch("shops.finance_llm.predict") as model:
+            for branch, name, questions in (
+                (self.main, "ሰላም በቀለ", ("ሰላም ፈልግ", "ሰላምን ፈልግ", "ሰላምን ፈልግልኝ")),
+                (self.second, "Selam Bekele", ("selam felg", "selamn felg", "selamn felglign")),
+            ):
+                person = Customer.objects.create(branch=branch, full_name=name)
+                for question in questions:
+                    with self.subTest(question=question):
+                        reply = self.ask(question, branch=branch.pk)
+                        self.assertEqual(reply.context["people"], [person])
+                        self.assertContains(reply, reverse("customer_detail", args=[person.pk]))
+            model.assert_not_called()
+
+    def test_amharic_lookup_preserves_names_ending_in_n(self):
+        for name, similar, question in (
+            ("ሔለን", "ሔለና", "ሔለን ፈልግልኝ።"),
+            ("Helen", "Hele", "Helen felg?"),
+        ):
+            with self.subTest(name=name):
+                person = Customer.objects.create(branch=self.main, full_name=name)
+                Customer.objects.create(branch=self.main, full_name=similar)
+                self.assertEqual(self.ask(question).context["people"], [person])
+
+    def test_amharic_customer_search_respects_branch_shop_and_archives(self):
+        person = Customer.objects.create(branch=self.second, full_name="ሰላም ተስፋዬ")
+        Customer.objects.create(branch=self.second, full_name="ሰላም ሀይሉ", is_archived=True)
+        Customer.objects.create(branch=self.main, full_name="ሰላም አበበ")
+        Customer.objects.create(branch=self.other, full_name="ሰላም አለሙ")
+        self.assertEqual(self.ask("ሰላምን ፈልግልኝ").context["count"], 2)
+        self.assertEqual(self.ask("ሰላምን ፈልግ", branch=self.second.pk).context["people"], [person])
+        self.client.force_login(self.staff)
+        self.assertEqual(self.ask("ሰላም ፈልግ").context["people"], [person])
+
     def test_admin_and_daily_limit(self):
         policy = AssistantPolicy.objects.create(shop=self.shop, daily_limit=1)
         self.assertContains(self.ask("Open orders"), "Liya")

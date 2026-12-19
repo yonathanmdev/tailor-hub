@@ -32,7 +32,7 @@
         <div class="th-chips">
             {% for suggestion in suggestions %}<button type="submit" name="suggestion" value="{{ suggestion }}" formnovalidate>{{ suggestion }}</button>{% endfor %}
         </div>
-        <div class="th-notes"><small>{% if am %}ደንበኛ ለማግኘት «ፈልግ ሰላም» ብለው ይጻፉ።{% else %}Try “Find Selam” to look up a customer.{% endif %}</small>
+        <div class="th-notes"><small>{% if am %}ደንበኛ ለማግኘት «ሰላምን ፈልግልኝ» ብለው ይጻፉ።{% else %}Try “Find Selam” to look up a customer.{% endif %}</small>
         <small><b id="th-left">{{ remaining }}</b> / {{ limit }} {% if am %}ዛሬ ቀሪ{% else %}left today{% endif %}</small></div>
         <p id="th-status" role="status" data-wait="{% if am %}በማየት ላይ…{% else %}Checking…{% endif %}" data-failed="{% if am %}ገጹን ያድሱና እንደገና ይሞክሩ።{% else %}Refresh the page and try again.{% endif %}"></p>
     </form>
