@@ -3,6 +3,8 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
+from contextlib import nullcontext
 from tempfile import TemporaryDirectory
 from threading import Lock
 
@@ -55,7 +57,10 @@ def _paths():
 
 
 def installed():
-    return bool(settings.FINANCE_AI_DIR) and all(path.is_file() for path in _paths())
+    folder = settings.FINANCE_AI_DIR
+    if not folder or (settings.HOSTED_QWEN and not (folder / "enabled").is_file()):
+        return False
+    return all(path.is_file() for path in _paths())
 
 
 def _complete(question, system=SYSTEM, grammar=GRAMMAR):
@@ -72,16 +77,27 @@ def _complete(question, system=SYSTEM, grammar=GRAMMAR):
         source.write_text(prompt, encoding="utf-8", newline="\n")
         env = {name: os.environ[name] for name in ("SystemRoot", "TEMP", "TMP") if name in os.environ}
         env["LD_LIBRARY_PATH"] = str(executable.parent)
-        result = subprocess.run(
-            [
-                str(executable), "-m", str(model), "-f", str(source), "--grammar", grammar,
-                "--no-conversation", "--no-display-prompt", "--no-warmup", "--no-escape",
-                "--offline", "--temp", "0", "-n", "16", "-c", "2048", "-t", "4",
-            ],
-            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-            check=True, timeout=20, cwd=executable.parent, env=env,
-            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
-        )
+        command = [
+            str(executable), "-m", str(model), "-f", str(source), "--grammar", grammar,
+            "--no-conversation", "--no-display-prompt", "--no-warmup", "--no-escape",
+            "--offline", "--temp", "0", "-n", "16", "-c", "2048",
+        ]
+        slot = nullcontext()
+        if settings.HOSTED_QWEN:
+            from . import qwen_guard
+            slot = qwen_guard.inference_slot(settings.FINANCE_AI_DIR)
+            env.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
+            command = [sys.executable, "-I", "-S", qwen_guard.__file__, *command,
+                       "-t", "1", "-tb", "1", "-b", "64", "-ub", "64"]
+        else:
+            command.extend(["-t", "4"])
+        with slot as lock_fd:
+            result = subprocess.run(
+                command, pass_fds=() if lock_fd is None else (lock_fd,),
+                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                check=True, timeout=16 if settings.HOSTED_QWEN else 20, cwd=executable.parent, env=env,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
     return result.stdout.decode("utf-8").strip().removesuffix(" [end of text]")
 
 
@@ -109,10 +125,12 @@ def predict(question, *, extra=None):
 def read_question(question):
     """Let free-form text reach Qwen without requiring a vocabulary match."""
     terms, period = question_parts(question)
+    basic = basic_intent(terms)
+    if settings.HOSTED_QWEN and basic:
+        return basic, period, False
     prediction = predict(question)
     # Cross-check against unambiguous wording, especially short transliterations
     # where a small model can confuse paid amounts, sales and deposits.
-    basic = basic_intent(terms)
     if basic and basic != prediction:
         return basic, period, False
     if not prediction:

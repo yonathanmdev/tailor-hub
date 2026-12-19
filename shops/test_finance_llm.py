@@ -1,6 +1,8 @@
 from pathlib import Path
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
+from unittest import skipUnless
 from unittest.mock import patch
 
 from django.core.exceptions import ValidationError
@@ -22,6 +24,38 @@ class LocalModelTests(SimpleTestCase):
         executable.parent.mkdir()
         executable.touch()
         model.touch()
+
+    def test_hosted_model_requires_explicit_activation_and_skips_known_questions(self):
+        with self.settings(HOSTED_QWEN=True), patch.object(finance_llm, "_complete") as complete:
+            self.assertFalse(finance_llm.installed())
+            self.assertIsNone(finance_llm.predict("something new"))
+            (finance_llm._paths()[1].parent / "enabled").touch()
+            self.assertTrue(finance_llm.installed())
+            self.assertEqual(finance_llm.read_question("ዛሬ ስንት ብር ሠራሁ?"), ("paid", "today", False))
+            complete.assert_not_called()
+
+    @skipUnless(sys.platform == "linux", "Linux cPanel")
+    def test_hosted_workers_share_one_slot_and_cooldown(self):
+        from .qwen_guard import inference_slot
+
+        folder = finance_llm._paths()[1].parent
+        (folder / "enabled").touch()
+        with self.settings(HOSTED_QWEN=True), patch("subprocess.run") as run:
+            run.return_value.stdout = b"income"
+            with inference_slot(folder):
+                with self.assertRaises(BlockingIOError):
+                    with inference_slot(folder):
+                        self.fail("overlapping workers")
+                self.assertIsNone(finance_llm.predict("A question"))
+            self.assertIsNone(finance_llm.predict("Another question"))
+            run.assert_not_called()
+            with patch("time.time", return_value=(folder / "last-start").stat().st_mtime + 61):
+                self.assertEqual(finance_llm.predict("New question"), "paid")
+            cmd = run.call_args.args[0]
+            for option in ("-t", "-tb"):
+                self.assertEqual(cmd[cmd.index(option) + 1], "1")
+            self.assertEqual(run.call_args.kwargs["timeout"], 16)
+            self.assertEqual(len(run.call_args.kwargs["pass_fds"]), 1)
 
     def test_model_can_interpret_new_wording_without_matching_examples(self):
         question = "How much money came in at the shop on the previous day?"

@@ -9,6 +9,7 @@ from .edition import CUSTOMER as CUSTOMER_MODE
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR.parent / "data" if CUSTOMER_MODE else BASE_DIR
 FINANCE_AI_DIR = DATA_DIR / ".finance-ai"
+HOSTED_QWEN = False
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 SIGNING_KEY_PATH = BASE_DIR / ".licenses" / "signing.pem"
 

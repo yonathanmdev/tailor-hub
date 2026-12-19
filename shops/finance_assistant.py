@@ -47,7 +47,7 @@ EXAMPLES = {
         "paid", "amount paid", "total payments", "payments", "payment", "money received", "received",
         "collected", "money collected", "customers paid", "customers pay", "paid orders", "money coming in",
         "income", "make", "made", "earn", "earned", "bring in", "collect", "receive", "total cash collected",
-        "money got", "total income", "income earned", "payments received", "till intake",
+        "money got", "total income", "income earned", "payments received", "till intake", "takings",
         "deposits and final payments", "deposits and payments at pickup",
         "የተከፈለ ገንዘብ", "የገባ ገንዘብ", "ቀብድ እና ቀሪ ክፍያ", "ቀብድና ቀሪ ክፍያ", "ቀብድና ቀሪ ክፍያ ገባ",
         "የተከፈለ", "የተከፈለው ገንዘብ", "ተከፈለ", "ተከፍሏል", "ገቢ", "ገቢው", "ገቢዬ", "ገቢያችን", "ገባ", "አገኘሁ", "ክፍያ",

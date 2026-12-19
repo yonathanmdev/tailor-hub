@@ -17,6 +17,7 @@ class FinanceQuestionTests(SimpleTestCase):
     def test_supported_questions_and_order_dates(self):
         for question, intent, period in (
             ("HOW much is due?", "balance", None),
+            ("What are our takings for today?", "paid", "today"),
             ("How much do customers still owe me?", "balance", None),
             ("What is the payment due?", "balance", None),
             ("How much did customers pay in deposits?", "deposits", None),

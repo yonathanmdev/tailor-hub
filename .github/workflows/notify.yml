@@ -49,3 +49,19 @@ jobs:
           done
           echo "::error::cPanel did not confirm this release. Check the private deployment log."
           exit 1
+      - name: Check the managed server and install Qwen only after a successful bounded probe
+        if: github.event.workflow_run.head_sha == github.sha
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" |
+            jq -e --arg sha "$GITHUB_SHA" --arg repo "$GITHUB_REPOSITORY" \
+              'any(.[]; .merged_at and .base.ref=="main" and .head.repo.full_name==$repo and .head.ref=="mekes-qwen-limits" and .merge_commit_sha==$sha)' >/dev/null || exit 0
+          sleep 8
+          jwt=$(curl -fsS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=tailorhub.ltbdev.com" | jq -er .value)
+          echo "::add-mask::$jwt"
+          printf '%s' "$jwt" | curl --fail-with-body --silent --show-error --connect-timeout 10 --max-time 225 \
+            -H 'Content-Type: application/jwt' -H 'X-Mekes-Install: qwen' --data-binary @- https://tailorhub.ltbdev.com/_deploy/ | tee "$RUNNER_TEMP/qwen.txt"
+          grep -qx 'Enabled' "$RUNNER_TEMP/qwen.txt"
