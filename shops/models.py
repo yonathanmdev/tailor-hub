@@ -88,6 +88,43 @@ class Shop(models.Model):
         return self.name
 
 
+class AssistantPolicy(models.Model):
+    """One counter per shop. No questions, replies or customer data are retained."""
+    shop = models.OneToOneField(Shop, primary_key=True, related_name="assistant_policy",
+                                on_delete=models.CASCADE)
+    enabled = models.BooleanField(default=True)
+    daily_limit = models.PositiveIntegerField(default=100, help_text="Questions per shop per local day.")
+    usage_date = models.DateField(null=True, editable=False)
+    used = models.PositiveIntegerField(default=0, editable=False)
+
+    class Meta:
+        verbose_name = "AI assistant"
+        verbose_name_plural = "AI assistants"
+
+    def __str__(self):
+        return self.shop.name
+
+    @classmethod
+    def available(cls, shop):
+        return not cls.objects.filter(shop=shop, enabled=False).exists()
+
+    @classmethod
+    @transaction.atomic
+    def reserve(cls, shop):
+        today = timezone.localdate()
+        policy, _ = cls.objects.select_for_update().get_or_create(shop=shop)
+        if not policy.enabled:
+            from django.core.exceptions import PermissionDenied
+            raise PermissionDenied
+        if policy.usage_date != today:
+            policy.used, policy.usage_date = 0, today
+        if policy.used >= policy.daily_limit:
+            return False
+        policy.used += 1
+        policy.save(update_fields=["usage_date", "used"])
+        return True
+
+
 class BranchNameConstraint(models.UniqueConstraint):
     """Recognize the equivalent generated-column index installed by 0014."""
 

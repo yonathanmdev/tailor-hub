@@ -17,15 +17,17 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.debug import sensitive_post_parameters
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_http_methods, require_POST
 
+from . import finance_llm
 from .delivery import available_channels
-from .finance import filter_sales, finance_summary, sales
+from .finance import PERIODS, filter_by_state, finance_summary, ledger_orders, period_range, sales
+from .finance_assistant import SUGGESTIONS, answer_question, interpret_question, question_branch
 from .forms import (
     BranchForm, CustomerForm, MeasurementForm, MemberForm, NewMemberForm,
     OrderForm, OrderProgressForm, ProfileForm, RegistrationForm, ShopForm,
 )
-from .models import Branch, Customer, Measurement, Order, User, phone_digits
+from .models import AssistantPolicy, Branch, Customer, Measurement, Order, User, phone_digits
 from .order_filters import filter_orders
 from .tracking_dashboard import tracking_summary
 
@@ -84,6 +86,14 @@ def register(request):
 @login_not_required
 def registration_pending(request):
     return render(request, "shops/pending.html")
+
+
+@login_not_required
+@require_http_methods(["GET", "HEAD"])
+def landing(request):
+    if request.user.is_authenticated:
+        return redirect("dashboard")
+    return render(request, "shops/landing.html")
 
 
 def dashboard(request):
@@ -180,32 +190,84 @@ def customer_search(query):
     return match
 
 
+def selected_branch(branches, selected):
+    if selected:
+        return get_object_or_404(branches, pk=query_uuid(selected))
+
+
 def branch_filter(request):
     if not request.user.is_owner:
         return None, None
     branches = request.user.shop.branches.all()
-    selected = request.GET.get("branch")
-    if not selected:
-        return branches, None
-    return branches, get_object_or_404(branches, pk=query_uuid(selected)).pk
+    branch = selected_branch(branches, request.GET.get("branch"))
+    return branches, branch.pk if branch else None
 
 
 @owner_required
 def finance(request):
     branches, branch_id = branch_filter(request)
-    orders = sales(request.user.shop)
-    if branch_id:
-        orders = orders.filter(customer__branch_id=branch_id)
+    orders = sales(request.user.shop, branch_id)
     period = request.GET.get("period", "all")
     state = request.GET.get("state", "")
-    orders = filter_sales(orders, period, state, timezone.localdate())
-    totals = finance_summary(orders)
-    rows = orders.select_related("customer__branch").defer("notes", "measurement_snapshot")
+    basis = request.GET.get("basis", "orders")
+    start, end = period_range(period, timezone.localdate())
+    orders = filter_by_state(orders, state)
+    rows = ledger_orders(orders, basis, start, end)
+    totals = finance_summary(orders, start, end)
+    rows = rows.select_related("customer__branch").defer("notes", "measurement_snapshot")
     page = Paginator(rows, 20).get_page(request.GET.get("page"))
+    if basis == "payments":
+        for order in page.object_list:
+            order.received_deposit = order.deposit if order.has_deposit else 0
+            order.received_final = order.total - order.deposit if order.has_final else 0
+            order.received = order.received_deposit + order.received_final
     return render(request, "shops/finance.html", {
         "finance": totals, "page": page, "branches": branches, "branch_id": branch_id,
-        "period": period, "state": state,
+        "period": period, "periods": PERIODS, "state": state, "basis": basis,
     })
+
+
+@owner_required
+@require_http_methods(["GET", "POST"])
+@sensitive_post_parameters("question", "example")
+def finance_assistant(request):
+    asking = request.method == "POST"
+    params = request.POST if asking else request.GET
+    shop = request.user.shop
+    if not AssistantPolicy.available(shop):
+        raise PermissionDenied
+    branches = shop.branches.all()
+    branch = selected_branch(branches, params.get("branch"))
+    period = params.get("period", "all")
+    if period not in PERIODS:
+        raise Http404
+
+    context = {
+        "branches": branches, "branch": branch, "periods": PERIODS, "suggestions": SUGGESTIONS,
+        "llm_installed": finance_llm.installed(),
+    }
+    if asking:
+        question = params.get("example", params.get("question", "")).strip()
+        try:
+            if question and len(question) <= 200 and not AssistantPolicy.reserve(shop):
+                from .assistant import limit_error
+                raise limit_error()
+            if "example" in params:
+                intent, requested_period = interpret_question(question)
+            else:
+                text, branch = question_branch(question, branches, branch)
+                context["branch"] = branch
+                intent, requested_period, context["used_llm"] = finance_llm.read_question(text)
+        except ValidationError as error:
+            context["error"] = error.message
+        else:
+            period = requested_period or period
+            context["answer"] = answer_question(
+                shop, branch.pk if branch else None, period, intent, timezone.localdate(),
+            )
+        context["question"] = question[:200]
+    context["period"] = period
+    return render(request, "shops/finance_assistant.html", context)
 
 
 def customer_list(request, choosing=False):

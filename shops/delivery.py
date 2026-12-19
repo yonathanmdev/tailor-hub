@@ -155,11 +155,11 @@ def send_code(channel, destination, code, *, verifying=False):
     if not isinstance(code, str) or not re.fullmatch("[0-9]+", code):
         return False
     if verifying:
-        subject = _("Tailor Hub verification code")
-        message = _("Your Tailor Hub contact verification code is %(code)s. It expires in 10 minutes. Do not share it.")
+        subject = _("MEKES verification code")
+        message = _("Your MEKES contact verification code is %(code)s. It expires in 10 minutes. Do not share it.")
     else:
-        subject = _("Tailor Hub password reset")
-        message = _("Your Tailor Hub password reset code is %(code)s. It expires in 10 minutes. Do not share it.")
+        subject = _("MEKES password reset")
+        message = _("Your MEKES password reset code is %(code)s. It expires in 10 minutes. Do not share it.")
     started = monotonic()
     stage = "prepare"
     sent = False

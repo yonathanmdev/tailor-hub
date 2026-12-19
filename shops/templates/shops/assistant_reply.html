@@ -1,0 +1,60 @@
+{% load i18n ethiopian %}
+<article class="th-turn" data-topic="{{ topic }}" data-remaining="{{ remaining }}" data-branch="{{ branch.pk }}">
+    {% if question %}<p class="th-question">{{ question }}</p>{% endif %}
+    <div class="th-answer">
+        <div class="th-meta">{% if branch %}{{ branch.name }}{% else %}{% translate "All branches" %}{% endif %}{% if period_label %} · {{ period_label }}{% endif %}{% if used_model %} · Qwen{% endif %}</div>
+        {% if error %}<p role="alert">{{ error }}</p>
+        {% elif breakdown %}
+            <section class="th-breakdown">
+                <h2>{% if filtered_status %}{{ filtered_status }}{% elif am %}ትዕዛዞች በሁኔታ{% else %}Orders by status{% endif %} <b>{{ breakdown.total }}</b></h2>
+                <p class="th-caption">{% translate "Order date" %} · {{ breakdown_period }} · {% if am %}በማህደር ያሉትን ሳይጨምር{% else %}Excludes archives{% endif %}</p>
+                {% if by_branch %}
+                    <h3>{% if am %}በቅርንጫፍ{% else %}By branch{% endif %}</h3>
+                    {% for group in by_branch %}
+                        <details>
+                            <summary>{{ group.name }} <b>{{ group.total }}</b></summary>
+                            {% include "shops/assistant_counts.html" with group=group %}
+                        </details>
+                    {% endfor %}
+                    <h3>{% translate "All branches" %}</h3>
+                {% endif %}
+                {% include "shops/assistant_counts.html" with group=breakdown %}
+            </section>
+        {% elif report %}
+            {% if report.intent == "summary" %}
+            <h2>{% translate "Financial summary" %}</h2>
+            <dl class="th-metrics">
+                <div><dt>{% translate "Payments received" %}</dt><dd>{{ report.totals.paid|floatformat:"2g" }} <small>{% translate "ETB" %}</small></dd></div>
+                <div><dt>{% translate "Balance due" %}</dt><dd>{% if report.unpriced and report.count == report.unpriced %}—{% else %}{{ report.totals.balance|floatformat:"2g" }} <small>{% translate "ETB" %}</small>{% endif %}</dd></div>
+                <div><dt>{% translate "Orders" %}</dt><dd>{{ report.count }}</dd></div>
+            </dl>
+            {% else %}
+            <h2>{{ report.label }}</h2>
+            <p class="th-value">{% if report.value == None %}{% if report.count %}{% translate "Price pending" %}{% else %}{% translate "No orders match these filters." %}{% endif %}{% elif report.intent == "count" or report.intent == "unpriced" %}{{ report.value }}{% else %}{{ report.value|floatformat:"2g" }} <small>{% translate "ETB" %}</small>{% endif %}</p>
+            {% endif %}
+            {% if report.unpriced %}<small>{% translate "Price pending" %} · {{ report.unpriced }}</small>{% endif %}
+            {% for person in report.customers %}
+                <a class="th-result" href="{% url 'customer_detail' person.id %}"><span>{{ person.name }} · {{ person.branch }}</span><b>{{ person.balance|floatformat:"2g" }} {% translate "ETB" %}</b></a>
+            {% endfor %}
+            {% if report.intent == 'summary' or report.intent == 'paid' %}
+                <p class="th-caption">{% translate "Deposits count on the order date. The remaining payment counts when the order is marked as delivered." %}</p>
+            {% endif %}
+            <a class="th-detail" href="{{ report.report_url }}">{% translate "View report" %} →</a>
+        {% else %}
+            <h2>{{ label }} · {{ count }}</h2>
+            {% for order in orders %}
+                <a class="th-result" href="{% url 'order_detail' order.pk %}">
+                    <span><b>{{ order.customer.full_name }}</b><small>{{ order.number }} · {{ order.get_garment_display }}</small></span>
+                    <span>{{ order.get_status_display }}<small>{% if appointments %}{{ order.appointment_time|time:"H:i" }}{% elif order.delivery_on %}{{ order.delivery_on|ethiopian_date }}{% endif %}</small></span>
+                </a>
+            {% endfor %}
+            {% for person in people %}
+                <div class="th-result"><a href="{% url 'customer_detail' person.pk %}">{{ person.full_name }}<small>{{ person.branch.name }}</small></a>
+                <a href="{% url 'order_add' person.pk %}">+ {% translate "New order" %}</a></div>
+            {% endfor %}
+            {% if not count %}<p>{% if am %}ምንም አልተገኘም።{% else %}No matches found.{% endif %}</p>{% endif %}
+            {% if count > 8 %}<small>{% if am %}የመጀመሪያዎቹ 8 ብቻ ታይተዋል።{% else %}Showing the first 8 results.{% endif %}</small>{% endif %}
+            {% if more %}<a class="th-detail" href="{{ more }}">{% translate "Orders" %} →</a>{% endif %}
+        {% endif %}
+    </div>
+</article>

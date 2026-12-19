@@ -1,0 +1,45 @@
+.mekes { background: linear-gradient(115deg,#fffcf4,#f5ecd8); color: var(--ink); }
+.mekes header, .mekes footer, .mekes nav, .mk-actions {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.mekes header, .mekes footer { padding-block: 22px; }
+.mekes header { border-bottom: 1px solid #17483d29; }
+.mekes .brand { letter-spacing: .015em; }
+.mk-hero, .mk-demo {
+    display: grid; grid-template-columns: 1.08fr 1fr; align-items: center;
+    gap: 5%; padding-block: clamp(54px,7vw,105px);
+}
+.mekes .mk-tag, .mk-sample small {
+    color: var(--copper); font-size: .82rem; font-weight: 700;
+    letter-spacing: .09em; text-transform: uppercase;
+}
+.mk-hero h1 { font: 530 clamp(2.7rem,5.3vw,4.65rem)/1.07 var(--serif); letter-spacing: -.055em; margin: 22px 0; }
+.mk-hero em { color: var(--leaf); }
+:lang(am) .mk-hero h1 { line-height: 1.3; letter-spacing: 0; }
+:lang(am) .mk-hero em { font-style: normal; }
+.mk-lead, .mk-demo p { font-size: 1.12rem; line-height: 1.7; max-width: 43ch; }
+.mk-actions { justify-content: flex-start; flex-wrap: wrap; margin-top: 30px; font-weight: 600; }
+.mk-actions .button { padding: 15px 22px; }
+.mk-art img { width: 100%; height: auto; display: block; }
+.mk-art .ruler { width: 100%; margin: 16px 0 0; }
+.mk-features { background: var(--green); color: white; }
+.mk-features .wrap { display: grid; grid-template-columns: repeat(3,1fr); gap: 6%; padding-block: 52px; }
+.mk-features svg { width: 30px; height: 30px; color: #f6c884; }
+.mk-features h2 { color: var(--ivory); margin: 16px 0 8px; font-size: 1.45rem; }
+.mk-features p { color: #d9e7df; line-height: 1.7; margin: 0; }
+.mk-demo h2 { font: 540 clamp(2rem,4vw,3.2rem)/1.2 var(--serif); margin: 16px 0; }
+.mk-sample { padding: clamp(20px,3vw,36px); border: 1px dashed #b29872; background: #fffdf8; border-radius: 20px; }
+.mk-sample p { margin: 24px 0 24px auto; padding: 10px 16px; background: #e1eee7; border-radius: 16px 16px 0; }
+.mk-sample strong, .mk-sample span { display: flex; gap: 10px; align-items: center; }
+.mk-sample span { justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e6ddcd; }
+.mekes footer { border-top: 1px solid #17483d29; }
+@media (max-width: 760px) {
+    .mekes header, .mekes nav { gap: 8px; flex-wrap: wrap; }
+    .mekes .brand { font-size: 1.14rem; gap: 5px; }
+    .mekes .brand img { width: 30px; height: 30px; }
+    .mekes header .button { padding: 9px 12px; }
+    .mk-hero, .mk-features .wrap, .mk-demo { grid-template-columns: 1fr; gap: 32px; padding-block: 42px; }
+    .mk-art { width: min(90%,400px); margin: auto; }
+    .mk-actions { gap: 16px; font-size: .92rem; }
+    .mk-hero h1 { font-size: clamp(2.1rem,10vw,3.7rem); }
+}

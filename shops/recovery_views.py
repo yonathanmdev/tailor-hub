@@ -208,7 +208,7 @@ def recovery_contact(request, channel, remove=False):
         title = _("Verify email") if channel == "email" else _("Verify phone")
         subtitle = _("Use a private address or number that only you can access.")
         if channel == "email":
-            subtitle = _("Enter your personal email and your current Tailor Hub password. Keep your email password private.")
+            subtitle = _("Enter your personal email and your current MEKES password. Keep your email password private.")
         if form.is_valid():
             record, contact, code = recovery.issue_code(
                 request, request.user.username, channel, contact=form.cleaned_data["destination"],

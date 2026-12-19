@@ -1,0 +1,143 @@
+{% extends "shops/base.html" %}
+{% load static i18n ethiopian %}
+{% block title %}{% translate "Finance assistant" %}{% endblock %}
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'shops/finance.css' %}">
+    <link rel="stylesheet" href="{% static 'shops/finance_assistant.css' %}">
+{% endblock %}
+{% block content %}
+<div class="finance-assistant">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">{{ user.shop.name }}</p>
+            <h1>{% translate "Finance assistant" %}</h1>
+        </div>
+        <a class="button secondary" href="{% url 'finance' %}?period={{ period }}{% if branch %}&amp;branch={{ branch.pk }}{% endif %}">
+            {% include "shops/icon.html" with name="wallet" %}{% translate "View report" %}
+        </a>
+    </div>
+    <form method="post" action="{% url 'finance_assistant' %}#reply" class="card ask-finance">
+        {% csrf_token %}
+        <div class="pair">
+            <div class="field">
+                <label for="branch">{% translate "Branch" %}</label>
+                <select name="branch" id="branch">
+                    <option value="">{% translate "All branches" %}</option>
+                    {% for choice in branches %}
+                        <option value="{{ choice.pk }}"{% if choice == branch %} selected{% endif %}>{{ choice.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field">
+                <label for="period">{% translate "Period" %}</label>
+                <select name="period" id="period">
+                    {% include "shops/finance_period_options.html" %}
+                </select>
+            </div>
+        </div>
+        <div class="field">
+            <label for="question">{% translate "Ask in your own words" %}</label>
+            <div class="question-line">
+                <input id="question" name="question" required maxlength="200" autocomplete="off"
+                       placeholder="{% translate 'How much did I make today?' %}"{% if error %} value="{{ question }}" aria-invalid="true" aria-describedby="reply"{% endif %}>
+                <button class="button primary">{% translate "Ask" %}{% include "shops/icon.html" with name="arrow" %}</button>
+            </div>
+            <small>
+                {% if llm_installed %}
+                    {% translate "Local AI" %} · Qwen3.5 · {% translate "English, Amharic or Amharic in Latin letters" %}
+                {% else %}
+                    {% if LANGUAGE_CODE == "am" %}የገቢ፣ የቀብድ ወይም የቀሪ ክፍያ ጥያቄ ያስገቡ።{% else %}Ask about payments, deposits or balances in English or Amharic.{% endif %}
+                {% endif %}
+            </small>
+        </div>
+        <details>
+            <summary>{% translate "Quick reports" %}</summary>
+            <div class="finance-examples">
+                {% for suggestion in suggestions %}
+                    <button name="example" value="{{ suggestion }}" formnovalidate>{{ suggestion }}</button>
+                {% endfor %}
+            </div>
+        </details>
+    </form>
+    {% if error %}
+        <p class="nonfield errorlist" id="reply" role="alert">{{ error }}</p>
+    {% elif answer %}
+        <section id="reply" aria-label="{{ answer.label }}">
+            <h2>{% include "shops/icon.html" with name="chat" %}{{ question }}</h2>
+            <p class="answer-scope">
+                {% if used_llm %}Qwen3.5 · {% elif used_llm == False %}{% translate "Basic mode" %} · {% endif %}
+                {% if branch %}{{ branch.name }}{% else %}{% translate "All branches" %}{% endif %} ·
+                {% if answer.basis == "pickups" %}{% translate "Delivered on" %} ·
+                {% elif answer.basis == "orders" and answer.intent != "summary" %}{% translate "Order date" %} ·
+                {% endif %}
+                {% if answer.start %}
+                    {{ answer.start|ethiopian_date }}{% if answer.start != answer.end %} – {{ answer.end|ethiopian_date }}{% endif %}
+                {% else %}{% translate "All time" %}{% endif %}
+            </p>
+            {% if answer.intent == "summary" %}
+                {% include "shops/finance_summary.html" with finance=answer.totals %}
+            {% else %}
+                <div class="card assistant-result">
+                    <div class="answer-metric">
+                        <span>
+                            {% if answer.intent == "paid" and period == "today" %}
+                                {% translate "Payments received today" %}
+                            {% else %}
+                                {{ answer.label }}
+                            {% endif %}
+                        </span>
+                        {% if answer.intent == "unpriced" or answer.intent == "count" %}
+                            <strong>{{ answer.value }}</strong>
+                        {% elif not answer.count and answer.basis != "payments" and answer.intent != "deposits" %}
+                            <strong>{% translate "No orders match these filters." %}</strong>
+                        {% elif answer.value == None %}
+                            <strong>{% translate "Price pending" %}</strong>
+                        {% else %}
+                            <strong>{{ answer.value|floatformat:"2g" }} <small>{% translate "ETB" %}</small></strong>
+                        {% endif %}
+                    </div>
+                    {% if answer.intent == 'paid' %}
+                        <div class="finance-breakdown">
+                            {% include "shops/finance_receipts.html" with finance=answer.totals %}
+                        </div>
+                    {% elif answer.count and answer.basis != "payments" and answer.intent != "count" and answer.intent != "unpriced" %}
+                        <p class="answer-detail">
+                            {% blocktranslate count count=answer.count %}{{ count }} order{% plural %}{{ count }} orders{% endblocktranslate %}
+                            {% if answer.intent == 'average' %}
+                                · {% translate "The average includes only orders with a price." %}
+                            {% elif answer.intent == 'delivered' %}
+                                · {% translate "Full value of orders picked up, including earlier deposits." %}
+                            {% elif answer.intent == 'deposits' %}
+                                · {% translate "Deposits are already included in the amount paid." %}
+                            {% endif %}
+                            {% if answer.unpriced %}
+                                · {% translate "Price pending" %} ({{ answer.unpriced }})
+                            {% endif %}
+                        </p>
+                    {% endif %}
+                    {% if answer.customers %}
+                        <h3>{% translate "Largest customer balances" %}</h3>
+                        {% for customer in answer.customers %}
+                            <a class="row" href="{% url 'customer_detail' customer.id %}">
+                                <span class="row-text">{{ customer.name }}<small>{{ customer.branch }}</small></span>
+                                <span>{{ customer.balance|floatformat:"2g" }} {% translate "ETB" %}</span>
+                                {% include "shops/icon.html" with name="arrow" %}
+                            </a>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            {% endif %}
+            <a class="report-link" href="{{ answer.report_url }}">
+                {% if answer.basis == "payments" %}{% translate "View payment details" %}{% else %}{% translate "View matching orders" %}{% endif %}
+                {% include "shops/icon.html" with name="arrow" %}
+            </a>
+        </section>
+    {% endif %}
+    <div class="assistant-notes">
+        {% if not answer or answer.basis == "payments" or answer.intent == "deposits" %}
+            <p>{% translate "Deposits count on the order date. The remaining payment counts when the order is marked as delivered." %}</p>
+        {% endif %}
+        <p>{% include "shops/icon.html" with name="lock" %}{% translate "Works offline. Your questions stay in MEKES." %}</p>
+    </div>
+</div>
+{% endblock %}

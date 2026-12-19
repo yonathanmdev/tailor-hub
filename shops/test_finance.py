@@ -67,7 +67,7 @@ class FinanceTests(TestCase):
             self.assertEqual(summary["unpriced"], 2)
             for key, amount in (
                 ("total", "122.65"), ("paid", "80.06"), ("balance", "50.02"),
-                ("delivered", "62.80"), ("deposits", "24.36"),
+                ("delivered", "62.80"), ("deposits", "24.36"), ("final_payments", "55.70"),
             ):
                 with self.subTest(url=response.request["PATH_INFO"], key=key):
                     self.assertIsInstance(summary[key], Decimal)
@@ -115,20 +115,87 @@ class FinanceTests(TestCase):
         self.assertEqual((pending["paid"], pending["total"], pending["balance"]), (30, 0, 0))
 
     def test_period_uses_addis_ababa_order_date_and_ethiopian_month_boundaries(self):
-        # 00:30 local time on Pagume 6, 2015. Delivery today does not change an older order's period.
-        instant = datetime(2023, 9, 10, 21, 30, tzinfo=UTC)
-        previous = self.order("100", ordered_on=date(2023, 9, 5), status="delivered", delivered_at=instant)
+        # Midnight local time on Pagume 6, 2015. Only the balance changes hands today.
+        instant = datetime(2023, 9, 10, 21, tzinfo=UTC)
+        previous = self.order("100", "30", ordered_on=date(2023, 9, 5), status="delivered", delivered_at=instant)
         first = self.order("20", ordered_on=date(2023, 9, 6))
         today = self.order("3", ordered_on=date(2023, 9, 11))
         with patch("django.utils.timezone.now", return_value=instant) as clock:
-            self.assertEqual(list(self.report(period="today")["page"]), [today])
+            daily = self.report(period="today")
+            self.assertEqual(list(daily["page"]), [today])
+            self.assertEqual(daily["finance"]["paid"], 70)
+            self.assertEqual(self.report(period="yesterday")["finance"]["paid"], 0)
             month = self.report(period="month")
             self.assertCountEqual(month["page"], [first, today])
             self.assertEqual(month["finance"]["total"], 23)
+            self.assertEqual(month["finance"]["paid"], 70)
+            self.assertEqual(month["finance"]["delivered"], 100)
+            last_month = self.report(period="last_month")
+            self.assertEqual(list(last_month["page"]), [previous])
+            self.assertEqual(last_month["finance"]["paid"], 30)
+            self.assertEqual(last_month["finance"]["delivered"], 0)
             self.assertCountEqual(self.report(period="all")["page"], [previous, first, today])
             clock.return_value = instant + timedelta(days=1)
             new_year = self.order("7", ordered_on=date(2023, 9, 12))
             self.assertEqual(list(self.report(period="month")["page"]), [new_year])
+            self.assertCountEqual(self.report(period="last_month")["page"], [first, today])
+
+    def test_ready_order_counts_only_its_deposit_until_actual_pickup(self):
+        today = timezone.localdate()
+        yesterday = today - timedelta(days=1)
+        order = self.order("25.55", "11.10", quantity=2, ordered_on=yesterday, delivery_on=today, status="ready")
+        self.order("20", "20", ordered_on=yesterday, status="delivered")
+        self.order(None, "5", ordered_on=yesterday, status="delivered")
+        self.order("13", "3", ordered_on=today, status="delivered")
+        self.assertEqual(self.report(period="today")["finance"]["paid"], 13)
+
+        progress = reverse("order_progress", args=[order.pk])
+        self.assertEqual(self.client.post(progress, {"status": "delivered"}).status_code, 302)
+        receipts = self.report(period="today")["finance"]
+        self.assertEqual(receipts["deposits"], 3)
+        self.assertEqual(receipts["final_payments"], 50)
+        self.assertEqual(receipts["paid"], 53)
+        self.assertEqual(self.report(period="yesterday")["finance"]["paid"], Decimal("36.10"))
+
+        self.assertEqual(self.client.post(progress, {"status": "ready"}).status_code, 302)
+        self.assertEqual(self.report(period="today")["finance"]["paid"], 13)
+
+    def test_yesterday_and_week_periods_use_local_monday_boundaries(self):
+        # Wednesday in Addis Ababa, still Tuesday in UTC.
+        instant = datetime(2024, 1, 2, 21, 30, tzinfo=UTC)
+        today = date(2024, 1, 3)
+        rows = {age: self.order("5", ordered_on=today - timedelta(days=age)) for age in (0, 1, 2, 3, 9, 10)}
+        with patch("django.utils.timezone.now", return_value=instant):
+            for period, ages in (("yesterday", [1]), ("this_week", [0, 1, 2]), ("last_week", [3, 9])):
+                with self.subTest(period=period):
+                    result = self.report(period=period)
+                    self.assertCountEqual(result["page"], [rows[age] for age in ages])
+                    self.assertEqual(result["finance"]["total"], 5 * len(ages))
+
+    def test_payment_ledger_shows_only_the_amount_received_in_each_period(self):
+        yesterday = timezone.localdate() - timedelta(days=1)
+        earlier = self.order("100.11", "33.02", ordered_on=yesterday, status="delivered")
+        prepaid = self.order("500", "500", ordered_on=yesterday, status="delivered")
+        unknown = self.order(None, "6.59", ordered_on=yesterday, status="delivered")
+        same_day = self.order("10.05", "4.16", quantity=3, status="delivered")
+        self.order("100", "20", customer=self.foreign, status="delivered")
+        self.order("80", status="ready")
+        for period, expected in (
+            ("today", {earlier: ("0", "67.09"), same_day: ("4.16", "25.99")}),
+            ("yesterday", {earlier: ("33.02", "0"), prepaid: ("500", "0"), unknown: ("6.59", "0")}),
+            ("all", {earlier: ("33.02", "67.09"), prepaid: ("500", "0"),
+                     unknown: ("6.59", "0"), same_day: ("4.16", "25.99")}),
+        ):
+            with self.subTest(period=period):
+                result = self.report(period=period, basis="payments")
+                rows = result["page"]
+                self.assertCountEqual(rows, expected)
+                for row in rows:
+                    self.assertEqual((row.received_deposit, row.received_final), tuple(map(Decimal, expected[row])))
+                self.assertEqual(sum(row.received for row in rows), result["finance"]["paid"])
+        pickups = self.report(period="today", basis="pickups")
+        self.assertCountEqual(pickups["page"], [earlier, prepaid, unknown, same_day])
+        self.assertEqual(pickups["finance"]["delivered"], Decimal("630.26"))
 
     def test_branch_and_period_and_state_filter_the_whole_report_before_pagination(self):
         today = timezone.localdate()
@@ -148,7 +215,8 @@ class FinanceTests(TestCase):
             self.assertEqual(totals["paid"], Decimal("0.21"))
 
     def test_invalid_filters_and_foreign_branch_are_rejected(self):
-        for params in ({"branch": self.foreign.branch_id}, {"branch": "bad"}, {"period": "week"}, {"state": "bad"}):
+        for params in ({"branch": self.foreign.branch_id}, {"branch": "bad"}, {"period": "week"},
+                       {"state": "bad"}, {"basis": "bad"}):
             with self.subTest(params=params):
                 self.assertEqual(self.client.get(self.url, params).status_code, 404)
 

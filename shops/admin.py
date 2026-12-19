@@ -17,7 +17,7 @@ from .ethiopian import EthiopianDateField, format_date
 from .forms import RegistrationForm, SignInForm
 from .issuer import issue_license
 from .licensing import LicenseError
-from .models import Branch, Shop, User
+from .models import AssistantPolicy, Branch, Shop, User
 
 
 class SuperAdminLoginForm(SignInForm):
@@ -30,8 +30,8 @@ class SuperAdminLoginForm(SignInForm):
 
 
 class SuperAdminSite(admin.AdminSite):
-    site_header = "Tailor Hub Super Admin"
-    site_title = "Tailor Hub Admin"
+    site_header = "MEKES Super Admin"
+    site_title = "MEKES Admin"
     index_title = "Manage all shops"
     site_url = None
     login_form = SuperAdminLoginForm
@@ -107,6 +107,21 @@ def created_date(obj):
     return local_timestamp(obj.created_at)
 
 
+@admin.register(AssistantPolicy, site=admin_site)
+class AssistantAdmin(admin.ModelAdmin):
+    list_display = ("shop", "enabled", "daily_limit", "used", "usage_date")
+    list_filter = ("enabled",)
+    search_fields = ("shop__name",)
+    list_select_related = ("shop",)
+    autocomplete_fields = ("shop",)
+
+    def get_readonly_fields(self, request, obj=None):
+        return ("usage_date", "used", "shop") if obj else ("usage_date", "used")
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
 @admin.register(Shop, site=admin_site)
 class ShopAdmin(admin.ModelAdmin):
     form = ShopAdminForm
@@ -114,11 +129,11 @@ class ShopAdmin(admin.ModelAdmin):
     list_filter = ("status", "plan")
     ordering = ("-created_at",)
     search_fields = ("name", "phone", "branches__members__username")
-    readonly_fields = ("id", created_date, "license_link")
+    readonly_fields = ("id", created_date, "license_link", "assistant_link")
     fieldsets = (
         (None, {"fields": ("name", "phone", "status", "id", created_date)}),
         ("Subscription", {
-            "fields": ("plan", "max_branches", "max_users", "expires_on", "license_link"),
+            "fields": ("plan", "max_branches", "max_users", "expires_on", "license_link", "assistant_link"),
             "description": "Branches / active users by plan – Basic 1 / 3, Standard 3 / 10, "
                            "Premium 10 / 30, Enterprise unlimited. Save changes before issuing a license.",
         }),
@@ -134,6 +149,18 @@ class ShopAdmin(admin.ModelAdmin):
             path("<uuid:pk>/license/", self.admin_site.admin_view(self.download_license),
                  name="shops_shop_license"),
         ] + super().get_urls()
+
+    @admin.display(description="AI assistant")
+    def assistant_link(self, obj):
+        if not obj or obj._state.adding:
+            return "Save this shop to configure the assistant."
+        policy = getattr(obj, "assistant_policy", None)
+        if policy is None:
+            url = reverse("admin:shops_assistantpolicy_add", query={"shop": obj.pk})
+            return format_html('<a href="{}">Enabled by default · Configure daily limit or disable</a>', url)
+        url = reverse("admin:shops_assistantpolicy_change", args=[obj.pk])
+        return format_html('<a href="{}">{} · {} questions per day</a>', url,
+                           "Enabled" if policy.enabled else "Disabled", policy.daily_limit)
 
     @admin.display(description="Offline license")
     def license_link(self, obj):

@@ -1,0 +1,57 @@
+.finance-assistant { max-width: 860px; margin-inline: auto; }
+.ask-finance { display: grid; gap: 18px; padding: 26px; }
+.ask-finance select { text-overflow: ellipsis; }
+.question-line { display: flex; gap: 10px; }
+.question-line .button { flex: none; padding-inline: 22px; }
+.ask-finance summary { cursor: pointer; font-weight: 630; color: var(--leaf); font-size: .92rem; }
+.finance-examples { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.finance-examples button {
+    background: #edf4ee;
+    border: 1px solid #dbe8de;
+    border-radius: 20px;
+    padding: 8px 14px;
+    color: var(--green);
+    font-size: .89rem;
+    font-weight: 580;
+}
+.finance-examples button:hover { background: #dbe8de; }
+#reply { margin-top: 24px; scroll-margin-top: 16px; }
+#reply h2 { display: flex; align-items: center; gap: 10px; }
+#reply h2 .icon { color: var(--leaf); width: 23px; height: 23px; }
+.answer-scope { color: var(--muted); font-size: .92rem; margin: 8px 0 14px; }
+.assistant-result { overflow: hidden; font-variant-numeric: tabular-nums; }
+.answer-metric {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 18px;
+    padding: 18px 24px;
+    background: var(--green);
+    color: white;
+    font-weight: 550;
+}
+.answer-metric strong { font-size: clamp(1.25rem, 3vw, 1.8rem); }
+.answer-metric small { color: inherit; font-size: .9rem; }
+.answer-detail { padding: 14px 24px; color: var(--muted); font-size: .92rem; }
+.assistant-result h3 { margin: 8px 24px 12px; font-size: 1rem; }
+.assistant-result .row { padding: 14px 24px; }
+.report-link { display: inline-flex; gap: 8px; align-items: center; margin-top: 14px; }
+.assistant-notes { color: var(--muted); font-size: .89rem; margin-top: 22px; }
+.assistant-notes p:last-child { margin-top: 8px; }
+.assistant-notes .icon { width: 15px; height: 15px; margin-right: 6px; }
+@media (max-width: 600px) {
+    .ask-finance { padding: 16px; gap: 14px; }
+    .ask-finance .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .question-line { gap: 8px; }
+    .question-line input { padding-inline: 9px; }
+    .question-line input::placeholder { font-size: .86rem; text-overflow: ellipsis; }
+    .ask-finance select { font-size: .9rem; padding-inline: 6px; }
+    .question-line .button { padding-inline: 12px; }
+    .question-line .icon { display: none; }
+    .finance-examples { gap: 6px; }
+    .finance-examples button { padding: 8px 10px; font-size: .83rem; }
+    .answer-metric, .answer-detail, .assistant-result .row { padding: 14px 16px; }
+    .assistant-result h3 { margin-inline: 16px; }
+    .assistant-result .row { gap: 8px; font-size: .9rem; }
+}

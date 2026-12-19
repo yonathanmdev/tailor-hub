@@ -8,6 +8,7 @@ from .edition import CUSTOMER as CUSTOMER_MODE
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR.parent / "data" if CUSTOMER_MODE else BASE_DIR
+FINANCE_AI_DIR = DATA_DIR / ".finance-ai"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 SIGNING_KEY_PATH = BASE_DIR / ".licenses" / "signing.pem"
 
@@ -24,6 +25,8 @@ DEBUG = not CUSTOMER_MODE and os.environ.get("DJANGO_DEBUG") == "1"
 ALLOWED_HOSTS = ["127.0.0.1", "localhost", "[::1]"]
 if os.environ.get("TAILOR_HOST"):
     ALLOWED_HOSTS.append(os.environ["TAILOR_HOST"])
+    if os.environ["TAILOR_HOST"] in {"tailorhub.ltbdev.com", "mekes.ltbdev.com"}:
+        ALLOWED_HOSTS.extend(["mekes.ltbdev.com", "tailorhub.ltbdev.com"])
 
 INSTALLED_APPS = [
     "django.contrib.auth",

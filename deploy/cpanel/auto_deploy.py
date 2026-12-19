@@ -136,7 +136,7 @@ def unpack(blob, folder):
         archive.extractall(folder)
     for private in SHARED:
         (folder / private).symlink_to(APP / private)
-    for optional in (".licenses", "config/customer_key.py"):
+    for optional in (".licenses", ".finance-ai", "config/customer_key.py"):
         if (APP / optional).exists():
             (folder / optional).symlink_to(APP / optional)
 

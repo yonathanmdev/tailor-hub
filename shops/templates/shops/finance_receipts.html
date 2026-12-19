@@ -1,0 +1,3 @@
+{% load i18n %}
+<span>{% translate "Deposits" %} <b>{{ finance.deposits|floatformat:"2g" }} {% translate "ETB" %}</b></span>
+<span>{% translate "Payments at pickup" %} <b>{{ finance.final_payments|floatformat:"2g" }} {% translate "ETB" %}</b></span>

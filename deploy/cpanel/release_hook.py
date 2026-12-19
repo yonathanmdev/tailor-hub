@@ -56,7 +56,7 @@ def verify(token):
 @login_not_required
 @require_POST
 def release(request):
-    if (request.get_host() != HOST or request.content_type != "application/jwt"
+    if (request.get_host() not in {HOST, "mekes.ltbdev.com"} or request.content_type != "application/jwt"
             or not STATE.is_dir() or not request.META.get("CONTENT_LENGTH", "").isdigit()
             or not 1 <= int(request.META["CONTENT_LENGTH"]) <= 16384):
         return HttpResponse(status=400)
