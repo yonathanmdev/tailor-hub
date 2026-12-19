@@ -54,6 +54,7 @@ class LocalModelTests(SimpleTestCase):
             cmd = run.call_args.args[0]
             for option in ("-t", "-tb"):
                 self.assertEqual(cmd[cmd.index(option) + 1], "1")
+            self.assertIn("--no-repack", cmd)
             self.assertEqual(run.call_args.kwargs["timeout"], 16)
             self.assertEqual(len(run.call_args.kwargs["pass_fds"]), 1)
 

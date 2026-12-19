@@ -89,7 +89,7 @@ def _complete(question, system=SYSTEM, grammar=GRAMMAR):
             slot = qwen_guard.inference_slot(settings.FINANCE_AI_DIR)
             env.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MALLOC_ARENA_MAX="2")
             command = [sys.executable, "-I", "-S", qwen_guard.__file__, *command,
-                       "-t", "1", "-tb", "1", "-b", "64", "-ub", "64"]
+                       "-t", "1", "-tb", "1", "-b", "64", "-ub", "64", "--no-repack", "--fit", "off"]
         else:
             command.extend(["-t", "4"])
         with slot as lock_fd:

@@ -85,7 +85,7 @@ def probe(stage):
         result = run(command, **kwargs)
         print("Classifier status", result.returncode, "response", repr(result.stdout[:80]), flush=True)
         if result.returncode:
-            print("Classifier error", result.stderr[-450:], file=sys.stderr)
+            print("Classifier error", result.stderr[-6500:], file=sys.stderr)
         result.check_returncode()
         return result
 
