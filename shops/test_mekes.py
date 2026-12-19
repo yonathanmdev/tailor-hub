@@ -1,7 +1,15 @@
-from django.test import TestCase
+from django.test import TestCase, override_settings
 
 
 class PublicPageTests(TestCase):
+    @override_settings(ALLOWED_HOSTS=["tailorhub.ltbdev.com", "mekes.ltbdev.com"])
+    def test_bookmarks(self):
+        page = "/login/?next=%2Ffinance%2F"
+        response = self.client.get(page, HTTP_HOST="tailorhub.ltbdev.com", secure=True)
+        self.assertEqual(response.status_code, 301)
+        self.assertEqual(response.url, "https://mekes.ltbdev.com" + page)
+        self.assertEqual(self.client.get(page, HTTP_HOST="mekes.ltbdev.com", secure=True).status_code, 200)
+
     def test_languages(self):
         for lang, slogan in (("en", "From first fitting"), ("am", "ከመጀመሪያው ልክ")):
             response = self.client.get("/", HTTP_ACCEPT_LANGUAGE=lang)

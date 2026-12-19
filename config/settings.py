@@ -24,9 +24,10 @@ if not SECRET_KEY:
 DEBUG = not CUSTOMER_MODE and os.environ.get("DJANGO_DEBUG") == "1"
 ALLOWED_HOSTS = ["127.0.0.1", "localhost", "[::1]"]
 if os.environ.get("TAILOR_HOST"):
-    ALLOWED_HOSTS.append(os.environ["TAILOR_HOST"])
     if os.environ["TAILOR_HOST"] in {"tailorhub.ltbdev.com", "mekes.ltbdev.com"}:
         ALLOWED_HOSTS.extend(["mekes.ltbdev.com", "tailorhub.ltbdev.com"])
+    else:
+        ALLOWED_HOSTS.append(os.environ["TAILOR_HOST"])
 
 INSTALLED_APPS = [
     "django.contrib.auth",
@@ -39,6 +40,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "config.middleware.canonical_host",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "config.middleware.private_pages",
