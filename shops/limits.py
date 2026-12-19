@@ -17,7 +17,7 @@ PLANS = {
 BRANCH_FULL = _("Branch limit reached. Contact the administrator to increase your limit.")
 USER_FULL = _("Active user limit reached. Deactivate a team member or request a higher limit.")
 EXPIRED = _("Your subscription has expired. Contact the administrator to renew it.")
-LICENSE_REQUIRED = _("This computer needs a valid Tailor Hub license.")
+LICENSE_REQUIRED = _("This computer needs a valid MEKES license.")
 
 
 def verify_device_file(data):

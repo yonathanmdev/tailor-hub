@@ -49,6 +49,12 @@
 .finance-filters select { text-overflow: ellipsis; }
 .finance-filters .button { min-height: 50px; }
 .finance-ledger { margin-top: 22px; }
+.finance-ledger .card-heading { flex-wrap: wrap; }
+.ledger-links { display: flex; gap: 4px; flex-wrap: wrap; }
+.card-heading .ledger-links a { border-radius: 9px; padding: 9px 12px; }
+.ledger-links a:hover { background: #e9f3eb; }
+.card-heading .ledger-links a[aria-current] { background: var(--green); color: white; }
+.payment-date { display: block; margin-top: 3px; }
 .finance-line {
     display: grid;
     grid-template-columns: minmax(0, 1.85fr) repeat(4, minmax(0, 1fr));
@@ -67,7 +73,8 @@
 .finance-due { color: var(--copper); }
 .finance-due b { color: var(--leaf); font-size: .9rem; }
 @media (min-width: 861px) {
-    .finance-entry > span:not(:first-child) small {
+    .payment-ledger .finance-line { grid-template-columns: minmax(0, 1.65fr) repeat(3, minmax(0, 1fr)); }
+    .finance-entry > span:not(:first-child) small:not(.payment-date) {
         position: absolute; height: 1px; width: 1px; overflow: hidden; clip-path: inset(50%);
     }
 }
@@ -81,6 +88,9 @@
     .finance-customer { grid-column: 1 / -1; }
     .finance-entry > span:nth-child(even) { text-align: left; }
     .finance-entry small { display: block; }
+    .payment-ledger .finance-entry > span:last-child {
+        grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center;
+    }
     .finance-breakdown, .finance-pending { padding: 12px 18px; }
 }
 @media (max-width: 650px) {
@@ -104,5 +114,5 @@
     .finance-filters select { font-size: .89rem; padding-inline: 7px; }
     .finance-filters label { font-size: .82rem; margin-bottom: 4px; }
     .finance-breakdown { display: grid; }
-    .finance-ledger .card-heading { flex-wrap: wrap; }
+    .card-heading .ledger-links a { font-size: .82rem; padding: 8px; }
 }

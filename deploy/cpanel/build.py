@@ -8,7 +8,8 @@ ROOT = HERE.parents[1]
 MODULES = {
     "config": "__init__ edition middleware settings urls wsgi",
     "shops": (
-        "__init__ activation admin apps backends delivery ethiopian finance forms issuer licensing "
+        "__init__ activation admin apps assistant backends delivery ethiopian finance finance_assistant finance_llm "
+        "forms issuer licensing "
         "limits models order_filters recovery recovery_views schedule size_charts tracking_dashboard urls views"
     ),
     "shops/templatetags": "__init__ ethiopian",
@@ -19,6 +20,7 @@ MODULES = {
 def sources(mysql):
     for name in ("manage.py", "requirements.txt"):
         yield ROOT / name, name
+    yield ROOT / "setup_finance_ai.py", "config/setup_finance_ai.py"
     for name in ("passenger_wsgi.py", "cpanel_setup.py"):
         yield HERE / name, name
     if mysql:

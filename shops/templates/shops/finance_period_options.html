@@ -1,0 +1,3 @@
+{% for value, label in periods.items %}
+    <option value="{{ value }}"{% if period == value %} selected{% endif %}>{{ label }}</option>
+{% endfor %}

@@ -6,7 +6,7 @@
     <p role="status" class="notice {{ message.tags }}">{{ message }}</p>
 {% endfor %}
 <h1>{% translate "Welcome back" %}</h1>
-<p class="subtitle">{% translate "Sign in to your Tailor Hub account." %}</p>
+<p class="subtitle">{% translate "Sign in to your MEKES account." %}</p>
 <form method="post" class="stack">
     {% csrf_token %}
     {{ form.non_field_errors }}
@@ -18,7 +18,7 @@
 <p class="alternative"><a href="{% url 'password_reset' %}">{% translate "Forgot password?" %}</a></p>
 {% url "register" as registration_url %}
 {% if registration_url %}
-<div class="divider">{% translate "New to Tailor Hub?" %}</div>
+<div class="divider">{% translate "New to MEKES?" %}</div>
 <a class="button secondary" href="{{ registration_url }}">{% include "shops/icon.html" with name="store" %}{% translate "Register a shop" %}</a>
 {% endif %}
 {% endblock %}

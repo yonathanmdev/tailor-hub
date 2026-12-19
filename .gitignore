@@ -1,4 +1,5 @@
 .venv/
+.finance-ai/
 __pycache__/
 *.py[cod]
 *.sqlite3*

@@ -3,22 +3,25 @@
     <div class="card-heading">
         <h2 id="finance-heading">
             {% include "shops/icon.html" with name="wallet" %}
-            {% if overview %}{% translate "Finance" %}{% else %}{% translate "Order totals" %}{% endif %}
+            {% if overview %}{% translate "Finance" %}{% else %}{% translate "Financial summary" %}{% endif %}
         </h2>
         {% if overview %}
-            <a href="{% url 'finance' %}">{% translate "View report" %} {% include "shops/icon.html" with name="arrow" %}</a>
+            <div class="actions">
+{% if user.shop.assistant_policy.enabled != False %}                <a href="{% url 'finance_assistant' %}">{% include "shops/icon.html" with name="chat" %}{% translate "Finance assistant" %}</a>{% endif %}
+                <a href="{% url 'finance' %}">{% translate "View report" %} {% include "shops/icon.html" with name="arrow" %}</a>
+            </div>
         {% else %}
-            <span class="finance-count">{% blocktranslate count count=finance.count %}{{ count }} order{% plural %}{{ count }} orders{% endblocktranslate %}</span>
+            <span class="finance-count">{% blocktranslate count count=finance.count %}{{ count }} order placed{% plural %}{{ count }} orders placed{% endblocktranslate %}</span>
         {% endif %}
     </div>
     <dl class="finance-numbers">
         <div>
-            <dt>{% translate "Total order value" %}</dt>
-            <dd>{% if finance.unpriced and finance.count == finance.unpriced %}—{% else %}{{ finance.total|floatformat:"2g" }} <small>{% translate "ETB" %}</small>{% endif %}</dd>
+            <dt>{% translate "Payments received" %}</dt>
+            <dd>{{ finance.paid|floatformat:"2g" }} <small>{% translate "ETB" %}</small></dd>
         </div>
         <div>
-            <dt>{% translate "Amount paid" %}</dt>
-            <dd>{{ finance.paid|floatformat:"2g" }} <small>{% translate "ETB" %}</small></dd>
+            <dt>{% translate "Total order value" %}</dt>
+            <dd>{% if finance.unpriced and finance.count == finance.unpriced %}—{% else %}{{ finance.total|floatformat:"2g" }} <small>{% translate "ETB" %}</small>{% endif %}</dd>
         </div>
         <div>
             <dt>{% translate "Balance due" %}</dt>
@@ -27,9 +30,10 @@
     </dl>
     {% if not overview %}
         <div class="finance-breakdown">
-            <span>{% translate "Delivered sales" %} <b>{{ finance.delivered|floatformat:"2g" }} {% translate "ETB" %}</b></span>
-            <span>{% translate "Deposits included" %} <b>{{ finance.deposits|floatformat:"2g" }} {% translate "ETB" %}</b></span>
+            {% include "shops/finance_receipts.html" %}
+            <span>{% translate "Delivered sales" %} <b>{% if finance.unpriced_pickups and finance.pickups == finance.unpriced_pickups %}—{% else %}{{ finance.delivered|floatformat:"2g" }} {% translate "ETB" %}{% endif %}</b></span>
         </div>
+        <p class="finance-pending">{% translate "Deposits count on the order date. The remaining payment counts when the order is marked as delivered." %}</p>
     {% endif %}
     {% if finance.unpriced %}
         <p class="finance-pending">

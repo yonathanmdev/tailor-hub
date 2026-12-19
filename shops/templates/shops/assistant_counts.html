@@ -1,0 +1,7 @@
+<div class="th-counts">
+    {% for cell in group.cells %}
+        {% if cell.url %}<a href="{{ cell.url }}">{% else %}<span>{% endif %}
+            {{ cell.name }} <b>{{ cell.n }}</b>
+        {% if cell.url %}</a>{% else %}</span>{% endif %}
+    {% endfor %}
+</div>

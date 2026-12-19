@@ -21,12 +21,12 @@ NATIVE = ("licensing", "limits", "backends")
 
 # Only customer modules may ship. Add future modules here after reviewing them.
 MODULES = (
-    "customer",
+    "customer", "setup_finance_ai",
     "config/__init__", "config/customer_key", "config/middleware",
     "config/settings", "config/urls", "config/wsgi",
     "shops/__init__", "shops/activation", "shops/apps", "shops/forms", "shops/models",
-    "shops/urls", "shops/views", "shops/size_charts", "shops/schedule", "shops/ethiopian",
-    "shops/order_filters", "shops/tracking_dashboard", "shops/finance",
+    "shops/urls", "shops/views", "shops/assistant", "shops/size_charts", "shops/schedule", "shops/ethiopian",
+    "shops/order_filters", "shops/tracking_dashboard", "shops/finance", "shops/finance_assistant", "shops/finance_llm",
     "shops/delivery", "shops/recovery", "shops/recovery_views",
     "shops/templatetags/__init__", "shops/templatetags/ethiopian", "shops/migrations/__init__",
 )
@@ -74,7 +74,7 @@ def stage_app(app, native=None):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
     for relative in (
-        "customer.pyc", "config/customer_key.pyc", "config/edition.pyc",
+        "customer.pyc", "setup_finance_ai.pyc", "config/customer_key.pyc", "config/edition.pyc",
         "shops/migrations/0001_initial.pyc", "shops/migrations/0006_customers.pyc",
         "shops/migrations/0007_measurements.pyc", "shops/migrations/0008_orders.pyc",
         "shops/migrations/0009_fitting_options_and_size_charts.pyc", "shops/size_charts.pyc",
@@ -83,6 +83,9 @@ def stage_app(app, native=None):
         "shops/migrations/0012_password_recovery.pyc", "shops/templates/shops/password_reset.html",
         "shops/migrations/0013_order_deposit.pyc", "shops/finance.pyc", "static/shops/finance.css",
         "shops/templates/shops/finance.html", "shops/templates/shops/finance_summary.html",
+        "shops/finance_assistant.pyc", "shops/finance_llm.pyc", "shops/templates/shops/finance_assistant.html",
+        "shops/templates/shops/finance_period_options.html", "shops/templates/shops/finance_receipts.html",
+        "static/shops/finance_assistant.css",
         "shops/delivery.pyc", "shops/recovery.pyc", "shops/recovery_views.pyc",
         "shops/tracking_dashboard.pyc", "shops/templates/shops/order_status.html",
         "static/shops/tracking_dashboard.css", "static/shops/tracking_list.css", "static/shops/order_status.css",

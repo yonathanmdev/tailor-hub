@@ -1,10 +1,10 @@
-# Amharic translations for Tailor Hub.
+# Amharic translations for MEKES.
 msgid ""
 msgstr ""
-"Project-Id-Version: Tailor Hub 1.0\n"
+"Project-Id-Version: MEKES 1.0\n"
 "POT-Creation-Date: 2026-12-15 11:40+0300\n"
 "PO-Revision-Date: 2026-12-15 11:43+0300\n"
-"Last-Translator: Tailor Hub\n"
+"Last-Translator: MEKES\n"
 "Language: am\n"
 "Language-Team: Amharic\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -232,12 +232,12 @@ msgid "Welcome back"
 msgstr "እንኳን ደህና መጡ"
 
 #: shops/templates/shops/login.html:6
-msgid "Sign in to your Tailor Hub account."
-msgstr "ወደ Tailor Hub መለያዎ ይግቡ።"
+msgid "Sign in to your MEKES account."
+msgstr "ወደ MEKES መለያዎ ይግቡ።"
 
 #: shops/templates/shops/login.html:15
-msgid "New to Tailor Hub?"
-msgstr "ለTailor Hub አዲስ ነዎት?"
+msgid "New to MEKES?"
+msgstr "ለMEKES አዲስ ነዎት?"
 
 #: shops/templates/shops/login.html:16 shops/templates/shops/register.html:3
 msgid "Register a shop"
@@ -501,8 +501,8 @@ msgstr "የተፈቀደውን የተጠቃሚ ብዛት ሞልተዋል። የ�
 msgid "Your subscription has expired. Contact the administrator to renew it."
 msgstr "የደንበኝነት ጊዜዎ አልቋል። ለማደስ አስተዳዳሪውን ያነጋግሩ።"
 
-msgid "This computer needs a valid Tailor Hub license."
-msgstr "ይህ ኮምፒውተር የሚሰራ የTailor Hub ፈቃድ ያስፈልገዋል።"
+msgid "This computer needs a valid MEKES license."
+msgstr "ይህ ኮምፒውተር የሚሰራ የMEKES ፈቃድ ያስፈልገዋል።"
 
 msgid "The branch limit is below the number of existing branches."
 msgstr "አዲሱ ገደብ ካሉት ቅርንጫፎች ብዛት ያነሰ ነው።"
@@ -537,8 +537,8 @@ msgstr "ያለ ኢንተርኔት የሚሰራ ፈቃድ"
 msgid "License file"
 msgstr "የፈቃድ ፋይል"
 
-msgid "Open Tailor Hub on the computer where it is installed to manage its license."
-msgstr "ፈቃዱን ለማስተዳደር Tailor Hub በተጫነበት ኮምፒውተር ላይ ይክፈቱት።"
+msgid "Open MEKES on the computer where it is installed to manage its license."
+msgstr "ፈቃዱን ለማስተዳደር MEKES በተጫነበት ኮምፒውተር ላይ ይክፈቱት።"
 
 msgid "Could not read this computer’s device code. Contact the administrator."
 msgstr "የዚህን ኮምፒውተር መለያ ኮድ ማንበብ አልተቻለም። አስተዳዳሪውን ያነጋግሩ።"
@@ -1536,8 +1536,8 @@ msgstr "የስልክ ቁጥርዎን ያረጋግጡ"
 msgid "Use a private address or number that only you can access."
 msgstr "እርስዎ ብቻ የሚጠቀሙበትን የግል ኢሜይል ወይም ስልክ ቁጥር ያስገቡ።"
 
-msgid "Enter your personal email and your current Tailor Hub password. Keep your email password private."
-msgstr "የግል ኢሜይል አድራሻዎንና የአሁኑን የTailor Hub ይለፍ ቃል ያስገቡ። የኢሜይልዎን ይለፍ ቃል እዚህ አያስገቡ።"
+msgid "Enter your personal email and your current MEKES password. Keep your email password private."
+msgstr "የግል ኢሜይል አድራሻዎንና የአሁኑን የMEKES ይለፍ ቃል ያስገቡ። የኢሜይልዎን ይለፍ ቃል እዚህ አያስገቡ።"
 
 #, python-format
 msgid "%d minute"
@@ -1593,19 +1593,19 @@ msgid "Enter the code sent to %(contact)s within 10 minutes. You have 5 attempts
 msgstr "ወደ %(contact)s የተላከውን ኮድ በ10 ደቂቃ ውስጥ ያስገቡ። እስከ 5 ጊዜ መሞከር ይችላሉ።"
 
 #: shops/delivery.py
-msgid "Tailor Hub verification code"
-msgstr "የTailor Hub ማረጋገጫ ኮድ"
+msgid "MEKES verification code"
+msgstr "የMEKES ማረጋገጫ ኮድ"
 
 #, python-format
-msgid "Your Tailor Hub contact verification code is %(code)s. It expires in 10 minutes. Do not share it."
-msgstr "የTailor Hub ማረጋገጫ ኮድዎ %(code)s ነው። ለ10 ደቂቃ ያገለግላል። ለማንም አይስጡ።"
+msgid "Your MEKES contact verification code is %(code)s. It expires in 10 minutes. Do not share it."
+msgstr "የMEKES ማረጋገጫ ኮድዎ %(code)s ነው። ለ10 ደቂቃ ያገለግላል። ለማንም አይስጡ።"
 
-msgid "Tailor Hub password reset"
-msgstr "የTailor Hub የይለፍ ቃል መቀየሪያ"
+msgid "MEKES password reset"
+msgstr "የMEKES የይለፍ ቃል መቀየሪያ"
 
 #, python-format
-msgid "Your Tailor Hub password reset code is %(code)s. It expires in 10 minutes. Do not share it."
-msgstr "የTailor Hub የይለፍ ቃል መቀየሪያ ኮድዎ %(code)s ነው። ለ10 ደቂቃ ያገለግላል። ለማንም አይስጡ።"
+msgid "Your MEKES password reset code is %(code)s. It expires in 10 minutes. Do not share it."
+msgstr "የMEKES የይለፍ ቃል መቀየሪያ ኮድዎ %(code)s ነው። ለ10 ደቂቃ ያገለግላል። ለማንም አይስጡ።"
 
 msgid "Enter a valid email address."
 msgstr "ትክክለኛ የኢሜይል አድራሻ ያስገቡ።"
@@ -1666,8 +1666,29 @@ msgstr "ጠቅላላ ዋጋ"
 msgid "Delivered sales"
 msgstr "የተሰጡ ትዕዛዞች ዋጋ"
 
-msgid "Deposits included"
-msgstr "በክፍያው ውስጥ የተካተተ ቀብድ"
+msgid "Period"
+msgstr "ጊዜ"
+
+msgid "Payments received"
+msgstr "የገባ ገንዘብ"
+
+msgid "Payments at pickup"
+msgstr "የተከፈለ ቀሪ ሂሳብ"
+
+msgid "Paid to date"
+msgstr "እስካሁን የተከፈለ"
+
+msgid "Orders placed"
+msgstr "የተመዘገቡ ትዕዛዞች"
+
+#, python-format
+msgid "%(count)s order placed"
+msgid_plural "%(count)s orders placed"
+msgstr[0] "%(count)s ትዕዛዝ ተመዝግቧል"
+msgstr[1] "%(count)s ትዕዛዞች ተመዝግበዋል"
+
+msgid "No payments received in this period."
+msgstr "በዚህ ጊዜ ውስጥ የገባ ገንዘብ የለም።"
 
 msgid "Until the price is set, only the deposit counts towards the amount paid."
 msgstr "ዋጋ እስኪወሰን ድረስ እንደተከፈለ የሚቆጠረው ቀብዱ ብቻ ነው።"
@@ -1692,3 +1713,101 @@ msgstr "ደንበኛ"
 
 msgid "No orders match these filters."
 msgstr "በዚህ ምርጫ የተገኘ ትዕዛዝ የለም።"
+
+#: shops/finance.py
+msgid "Yesterday"
+msgstr "ትናንት"
+
+msgid "This week"
+msgstr "በዚህ ሳምንት"
+
+msgid "Last week"
+msgstr "ባለፈው ሳምንት"
+
+msgid "Last month (E.C.)"
+msgstr "ባለፈው ወር (ዓ.ም.)"
+
+#: shops/finance_assistant.py shops/templates/shops/finance_assistant.html
+msgid "Finance assistant"
+msgstr "የፋይናንስ ረዳት"
+
+msgid "Enter a question of up to 200 characters."
+msgstr "እስከ 200 ቁምፊዎች ያለው ጥያቄ ያስገቡ።"
+
+msgid "Ask about one date range at a time."
+msgstr "በአንድ ጥያቄ ውስጥ አንድ የጊዜ ክልል ብቻ ይጥቀሱ።"
+
+msgid "Choose one branch or clear the branch filter."
+msgstr "አንድ ቅርንጫፍ ይምረጡ ወይም የቅርንጫፍ ማጣሪያውን ያጽዱ።"
+
+msgid "MEKES does not track expenses, so I can’t calculate profit or loss."
+msgstr "MEKES ወጪዎችን ስለማይመዘግብ ትርፍና ኪሳራን ማስላት አልችልም።"
+
+msgid "I couldn’t identify a supported figure. What would you like to know about your orders?"
+msgstr "ጥያቄዎን በደንብ አልተረዳሁም። ስለ ትዕዛዞችዎ ምን ማወቅ ይፈልጋሉ?"
+
+msgid "Ask in your own words"
+msgstr "በራስዎ አነጋገር ይጠይቁ"
+
+msgid "How much did I make today?"
+msgstr "ዛሬ ስንት ሠራሁ?"
+
+msgid "Local AI"
+msgstr "በዚህ ኮምፒውተር ላይ የሚሠራ AI"
+
+msgid "English, Amharic or Amharic in Latin letters"
+msgstr "በአማርኛ፣ በእንግሊዝኛ ወይም አማርኛን በላቲን ፊደላት ይጻፉ"
+
+msgid "Basic mode. The local language model is not installed."
+msgstr "መሠረታዊ ረዳት። የቋንቋ ሞዴሉ ገና አልተጫነም።"
+
+msgid "Basic mode"
+msgstr "መሠረታዊ ረዳት"
+
+msgid "Quick reports"
+msgstr "ፈጣን ሪፖርቶች"
+
+msgid "Payments received today"
+msgstr "ዛሬ የገባ ገንዘብ"
+
+msgid "Ask"
+msgstr "ይጠይቁ"
+
+msgid "Financial summary"
+msgstr "የፋይናንስ ማጠቃለያ"
+
+msgid "Who owes me?"
+msgstr "ማን ቀሪ ሂሳብ አለበት?"
+
+msgid "Deposits"
+msgstr "ቀብድ"
+
+msgid "Average order value"
+msgstr "አማካይ የትዕዛዝ ዋጋ"
+
+msgid "Orders without prices"
+msgstr "ዋጋ የሌላቸው ትዕዛዞች"
+
+msgid "The average includes only orders with a price."
+msgstr "አማካዩ የሚሰላው ዋጋ ከተወሰነላቸው ትዕዛዞች ብቻ ነው።"
+
+msgid "Full value of orders picked up, including earlier deposits."
+msgstr "ቀድሞ የተከፈለውን ቀብድ ጨምሮ ደንበኞች የወሰዷቸው ልብሶች ሙሉ ዋጋ ነው።"
+
+msgid "Deposits are already included in the amount paid."
+msgstr "ቀብድ በተከፈለው ገንዘብ ውስጥ ተካትቷል።"
+
+msgid "Largest customer balances"
+msgstr "ከፍተኛ ቀሪ ሂሳብ ያለባቸው ደንበኞች"
+
+msgid "View matching orders"
+msgstr "ተዛማጅ ትዕዛዞችን ይመልከቱ"
+
+msgid "View payment details"
+msgstr "የክፍያ ዝርዝር ይመልከቱ"
+
+msgid "Deposits count on the order date. The remaining payment counts when the order is marked as delivered."
+msgstr "ቀብዱ በትዕዛዙ ቀን ይቆጠራል። ቀሪ ክፍያው ደንበኛው ልብሱን ሲወስድ «የተሰጠ» ብለው በመዘገቡበት ቀን ይቆጠራል።"
+
+msgid "Works offline. Your questions stay in MEKES."
+msgstr "ያለ ኢንተርኔት ይሠራል። ጥያቄዎችዎ ከMEKES ውጪ አይላኩም።"

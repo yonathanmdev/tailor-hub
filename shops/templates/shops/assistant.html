@@ -1,0 +1,40 @@
+{% extends "shops/base.html" %}
+{% load static i18n %}
+{% block title %}MEKES AI Assistant{% endblock %}
+{% block extra_head %}<script defer src="{% static 'shops/assistant.js' %}?v=2"></script>{% endblock %}
+{% block content %}
+<section class="th-chat">
+    <header class="th-bar">
+        <div class="th-emblem">{% include "shops/icon.html" with name="chat" %}</div>
+        <div><p>{{ user.shop.name }}</p><h1>MEKES AI Assistant</h1></div>
+        <a href="{% url 'dashboard' %}" aria-label="{% if am %}ወደ ዋና ገጽ{% else %}Back to overview{% endif %}">×</a>
+    </header>
+    <div class="th-controls">
+        <span>{% if model_ready %}● {% if am %}የአካባቢ Qwen{% else %}Local Qwen{% endif %}{% else %}{% if am %}የሱቅ ሪፖርቶች{% else %}Shop reports{% endif %}{% endif %}</span>
+        {% if user.is_owner %}
+            <select name="branch" form="th-form" id="th-branch" aria-label="{% translate 'Branch' %}">
+                <option value="">{% translate "All branches" %}</option>
+                {% for choice in branches %}<option value="{{ choice.pk }}"{% if branch == choice %} selected{% endif %}>{{ choice.name }}</option>{% endfor %}
+            </select>
+        {% else %}<strong>{{ user.branch.name }}</strong>{% endif %}
+        <a href="{% url 'assistant' %}">{% if am %}አዲስ ውይይት{% else %}New chat{% endif %}</a>
+    </div>
+    <div id="th-log" role="log" aria-live="polite" tabindex="0" aria-label="{% if am %}ውይይት{% else %}Conversation{% endif %}">
+        {% include "shops/assistant_reply.html" %}
+    </div>
+    <form id="th-form" method="post" action="{% url 'assistant' %}">
+        {% csrf_token %}
+        <input type="hidden" name="previous" value="{{ topic }}">
+        <div class="th-line">
+            <input name="question" maxlength="200" autocomplete="off" required aria-label="{% if am %}ጥያቄ{% else %}Question{% endif %}" placeholder="{% if am %}ጥያቄ ወይም የትዕዛዝ ቁጥር ያስገቡ…{% else %}Ask a question or enter an order number…{% endif %}">
+            <button type="submit">{% if am %}ላክ{% else %}Send{% endif %} ↑</button>
+        </div>
+        <div class="th-chips">
+            {% for suggestion in suggestions %}<button type="submit" name="suggestion" value="{{ suggestion }}" formnovalidate>{{ suggestion }}</button>{% endfor %}
+        </div>
+        <div class="th-notes"><small>{% if am %}ደንበኛ ለማግኘት «ፈልግ ሰላም» ብለው ይጻፉ።{% else %}Try “Find Selam” to look up a customer.{% endif %}</small>
+        <small><b id="th-left">{{ remaining }}</b> / {{ limit }} {% if am %}ዛሬ ቀሪ{% else %}left today{% endif %}</small></div>
+        <p id="th-status" role="status" data-wait="{% if am %}በማየት ላይ…{% else %}Checking…{% endif %}" data-failed="{% if am %}ገጹን ያድሱና እንደገና ይሞክሩ።{% else %}Refresh the page and try again.{% endif %}"></p>
+    </form>
+</section>
+{% endblock %}

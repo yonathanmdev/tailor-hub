@@ -10,7 +10,7 @@
     <h2>Shop password recovery</h2>
     <p>
         {% if email_configured %}Email settings loaded.
-        {% else %}Email delivery is off. Check the SMTP settings and restart Tailor Hub.{% endif %}
+        {% else %}Email delivery is off. Check the SMTP settings and restart MEKES.{% endif %}
         {% if recovery_accounts.total %}
             <strong>{{ recovery_accounts.verified }} of {{ recovery_accounts.total }}</strong> active shop accounts have a verified recovery email.
         {% else %}

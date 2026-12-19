@@ -5,7 +5,7 @@ from django.urls import include, path
 from django.views.decorators.http import require_POST
 from django.views.i18n import set_language
 
-from . import recovery_views, schedule, size_charts, views
+from . import assistant, recovery_views, schedule, size_charts, views
 from .forms import SignInForm
 
 sign_in = LoginView.as_view(
@@ -23,8 +23,10 @@ measurement_urls = [
 ]
 
 common_urls = [
-    path("", views.dashboard, name="dashboard"),
+    path("dashboard/", views.dashboard, name="dashboard"),
+    path("assistant/", assistant.chat, name="assistant"),
     path("finance/", views.finance, name="finance"),
+    path("finance/assistant/", views.finance_assistant, name="finance_assistant"),
     path("language/", login_not_required(require_POST(set_language)), name="set_language"),
     path("logout/", LogoutView.as_view(), name="logout"),
     path("password-reset/", recovery_views.password_reset, name="password_reset"),
@@ -72,6 +74,7 @@ def customer_urls():
     from .activation import activate, customer_login
 
     return [
+        path("", views.dashboard),
         path("login/", customer_login(sign_in), name="login"),
         path("license/", activate, name="license"),
     ]
@@ -81,6 +84,7 @@ if settings.CUSTOMER_MODE:
     urlpatterns = common_urls + customer_urls()
 else:
     urlpatterns = common_urls + [
+        path("", views.landing, name="landing"),
         path("login/", sign_in, name="login"),
         path("register/", views.register, name="register"),
         path("register/pending/", views.registration_pending, name="registration_pending"),
