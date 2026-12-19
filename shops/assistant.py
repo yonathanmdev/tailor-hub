@@ -170,15 +170,24 @@ def respond(ctx, user, text, previous):
         rows = orders.filter(number=number.group().upper())
         ctx.update(orders=list(rows), label=local("Order status", "የትዕዛዝ ሁኔታ"), count=len(rows))
         return
-    search = re.fullmatch(r"(?:find|customer|search|ፈልግ|ደንበኛ)[ :፡]+(.{1,120})", text, re.I)
+    name_first = re.fullmatch(
+        r"(.{1,121}?)[\s፡]+(?:ፈልግ(?:ልኝ)?|feli?g(?:li?gn)?)", text.rstrip(" ?፧።.!"), re.I,
+    )
+    search = name_first or re.fullmatch(r"(?:find|customer|search|ፈልግ|ደንበኛ)[ :፡]+(.{1,120})", text, re.I)
     if search:
         query = search[1].strip()
         if not query:
             raise unknown()
-        people = customers_for(user).filter(is_archived=False).filter(customer_search(query))
+        people = customers_for(user).filter(is_archived=False)
         if branch:
             people = people.filter(branch=branch)
-        ctx.update(people=list(people.order_by("full_name", "pk")[:8]), count=people.count(),
+        matches = people.filter(customer_search(query))
+        count = matches.count()
+        # Try the name as written first. A final ን or n may be part of the name.
+        if name_first and not count and len(query) > 1 and query.endswith(("ን", "n", "N")):
+            matches = people.filter(customer_search(query[:-1].rstrip()))
+            count = matches.count()
+        ctx.update(people=list(matches.order_by("full_name", "pk")[:8]), count=count,
                    label=local("Matching customers", "የተገኙ ደንበኞች"))
         return
     if user.is_owner:
