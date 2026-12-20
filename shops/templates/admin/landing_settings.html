@@ -1,0 +1,34 @@
+<section class="module landing-publication" id="landing-page" aria-labelledby="landing-title">
+    <h2 id="landing-title">Landing page</h2>
+    <div>
+        <form method="post" action="{% url 'admin:landing_settings' %}">
+            {% csrf_token %}
+            <p>
+                <strong>{% if landing_published %}Public{% else %}Hidden from visitors{% endif %}</strong>
+                <br>Shop, branch and user counts appear together with approved feedback.
+            </p>
+            {% if landing_published %}
+                <button class="button" type="submit" name="publication" value="hide">Hide counts and feedback</button>
+            {% else %}
+                <button class="button" type="submit" name="publication" value="publish">Publish counts and feedback</button>
+            {% endif %}
+        </form>
+        <details>
+            <summary>Preview counts and approved feedback</summary>
+            <p><strong>{{ landing_counts.shops }}</strong> shop{{ landing_counts.shops|pluralize }} ·
+                <strong>{{ landing_counts.branches }}</strong> branch{{ landing_counts.branches|pluralize:"es" }} ·
+                <strong>{{ landing_counts.users }}</strong> user{{ landing_counts.users|pluralize }}</p>
+            <p>Totals include active shops with current access, including trials, their branches and active shop users.</p>
+            <p>Only comments approved by Super Admin and shared with the author’s permission can appear. Up to six are shown.</p>
+            {% for quote in landing_quotes %}
+                <blockquote>
+                    <p>{{ quote.message }}</p>
+                    <strong>{{ quote.display_name|default:"MEKES user" }}</strong>
+                </blockquote>
+            {% empty %}
+                <p>No approved feedback is ready to display.</p>
+            {% endfor %}
+            <a href="{% url 'admin:shops_feedback_changelist' %}">Review user feedback</a>
+        </details>
+    </div>
+</section>

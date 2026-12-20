@@ -83,12 +83,15 @@ def customer_urls():
 if settings.CUSTOMER_MODE:
     urlpatterns = common_urls + customer_urls()
 else:
-    from . import demo
+    from . import demo, feedback
 
     urlpatterns = common_urls + [
-        path("", views.landing, name="landing"),
+        path("", views.public_page, name="landing"),
+        path("privacy/", views.public_page, {"page": "privacy"}, name="privacy"),
+        path("terms/", views.public_page, {"page": "terms"}, name="terms"),
         path("demo/", demo.demo, name="demo"),
         path("trial/", views.register, {"free_trial": True}, name="trial"),
+        path("profile/feedback/", feedback.feedback, name="feedback"),
         path("subscription/request/", views.subscription_request, name="subscription_request"),
         path("login/", sign_in, name="login"),
         path("register/", views.register, name="register"),

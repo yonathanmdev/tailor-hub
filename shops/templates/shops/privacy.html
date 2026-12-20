@@ -1,0 +1,37 @@
+{% extends "shops/public.html" %}
+{% block title %}{% if LANGUAGE_CODE == "am" %}የግላዊነት ፖሊሲ{% else %}Privacy policy{% endif %}{% endblock %}
+{% block policy %}
+{% if lang == "am" %}
+    <h1>የግላዊነት ፖሊሲ</h1>
+    <p>ይህ ፖሊሲ የመቀስን ድረ ገጽና የAndroid መተግበሪያ ሲጠቀሙ መረጃዎ እንዴት እንደሚያዝ ያብራራል።</p>
+    <h2>መለያና የሱቅ መረጃ</h2>
+    <p>መለያ ሲከፍቱ የሱቅዎንና የቅርንጫፉን ስም፣ ሙሉ ስምዎንና የተጠቃሚ ስምዎን እንመዘግባለን። መቀስ በስልክዎ ወይም በኮምፒውተርዎ ያስገቡትን የደንበኞች አድራሻ፣ ልኬት፣ ትዕዛዝና ክፍያ በአገልጋዩ ላይ ያስቀምጣል።</p>
+    <p>ባለቤቱ ሁሉንም ቅርንጫፎችና የገቢ ሪፖርቶችን ያያል። ሠራተኞች የሚሠሩት በተመደቡበት ቅርንጫፍ መረጃ ላይ ነው። መረጃን ወደ ማኅደር ማስገባት ወይም የሙከራ ጊዜው ማብቃት መረጃውን አያጠፋውም።</p>
+    <h2>ስልክና ኢሜይል</h2>
+    <p>የደንበኝነት ጥያቄ ሲያቀርቡ አስተዳዳሪው እንዲያገኝዎት የሱቁን ስልክ ቁጥርና ጥያቄው የቀረበበትን ጊዜ እንመዘግባለን። የማረጋገጫ ኮድ ሲጠይቁ ኮዱንና የመረጡትን ስልክ ቁጥር ወይም ኢሜይል ለመልእክት አገልግሎት ሰጪው እንልካለን።</p>
+    <h2>ኩኪዎችና የማሳያ ሱቅ</h2>
+    <p>መቀስ የመለያ ግቤትዎን ለማቆየት፣ ቅጾችን ለመጠበቅና የመረጡትን ቋንቋ ለአንድ ዓመት ለማስታወስ ኩኪዎችን ይጠቀማል። የማሳያ ሱቁ ምናባዊ ደንበኞችን ይጠቀማል። የማሳያ ትዕዛዞች ለ30 ደቂቃ ካልተጠቀሙበት ወደ መጀመሪያው ይመለሳሉ። የጥያቄዎች ብዛት በአሳሹ ላይ እስከ 24 ሰዓት ይቆያል።</p>
+    <h2>የAI ረዳት</h2>
+    <p>መቀስ ጥያቄዎችን በራሱ አገልጋይ ላይ ያስተናግዳል። የዕለቱን የጥያቄ ገደብ ለመቆጣጠር ቀኑንና የጥያቄዎችን ብዛት ይመዘግባል።</p>
+    <h2>አስተያየትዎ</h2>
+    <p>በግል መረጃዎ ገጽ ላይ የሚልኩትን አስተያየት የመቀስ አስተዳዳሪ ማንበብ ይችላል። በመነሻ ገጹ ላይ እንዲታይ ከፈቀዱና አስተዳዳሪው ካጸደቀው ብቻ አስተያየትዎና ለሕዝብ እንዲታይ ያስገቡት ስም ሊታዩ ይችላሉ። በማንኛውም ጊዜ ፈቃድዎን ማንሳት ወይም አስተያየትዎን መሰረዝ ይችላሉ።</p>
+    <h2>ስለ መረጃዎ ለመጠየቅ</h2>
+    <p>ደንበኛ ከሆኑ መረጃዎን ለማየት ወይም ለማስተካከል ትዕዛዝ የሰጡበትን ሱቅ ያነጋግሩ። በውጭ መተግበሪያ ሲያነጋግሩን የዚያ አገልግሎት የግላዊነት ፖሊሲ ይሠራል። የይለፍ ቃል ወይም የማረጋገጫ ኮድ አይላኩ።</p>
+{% else %}
+    <h1>Privacy policy</h1>
+    <p>This policy describes how MEKES handles information on its website and in the Android app.</p>
+    <h2>Accounts and shop records</h2>
+    <p>To set up an account, we record your name, username, shop and branch. MEKES stores the customer contact details, measurements, orders and payment records you enter on its server so you can use them across devices.</p>
+    <p>Owners can access all their branches and financial reports. Staff work with records for their assigned branch. Archiving a record keeps it in the shop. Records also remain on the server when a trial ends.</p>
+    <h2>Phone numbers and email</h2>
+    <p>When you request a subscription, we save your shop phone number and the request time so an administrator can contact you. When you request a verification code, we send the code and your chosen address or number to the email or SMS provider.</p>
+    <h2>Cookies and the demo</h2>
+    <p>MEKES uses cookies to keep you signed in, protect forms and remember your language for a year. The demo uses fictional customers. Your browser keeps sample orders until 30 minutes of inactivity and the demo question count for up to 24 hours.</p>
+    <h2>AI assistant</h2>
+    <p>MEKES processes questions on its server. The daily usage counter records the date and the number of questions your shop asks.</p>
+    <h2>Your feedback</h2>
+    <p>The MEKES administrator can read feedback you submit through your profile. Only with your permission and administrator approval can your comment and optional display name appear on the homepage. You can withdraw permission or delete your feedback from your profile at any time.</p>
+    <h2>Questions about your data</h2>
+    <p>If you are a tailoring customer, contact the shop that took your order to see or correct your records. When you contact MEKES through another app, that service’s privacy policy applies. Keep passwords and verification codes out of messages.</p>
+{% endif %}
+{% endblock %}

@@ -67,3 +67,11 @@ body.login .form-row input { min-height: 44px; font-size: 1rem; }
 .shop-review a { font-size: .95rem; }
 .shop-review strong { font-size: 1.25rem; margin-right: 4px; }
 .shop-review a.button { padding: 10px 14px; color: white; }
+
+/* Homepage publication is managed directly from the dashboard. */
+.landing-publication > div { padding: 12px 14px; }
+.landing-publication form { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.landing-publication form p { flex: 1 1 220px; margin: 0; line-height: 1.5; }
+.landing-publication .button { min-height: 44px; padding: 10px 15px; font-size: .9rem; cursor: pointer; }
+.landing-publication summary { color: var(--link-fg); margin-top: 6px; padding-block: 10px; cursor: pointer; }
+.landing-publication blockquote { overflow-wrap: anywhere; margin: 12px 0; color: var(--body-fg); }

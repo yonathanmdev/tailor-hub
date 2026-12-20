@@ -20,7 +20,7 @@ On Windows run
 py -3 start.py
 ```
 
-Open **http://127.0.0.1:8000/**. Choose **Try the demo** to explore without an account, **Start a 14-day free trial** to open your own shop, or **Sign in** to return to work. To stop the server, press **Ctrl+C**. The same command starts it again. If the port is busy, use `python3 start.py --port 8001` and open the printed address.
+Open **http://127.0.0.1:8000/**. Choose **Try the demo** to explore without an account, **Start a 14-day free trial** to create an account for your shop, or **Sign in** to return to work. To stop the server, press **Ctrl+C**. The same command starts it again. If the port is busy, use `python3 start.py --port 8001` and open the printed address.
 
 The launcher creates `.venv` if needed, installs the packages from `wheels/` without contacting a package index, applies Django migrations, and runs Waitress. WhiteNoise serves local CSS, fonts, icons, and JavaScript. Use `python3 start.py --setup` to install without starting the server.
 
@@ -36,22 +36,40 @@ Saved shop names, branch names, and personal details stay as entered. Super Admi
 
 ### Try MEKES · መቀስን ይሞክሩ
 
-**ያለ ምዝገባ ይሞክሩ** የሚለውን ይጫኑ። በማሳያ ሱቁ ውስጥ የሰላምን ልብስ **አስረክብ** ብለው የዛሬው ገቢ እንዴት እንደሚጨምር ይመልከቱ። የራስዎን ሱቅ ለመክፈት **ለ14 ቀናት በነፃ ይጀምሩ** ይምረጡ። የሙከራ ጊዜው ሲያልቅ መረጃዎ ተጠብቆ ይቆያል። ሥራዎን ለመቀጠል የደንበኝነት ጥያቄ ያቅርቡ።
+**ያለ ምዝገባ ይሞክሩ** የሚለውን ይጫኑ። በማሳያ ሱቁ ውስጥ የሰላምን ልብስ **አስረክብ** ብለው የዛሬው ገቢ እንዴት እንደሚጨምር ይመልከቱ። ለሱቅዎ መለያ ለመክፈት **ለ14 ቀናት በነፃ ይጀምሩ** ይምረጡ። የሙከራ ጊዜው ሲያልቅ መረጃዎ ተጠብቆ ይቆያል። ሥራዎን ለመቀጠል የደንበኝነት ጥያቄ ያቅርቡ።
 
 - **Demo** (`/demo/`). Explore fictional measurements, orders, deposits and pickups. Confirm Selam’s pickup to see today’s receipts change from 2,100 to 4,100 ETB. The demo answers five basic questions per browser per day without running Qwen. Signed cookies keep samples separate from shop records. Reset the samples manually or leave the demo idle for 30 minutes. Resetting orders keeps the daily question count.
 - **Free trial** (`/trial/`). Registration signs the owner in immediately. The shop starts empty with one branch and up to 20 assistant questions per shop per day. Registration day counts as day one. The owner sees the last day in MEKES, with a highlighted reminder during the final three days.
 - **Subscription**. Select **Request a subscription** and enter the shop phone number. After expiry, the owner can enter their credentials on **Sign in** and submit a request within 10 minutes. Shop data stays saved and access pauses until activation. The request sends no payment. In **Super Admin → Upgrade requests**, contact the owner, confirm payment, open the shop, clear **Free trial**, choose the plan and expiry, then save. The owner signs back in with the same account.
 
-The [Android app](android/README.md) opens the hosted welcome page for guests and the dashboard for signed-in users. Deploy the matching web release and apply migrations to enable the new pages. The installed Windows edition still requires an offline license.
+The [Android app](android/README.md) opens the hosted welcome page for guests and the dashboard for signed-in users. Deploy the matching web release and apply migrations to enable the new pages. Install Android 1.2 or later to open Telegram, WhatsApp and email from the app. The installed Windows edition still requires an offline license.
+
+### Public contact details · ያግኙን
+
+በ**Super Admin → Public contact details** ውስጥ ለሕዝብ ይፋ ማድረግ የሚፈልጉትን የስልክ ቁጥር፣ የTelegram ተጠቃሚ ስም፣ የWhatsApp ቁጥር ወይም ኢሜይል ያስገቡ። **Save contact details** ይጫኑ። ጎብኚዎች **ያግኙን** ሲጫኑ ያስገቡትን አድራሻ ያያሉ። አንዱን አማራጭ ለመደበቅ መስኩን ባዶ አድርገው ያስቀምጡ።
+
+1. Sign in to Super Admin on the server that hosts the public website. Open **Public contact details** (`/admin/public-contact/`). These settings apply to MEKES as a whole. Shop phone numbers, recovery contacts and private email settings stay separate.
+2. Fill only the channels you want to publish. Use a Telegram username with or without `@`. For WhatsApp, use an Ethiopian mobile number starting with `09` or `07`, or include the international country code.
+3. Choose **Save contact details**. Open the homepage in a signed-out browser and select **Contact us**. Changes take effect on page reload. Clear a field to hide its link. Clearing all fields hides the contact section and its navigation links.
+4. Review the English and Amharic privacy policy (`/privacy/`) and terms of use (`/terms/`) against your actual operations before publishing. Both pages remain available even if all contact fields are empty.
+
+### Landing page visibility and feedback · የመነሻ ገጽ ቅንብሮች
+
+የሱቆች፣ የቅርንጫፎችና የተጠቃሚዎች ብዛት እንዲሁም የጸደቁ አስተያየቶች መጀመሪያ ላይ ለሕዝብ አይታዩም። በ**Super Admin** መነሻ ገጽ ላይ ሁሉንም በአንድ ጊዜ ለማሳየት **Publish counts and feedback** ይጫኑ። መልሰው ለመደበቅ **Hide counts and feedback** ይጫኑ። ተጠቃሚዎች በ**የግል መረጃዬ → አስተያየት** በኩል አስተያየት መላክና ለሕዝብ እንዲታይ መፍቀድ ይችላሉ።
+
+- **Landing page visibility.** The three counts and approved feedback stay hidden by default. Preview them privately under **Landing page** on the **Super Admin dashboard** (`/admin/`). Select **Publish counts and feedback** to show them together or **Hide counts and feedback** to remove them from the next page load. Hiding them keeps your approvals.
+- **Counts.** Totals include active shops with current access, including unexpired trials, their branches and their active user accounts. Super Admin accounts and fictional demo records are excluded.
+- **Collect feedback.** Owners and staff can submit one comment each from **My profile → Feedback**. It starts private. Users may allow publication and choose a display name or leave it blank. They can edit their comment, withdraw permission or delete it.
+- **Review and publish.** Open **Super Admin → Feedback awaiting review**. Check the comment and public name, select **Approved** and save. The homepage shows up to six recent, eligible comments only after you select **Publish counts and feedback** on the dashboard. Edits require fresh approval. The visitor sees only the comment and the chosen credit, which defaults to “MEKES user”.
 
 ### Register with approval
 
-1. Choose **Register a shop** on the sign-in page or in the homepage footer. Enter your shop name, first branch, full name, username, and password. Select **Submit for approval**. The shop starts as **Pending**. After the Super Admin approves it, sign in as the owner. There is no default password.
+1. The homepage and sign-in page offer a free trial for new accounts. For registration with manual approval, the administrator can share the direct `/register/` link. Enter your shop name, first branch, full name, username, and password. Select **Submit for approval**. The shop starts as **Pending**. After the Super Admin approves it, sign in as the owner. There is no default password.
 2. Once signed in, use **Branches → Add branch** to create a location. Click an existing branch to edit its name, address, or phone number.
 3. Use **Team → Add member** to create a staff login for a branch. Select the member to move them, change their name, reset their password, or deactivate their account.
 4. Use **Shop** to edit business details. Click your initial to open **My profile** and change your own password.
 
-**Owner** manages the whole shop. **Staff** can work with customers at their own branch and manage their own profile. A staff login belongs to one branch. Usernames are unique across this installation and sign-in is case-sensitive. Branch names are unique within a shop. To register a separate business, sign out and choose **Register a shop** again.
+**Owner** manages the whole shop. **Staff** can work with customers at their own branch and manage their own profile. A staff login belongs to one branch. Usernames are unique across this installation and sign-in is case-sensitive. Branch names are unique within a shop. To register a separate business, sign out and use a different username.
 
 ### Password recovery · የተረሳ የይለፍ ቃል መቀየሪያ
 
@@ -299,6 +317,8 @@ The phone can then open **http://192.168.1.20:8077/**. Activation stays on the P
   - [x] Daily receipts in the report and assistant, with deposits on the order date and final payments on pickup
   - [x] Offline Qwen language model for free-form finance questions in English and Amharic, with customer balances and links to matching orders
 - [x] 9. Public demo, 14-day shop trial and Android welcome page
+  - [x] Super Admin controls for public phone, Telegram, WhatsApp and email links, Android contact actions and bilingual privacy and terms pages
+  - [x] One Super Admin dashboard control to publish or hide shop, branch and user counts together with approved feedback, hidden by default
 
 ሁሉም ክፍሎች ከነባሩ Tenant (Shop)፣ Branch፣ User እና License System ጋር ተገናኝተው ይሠራሉ።
 

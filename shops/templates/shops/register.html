@@ -10,8 +10,8 @@
 {% elif free_trial %}
     <h1>{% if LANGUAGE_CODE == "am" %}{% translate "Start a 14-day free trial" %}{% else %}Try MEKES for {{ trial_days }} days{% endif %}</h1>
     <p class="subtitle">
-        {% if LANGUAGE_CODE == "am" %}ሱቅዎን ዛሬውኑ ይክፈቱ። አንድ ቅርንጫፍና በቀን እስከ {{ trial_questions }} የAI ጥያቄዎች ያገኛሉ። ከ{{ trial_days }} ቀናት በኋላ ለመቀጠል የደንበኝነት ጥያቄ ያቅርቡ። መረጃዎ ይቀመጣል።
-        {% else %}Open your shop now with one branch and up to {{ trial_questions }} AI questions a day. After {{ trial_days }} days, request a subscription to continue. Your records stay in your shop.{% endif %}
+        {% if LANGUAGE_CODE == "am" %}ለሱቅዎ መለያ ይክፈቱ። በነፃ ሙከራው ወቅት አንድ ቅርንጫፍ ማስተዳደርና ለAI ረዳቱ በቀን እስከ {{ trial_questions }} ጥያቄዎች ማቅረብ ይችላሉ። ከ{{ trial_days }} ቀናት በኋላ ለመቀጠል የደንበኝነት ጥያቄ ያቅርቡ። መረጃዎ ይቀመጣል።
+        {% else %}Create an account for your shop. Manage one branch and ask the AI assistant up to {{ trial_questions }} questions a day. After {{ trial_days }} days, request a subscription to continue. Your records stay in your shop.{% endif %}
     </p>
 {% else %}
     <h1>{% translate "Register your shop" %}</h1>
@@ -41,5 +41,6 @@
 {% else %}
     <p class="alternative">{% translate "Already have an account?" %} <a href="{% url 'login' %}">{% translate "Sign in" %}</a></p>
     <p class="alternative">{% if free_trial %}<a href="{% url 'demo' %}">{% translate "Try the demo" %}</a>{% else %}<a href="{% url 'trial' %}">{% translate "Start a 14-day free trial" %}</a>{% endif %}</p>
+    <p class="alternative">{% include "shops/policy_links.html" %}</p>
 {% endif %}
 {% endblock %}

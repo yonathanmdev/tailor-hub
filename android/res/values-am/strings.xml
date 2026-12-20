@@ -3,4 +3,6 @@
     <string name="unavailable">ከMEKES ጋር መገናኘት አልተቻለም። የኢንተርኔት ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።</string>
     <string name="retry">እንደገና ሞክር</string>
     <string name="no_dialer">በዚህ መሣሪያ ላይ ለመደወል የሚያስችል መተግበሪያ የለም።</string>
+    <string name="no_email">የኢሜይል መተግበሪያ የለም። አድራሻውን ከ«ያግኙን» ክፍል ይቅዱ።</string>
+    <string name="no_messenger">ይህን አገናኝ በመልእክት መተግበሪያ ወይም በአሳሽ መክፈት አልተቻለም።</string>
 </resources>

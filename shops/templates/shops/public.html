@@ -1,0 +1,42 @@
+{% extends "shops/base.html" %}
+{% load i18n static %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'shops/landing.css' %}?v=5">
+{% endblock %}
+{% block layout %}
+{% with lang=LANGUAGE_CODE %}
+<div class="mekes">
+    <header class="wrap">
+        {% include "shops/brand.html" %}
+        <nav aria-label="{% translate 'Main navigation' %}">
+            {% if contact.has_contacts %}<a href="#contact">{% if lang == "am" %}ያግኙን{% else %}Contact us{% endif %}</a>{% endif %}
+            {% include "shops/language.html" %}
+            {% if user.is_authenticated %}
+                <a class="button primary" href="{% url 'dashboard' %}">{% translate "Overview" %}</a>
+            {% else %}
+                <a class="button primary" href="{% url 'login' %}">{% translate "Sign in" %}</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>
+        {% block public_content %}
+        <article class="wrap mk-policy">
+            <a href="{% url 'landing' %}" class="mk-back">{% include "shops/icon.html" with name="back" %} {% if lang == "am" %}ወደ መቀስ ይመለሱ{% else %}Back to MEKES{% endif %}</a>
+            {% block policy %}{% endblock %}
+        </article>
+        {% endblock %}
+        {% if contact.has_contacts %}{% include "shops/contact.html" %}{% endif %}
+    </main>
+    <footer class="wrap">
+        <div>
+            {% include "shops/brand.html" %}
+            <small>© {% now "Y" %} MEKES. {% if lang == "am" %}መብቱ በሕግ የተጠበቀ ነው።{% else %}All rights reserved.{% endif %}</small>
+        </div>
+        <nav aria-label="{% if lang == 'am' %}ተጨማሪ መረጃ{% else %}More information{% endif %}">
+            {% include "shops/policy_links.html" %}
+            {% if contact.has_contacts %}<a href="#contact">{% if lang == "am" %}ያግኙን{% else %}Contact us{% endif %}</a>{% endif %}
+        </nav>
+    </footer>
+</div>
+{% endwith %}
+{% endblock %}

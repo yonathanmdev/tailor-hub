@@ -15,7 +15,7 @@ class PublicPageTests(TestCase):
         self.assertEqual(response["Content-Language"], "am")
         self.assertContains(response, "<h1>ከልኬት <br><em>እስከ ርክክብ።</em></h1>", html=True)
         self.assertContains(response, "የደንበኛ ልኬት")
-        self.assertContains(response, "ሱቅዎን ይመዝግቡ")
+        self.assertContains(response, "ለሱቅዎ መለያ ይክፈቱ")
         self.assertContains(response, "MEKES")
         self.assertContains(response, "landing.css")
         self.client.post("/language/", {"language": "en", "next": "/"})

@@ -1,0 +1,29 @@
+{% extends "shops/public.html" %}
+{% block title %}{% if LANGUAGE_CODE == "am" %}የአጠቃቀም ደንብ{% else %}Terms of use{% endif %}{% endblock %}
+{% block policy %}
+{% if lang == "am" %}
+    <h1>የአጠቃቀም ደንብ</h1>
+    <p>መቀስ የልብስ ስፌት ሱቆች የደንበኞችን ልኬት፣ ትዕዛዝ፣ ቀጠሮና ክፍያ እንዲያስተዳድሩ ይረዳል። ድረ ገጹና የAndroid መተግበሪያው የኢንተርኔት ግንኙነት ይፈልጋሉ።</p>
+    <h2>የማሳያ ሱቅ</h2>
+    <p>መቀስን ያለ ምዝገባ በማሳያ ሱቁ ውስጥ መሞከር ይችላሉ። የእውነተኛ ደንበኞችን መረጃ አያስገቡ። የማሳያ ትዕዛዞች ወደ መለያዎ አይተላለፉም።</p>
+    <h2>የነፃ ሙከራ ጊዜና ደንበኝነት</h2>
+    <p>መለያ የከፈቱበት ቀን የ{{ trial_days }} ቀናት ነፃ ሙከራዎ የመጀመሪያ ቀን ነው። በዚህ ጊዜ አንድ ቅርንጫፍ ማስተዳደርና ለAI ረዳቱ በቀን እስከ {{ trial_questions }} ጥያቄዎች ማቅረብ ይችላሉ።</p>
+    <p>ለመቀጠል ባለቤቱ የደንበኝነት ጥያቄ ማቅረብ ይችላል። ጥያቄ ሲያቀርቡ ክፍያ አይፈጸምም። አስተዳዳሪው ስለ ዋጋና የአገልግሎት ዘመን ያነጋግርዎታል። የሙከራ ጊዜው ካለቀ በኋላ ደንበኝነቱ እስኪፀድቅ ድረስ ወደ ሱቅዎ መለያ መግባት አይችሉም። መረጃዎ ተጠብቆ ይቆያል።</p>
+    <h2>መለያዎንና የደንበኞችን መረጃ ይጠብቁ</h2>
+    <p>ለእያንዳንዱ ሠራተኛ የራሱን መለያ ይፍጠሩ። ሥራ ሲለቅ መለያውን ያግዱ። እንዲጠቀሙ የተፈቀደልዎትን መረጃ ብቻ ያስገቡ። የይለፍ ቃልዎንና የማረጋገጫ ኮድዎን ለማንም አይስጡ።</p>
+    <h2>ትዕዛዝና ክፍያ</h2>
+    <p>መቀስ ቀብድን በትዕዛዙ ቀን፣ ቀሪ ክፍያን ደግሞ ልብሱ ለደንበኛው እንደተሰጠ በመዘገቡበት ቀን ይቆጥራል። ርክክቡን ከመመዝገብዎ በፊት ክፍያውን ያረጋግጡ። የAI ረዳቱን መልስ ከትዕዛዝ መዝገብዎ ጋር ያመሳክሩ።</p>
+{% else %}
+    <h1>Terms of use</h1>
+    <p>MEKES helps tailoring shops manage measurements, orders, appointments and payment records. The website and Android app require an internet connection.</p>
+    <h2>Demo shop</h2>
+    <p>You can explore the demo without registering. Use the fictional profiles provided. Keep real customer details out of the demo. Sample orders do not transfer to your account.</p>
+    <h2>Free trial and subscriptions</h2>
+    <p>The {{ trial_days }}-day trial counts the day you create your account as day one. It includes one branch and up to {{ trial_questions }} assistant questions per shop per day.</p>
+    <p>The owner can request a subscription to continue. Sending a request incurs no charge. An administrator will contact you about pricing and duration. After the trial ends, your records stay saved and access pauses until the administrator activates your subscription.</p>
+    <h2>Protect accounts and customer records</h2>
+    <p>Give each employee a separate login. Disable it when they leave. Only enter or access information you have permission to use. Keep passwords and verification codes private.</p>
+    <h2>Orders and payments</h2>
+    <p>MEKES counts deposits on the order date and the remaining payment when you record pickup. Confirm payment before you mark a garment delivered. Check assistant answers against the original orders.</p>
+{% endif %}
+{% endblock %}

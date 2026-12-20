@@ -1,14 +1,19 @@
 {% extends "admin/index.html" %}
 {% block content %}
-<section class="shop-review" aria-label="Shop registration">
+<section class="shop-review" aria-label="Management shortcuts">
     <a href="{% url 'admin:shops_shop_changelist' %}?status__exact=pending">
         <strong>{{ pending_count }}</strong> shop{{ pending_count|pluralize }} pending approval
     </a>
     <a href="{% url 'admin:shops_shop_changelist' %}?subscription=requested">
         <strong>{{ upgrade_count }}</strong> upgrade request{{ upgrade_count|pluralize }}
     </a>
+    <a href="{% url 'admin:public_contact' %}">Public contact details</a>
+    <a href="{% url 'admin:shops_feedback_changelist' %}?review=pending">
+        Feedback awaiting review <strong>({{ feedback_pending }})</strong>
+    </a>
     <a class="button" href="{% url 'admin:register_shop' %}">Register shop with owner</a>
 </section>
+{% include "admin/landing_settings.html" %}
 <section class="module" aria-label="Shop password recovery">
     <h2>Shop password recovery</h2>
     <p>
