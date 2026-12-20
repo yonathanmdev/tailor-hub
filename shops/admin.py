@@ -4,13 +4,14 @@ from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.hashers import UNUSABLE_PASSWORD_PREFIX
 from django.db import IntegrityError, transaction
 from django.db.models import Count, F, OuterRef, Q, Subquery
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import path, reverse
 from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.utils.html import format_html
 from django.views.decorators.debug import sensitive_post_parameters
+from django.views.decorators.http import require_http_methods
 
 from .delivery import available_channels
 from .ethiopian import EthiopianDateField, format_date
@@ -18,7 +19,9 @@ from .forms import RegistrationForm, SignInForm
 from .issuer import issue_license
 from .licensing import LicenseError
 from .limits import TRIAL_QUESTIONS
-from .models import AssistantPolicy, Branch, Shop, User
+from .models import (
+    LANDING_SETTINGS_ID, AssistantPolicy, Branch, Feedback, LandingSettings, PublicContact, Shop, User, landing_counts,
+)
 
 UPGRADE_REQUESTED = Q(is_trial=True, upgrade_requested_at__isnull=False)
 
@@ -30,6 +33,24 @@ class SuperAdminLoginForm(SignInForm):
         super().confirm_login_allowed(user)
         if not (user.is_staff and user.is_superuser):
             raise self.get_invalid_login_error()
+
+
+class PublicContactForm(forms.ModelForm):
+    class Meta:
+        model = PublicContact
+        fields = ("phone", "telegram", "whatsapp", "email")
+        widgets = {
+            "phone": admin.widgets.AdminTextInputWidget(attrs={"type": "tel"}),
+            "telegram": admin.widgets.AdminTextInputWidget,
+            "whatsapp": admin.widgets.AdminTextInputWidget(attrs={"type": "tel"}),
+            "email": admin.widgets.AdminEmailInputWidget,
+        }
+        help_texts = {
+            "phone": "Enter the public number for calls. Include + and the country code for international calls.",
+            "telegram": "Use your public username with or without the @ sign.",
+            "whatsapp": "Use an Ethiopian mobile number starting with 09 or 07, or include the country code.",
+            "email": "Use a public address where visitors can reach you.",
+        }
 
 
 class SuperAdminSite(admin.AdminSite):
@@ -56,6 +77,10 @@ class SuperAdminSite(admin.AdminSite):
         ).exclude(password__startswith=UNUSABLE_PASSWORD_PREFIX)
         return super().index(request, {
             **(extra_context or {}), **counts,
+            "landing_published": LandingSettings.is_published(),
+            "landing_counts": landing_counts(),
+            "landing_quotes": Feedback.public_quotes(),
+            "feedback_pending": Feedback.objects.filter(allow_public=True, approved=False).count(),
             "email_configured": "email" in available_channels(),
             "recovery_accounts": accounts.aggregate(
                 total=Count("pk"), verified=Count("pk", filter=~Q(recovery_email="")),
@@ -65,7 +90,34 @@ class SuperAdminSite(admin.AdminSite):
     def get_urls(self):
         return [
             path("register-shop/", self.admin_view(self.register_shop), name="register_shop"),
+            path("public-contact/", self.admin_view(self.public_contact), name="public_contact"),
+            path("landing-page/", self.admin_view(self.landing_settings), name="landing_settings"),
         ] + super().get_urls()
+
+    @method_decorator(require_http_methods(["GET", "HEAD", "POST"]))
+    def landing_settings(self, request):
+        if request.method == "POST":
+            action = request.POST.getlist("publication")
+            if action not in (["publish"], ["hide"]):
+                return HttpResponseBadRequest("Choose Publish or Hide on the Super Admin dashboard.")
+            publish = action == ["publish"]
+            LandingSettings.objects.update_or_create(pk=LANDING_SETTINGS_ID, defaults={"published": publish})
+            messages.success(request, "Counts and approved feedback published." if publish else
+                             "Counts and feedback hidden from the landing page.")
+        return redirect("admin:index")
+
+    @method_decorator(require_http_methods(["GET", "HEAD", "POST"]))
+    def public_contact(self, request):
+        form = PublicContactForm(
+            request.POST if request.method == "POST" else None, instance=PublicContact.objects.first(),
+        )
+        if form.is_valid():
+            PublicContact.objects.update_or_create(pk=form.instance.pk, defaults=form.cleaned_data)
+            messages.success(request, "Public contact details saved.")
+            return redirect("admin:public_contact")
+        return render(request, "admin/public_contact.html", {
+            **self.each_context(request), "title": "Public contact details", "form": form,
+        })
 
     @method_decorator(sensitive_post_parameters())
     def register_shop(self, request):
@@ -120,6 +172,107 @@ def local_timestamp(value):
 @admin.display(description="Created at", ordering="created_at")
 def created_date(obj):
     return local_timestamp(obj.created_at)
+
+
+class ReviewFilter(admin.SimpleListFilter):
+    title = "feedback status"
+    parameter_name = "review"
+
+    def lookups(self, request, model_admin):
+        return [("pending", "Pending review"), ("approved", "Approved"), ("private", "Private")]
+
+    def queryset(self, request, queryset):
+        if self.value() == "private":
+            return queryset.filter(allow_public=False)
+        if self.value() in {"pending", "approved"}:
+            return queryset.filter(allow_public=True, approved=self.value() == "approved")
+        return queryset
+
+
+class FeedbackReviewForm(forms.ModelForm):
+    reviewed_at = forms.CharField(widget=forms.HiddenInput, required=False)
+
+    class Meta:
+        model = Feedback
+        fields = ("approved",)
+        help_texts = {
+            "approved": "Approved feedback can appear once you publish counts and feedback from the Super Admin dashboard. "
+                        "Changing the comment or display name requires a new review.",
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.initial["reviewed_at"] = self.instance.updated_at.isoformat()
+
+    def clean(self):
+        data = super().clean()
+        # Django wraps the change form POST in a transaction. Lock through save_model.
+        if (data.get("reviewed_at") != self.initial["reviewed_at"] or
+                not Feedback.objects.select_for_update().filter(
+                    pk=self.instance.pk, allow_public=True, updated_at=self.instance.updated_at,
+                ).exists()):
+            raise forms.ValidationError("This feedback has changed. Reload the page and review it again.")
+        return data
+
+
+@admin.register(Feedback, site=admin_site)
+class FeedbackAdmin(admin.ModelAdmin):
+    form = FeedbackReviewForm
+    list_display = ("author", "review_status", "comment")
+    list_filter = (ReviewFilter,)
+    search_fields = ("message", "display_name", "author__username", "author__branch__shop__name")
+    list_select_related = ("author",)
+    ordering = ("-updated_at",)
+    readonly_fields = ("author", "updated_at", "allow_public", "display_name", "message")
+    actions = ("approve_feedback", "hide_feedback")
+
+    @admin.display(description="Status")
+    def review_status(self, obj):
+        if not obj.allow_public:
+            return "Private"
+        return "Approved" if obj.approved else "Pending review"
+
+    @admin.display(description="Feedback")
+    def comment(self, obj):
+        if not obj.allow_public:
+            return obj.message
+        return format_html("<strong>{}</strong><br>{}", obj.display_name or "MEKES user", obj.message)
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return super().has_change_permission(request, obj) and (obj is None or obj.allow_public)
+
+    def get_fields(self, request, obj=None):
+        if obj and obj.allow_public:
+            return (*self.readonly_fields, "approved", "reviewed_at")
+        return self.readonly_fields
+
+    def save_model(self, request, obj, form, change):
+        obj.save(update_fields=["approved"])
+
+    def action_checkbox(self, obj):
+        # A selection can authorize only the version actually displayed on this page.
+        return format_html('{}<input type="hidden" name="reviewed_{}" value="{}">',
+                           super().action_checkbox(obj), obj.pk, obj.updated_at.isoformat())
+
+    @admin.action(description="Approve selected feedback on this page")
+    @transaction.atomic
+    def approve_feedback(self, request, queryset):
+        pending = queryset.filter(allow_public=True, approved=False)
+        ids = [item.pk for item in pending.select_for_update()
+               if request.POST.get(f"reviewed_{item.pk}") == item.updated_at.isoformat()]
+        changed = Feedback.objects.filter(pk__in=ids).update(approved=True)
+        self.message_user(request, f"Approved {changed}. Private, changed and unseen feedback was skipped.")
+
+    @admin.action(description="Hide selected feedback")
+    def hide_feedback(self, request, queryset):
+        changed = queryset.filter(approved=True).update(approved=False)
+        self.message_user(request, f"Removed approval from {changed}.")
 
 
 @admin.register(AssistantPolicy, site=admin_site)

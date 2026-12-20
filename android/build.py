@@ -40,6 +40,11 @@ def signing_files():
 
 
 def build(work):
+    # Check contact destinations on the host JVM. Keep tests out of classes.dex.
+    tests = work / "tests"
+    run("javac", "--release", "8", "-d", tests, HERE / "src/com/ltbdev/mekes/ContactLink.java",
+        HERE / "test/ContactLinkTest.java")
+    run("java", "-cp", tests, "com.ltbdev.mekes.ContactLinkTest")
     resources, raw, aligned = work / "resources.zip", work / "base.apk", work / "aligned.apk"
     generated, classes = work / "generated", work / "classes"
     classes.mkdir()

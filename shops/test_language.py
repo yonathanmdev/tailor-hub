@@ -25,26 +25,29 @@ class LanguageTests(TestCase):
         login = reverse("login") + "?next=/team/"
         page = self.client.get(login, HTTP_ACCEPT_LANGUAGE="en-US,en;q=0.9")
         self.assert_language(page, "am")
-        self.assertContains(page, "ሱቅዎን ይመዝግቡ")
+        self.assertContains(page, "ለ14 ቀናት በነፃ ይጀምሩ")
         self.assertContains(page, "English")
         self.assertNotContains(page, "Welcome back")
         self.assertRegex(str(page.context["form"]["username"].label), ETHIOPIC)
         self.assertContains(self.client.get(reverse("register")), "ሱቅዎን ይመዝግቡ")
         self.assertContains(self.switch("en", login), "Welcome back")
         self.assert_language(self.client.get(reverse("register")), "en")
-        self.assertContains(self.switch("am", login), "ሱቅዎን ይመዝግቡ")
+        self.assertContains(self.switch("am", login), "ለ14 ቀናት በነፃ ይጀምሩ")
 
-    def test_homepage_registration_link_and_trial_account_wording(self):
-        link = f'href="{reverse("register")}"'
+    def test_trial_is_the_public_signup_path_in_both_languages(self):
         for language, invitation in (
-            ("am", "ለሱቅዎ ዛሬውኑ መለያ ይክፈቱ"),
-            ("en", "Create an account for your shop today"),
+            ("am", "ለሱቅዎ መለያ ይክፈቱ።"),
+            ("en", "Create an account for your shop."),
         ):
             with self.subTest(language=language):
-                page = self.switch(language, reverse("landing"))
-                self.assertContains(page, link, count=1)
-                self.assertLess(page.text.index(link), page.text.index('id="features"'))
-                self.assertContains(self.client.get(reverse("trial")), invitation)
+                for page in (self.switch(language, reverse("landing")), self.client.get(reverse("login"))):
+                    self.assertNotContains(page, 'href="/register/"')
+                    self.assertContains(page, 'href="/demo/"')
+                    self.assertContains(page, 'href="/trial/"')
+                trial = self.client.get(reverse("trial"))
+                self.assertContains(trial, invitation)
+                self.assertContains(trial, reverse("privacy"))
+                self.assertContains(trial, reverse("terms"))
 
     def test_auth_tagline_and_loading_feedback_follow_the_shop_language(self):
         for language, shop, tagline, loading, wait, stop in (

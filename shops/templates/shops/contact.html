@@ -1,0 +1,39 @@
+<section id="contact" class="mk-contact" aria-labelledby="contact-heading" tabindex="-1">
+    <div class="wrap">
+        <div>
+            <p class="mk-tag">{% if lang == "am" %}ያግኙን{% else %}Contact us{% endif %}</p>
+            <h2 id="contact-heading">{% if lang == "am" %}ጥያቄ አለዎት?{% else %}Have a question?{% endif %}</h2>
+            <p>{% if lang == "am" %}ስለ መቀስ አጠቃቀም፣ ስለ ነፃ ሙከራው ወይም ስለ ዋጋ ለማወቅ ያነጋግሩን።{% else %}Ask us about pricing, the free trial or how to use MEKES in your shop.{% endif %}</p>
+        </div>
+        <address>
+            {% if contact.phone %}
+                <a href="{{ contact.phone_url }}">
+                    {% include "shops/icon.html" with name="phone" %}
+                    <span>{% if lang == "am" %}ይደውሉልን{% else %}Call us{% endif %}<small>{{ contact.phone }}</small></span>
+                    {% include "shops/icon.html" with name="arrow" %}
+                </a>
+            {% endif %}
+            {% if contact.telegram %}
+                <a href="{{ contact.telegram_url }}" rel="noreferrer">
+                    {% include "shops/icon.html" with name="send" %}
+                    <span>{% if lang == "am" %}በTelegram ያነጋግሩን{% else %}Message on Telegram{% endif %}<small>@{{ contact.telegram }}</small></span>
+                    {% include "shops/icon.html" with name="arrow" %}
+                </a>
+            {% endif %}
+            {% if contact.whatsapp %}
+                <a href="{{ contact.whatsapp_url }}" rel="noreferrer">
+                    {% include "shops/icon.html" with name="chat" %}
+                    <span>{% if lang == "am" %}በWhatsApp ያነጋግሩን{% else %}Message on WhatsApp{% endif %}<small>{{ contact.whatsapp }}</small></span>
+                    {% include "shops/icon.html" with name="arrow" %}
+                </a>
+            {% endif %}
+            {% if contact.email %}
+                <a href="{{ contact.email_url }}">
+                    {% include "shops/icon.html" with name="mail" %}
+                    <span>{% if lang == "am" %}ኢሜይል ይላኩልን{% else %}Email us{% endif %}<small>{{ contact.email }}</small></span>
+                    {% include "shops/icon.html" with name="arrow" %}
+                </a>
+            {% endif %}
+        </address>
+    </div>
+</section>

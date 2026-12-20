@@ -23,10 +23,10 @@
     <button class="button primary">{% translate "Sign in" %} {% include "shops/icon.html" with name="arrow" %}</button>
 </form>
 <p class="alternative"><a href="{% url 'password_reset' %}">{% translate "Forgot password?" %}</a></p>
-{% url "register" as registration_url %}
-{% if registration_url %}
+{% url "trial" as trial_url %}
+{% if trial_url %}
 <div class="divider">{% translate "New to MEKES?" %}</div>
-<a class="button secondary" href="{% url 'trial' %}">{% include "shops/icon.html" with name="store" %}{% translate "Start a 14-day free trial" %}</a>
-<p class="alternative"><a href="{% url 'demo' %}">{% translate "Try the demo" %}</a> · <a href="{{ registration_url }}">{% translate "Register a shop" %}</a></p>
+<a class="button secondary" href="{{ trial_url }}">{% include "shops/icon.html" with name="store" %}{% translate "Start a 14-day free trial" %}</a>
+<p class="alternative"><a href="{% url 'demo' %}">{% translate "Try the demo" %}</a></p>
 {% endif %}
 {% endblock %}

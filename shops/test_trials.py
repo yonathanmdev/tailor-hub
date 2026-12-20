@@ -46,7 +46,7 @@ class TrialJourneyTests(TestCase):
 
     def test_first_visit_and_immediate_trial_with_server_selected_terms(self):
         landing = self.client.get(reverse("landing"))
-        for name in ("login", "demo", "trial", "register"):
+        for name in ("login", "demo", "trial", "privacy", "terms"):
             self.assertContains(landing, 'href="%s"' % reverse(name))
         self.start(is_trial="", expires_on="2099-01-01", plan="enterprise", max_branches=10, is_superuser="on")
         self.assertTrue(self.owner.is_owner)
@@ -187,5 +187,6 @@ class TrialJourneyTests(TestCase):
 
     @override_settings(CUSTOMER_MODE=True, ROOT_URLCONF="shops.test_activation")
     def test_customer_edition_has_no_public_signup_or_demo(self):
-        for url in (self.trial_url, self.request_url, "/register/", "/demo/"):
+        for url in (self.trial_url, self.request_url, "/register/", "/demo/",
+                    "/privacy/", "/terms/", "/admin/public-contact/", "/profile/feedback/", "/admin/landing-page/"):
             self.assertEqual(self.client.get(url).status_code, 404)

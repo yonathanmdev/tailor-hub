@@ -22,4 +22,6 @@
   <symbol id="edit" viewBox="0 0 24 24"><path d="M4 16 16.5 3.5a2.8 2.8 0 0 1 4 4L8 20l-5 1 1-5Z M14 6l4 4"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6"/></symbol>
   <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="m2 10 20-8-8 20-3-9-9-3Z M11 13 22 2"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
 </svg>

@@ -1,0 +1,58 @@
+{% extends "shops/base.html" %}
+{% load i18n static %}
+{% block title %}{% if am %}አስተያየት{% else %}Feedback{% endif %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'shops/feedback.css' %}">{% endblock %}
+{% block content %}
+<div class="edit-page">
+    <a class="back-link" href="{% url 'profile' %}">
+        {% include "shops/icon.html" with name="back" %}{% translate "My profile" %}
+    </a>
+    <section class="card editor">
+        <p class="eyebrow">MEKES</p>
+        <h1>{% if am %}መቀስ እንዴት ነው?{% else %}How is MEKES working for you?{% endif %}</h1>
+        <p class="subtitle">
+            {% if am %}ምን እንደጠቀምዎትና ምን እንዲሻሻል እንደሚፈልጉ ይንገሩን። አስተያየትዎን የመቀስ አስተዳዳሪ ያነበዋል። የደንበኞችን መረጃ፣ የስልክ ቁጥር ወይም የይለፍ ቃል አያስገቡ።
+            {% else %}Tell the MEKES administrator what helps and what could be better. Leave out customer details, phone numbers and passwords.{% endif %}
+        </p>
+        <form method="post" class="stack">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% include "shops/field.html" with field=form.message %}
+            <div class="feedback-consent">
+                {{ form.allow_public }}
+                <label for="{{ form.allow_public.id_for_label }}">
+                    {% if am %}አስተያየቴ ከጸደቀ በኋላ በመቀስ መነሻ ገጽ ላይ ለሕዝብ እንዲታይ እፈቅዳለሁ።
+                    {% else %}Allow MEKES to show my feedback on the public homepage after approval.{% endif %}
+                </label>
+                <div class="feedback-credit">
+                    {% include "shops/field.html" with field=form.display_name %}
+                    <small>{% if am %}ስምዎ እንዳይታይ ይህን መስክ ባዶ ይተዉት።{% else %}Leave this blank to appear without a name.{% endif %}</small>
+                </div>
+                <small>
+                    {% if am %}አስተያየትዎ ለሕዝብ እንዳይታይ ምልክቱን ያንሱና ያስቀምጡ። አስተያየትዎን ሲያስተካክሉ እንደገና መጽደቅ ይኖርበታል።
+                    {% else %}Leave the box unchecked to keep feedback private. To withdraw permission, uncheck it and save. Edits need fresh approval.{% endif %}
+                </small>
+            </div>
+            <div class="actions">
+                <button class="button primary" type="submit">
+                    {% if entry %}{% translate "Save changes" %}{% elif am %}አስተያየት ይላኩ{% else %}Send feedback{% endif %}
+                </button>
+                <a class="button secondary" href="{% url 'profile' %}">{% translate "Cancel" %}</a>
+            </div>
+        </form>
+        {% if entry %}
+            <div class="other-actions">
+                <details class="archive">
+                    <summary>{% if am %}አስተያየት ይሰርዙ{% else %}Delete feedback{% endif %}</summary>
+                    <p>{% if am %}አስተያየትዎ እስከነ ስሙ ይሰረዛል። በመነሻ ገጹም ላይ አይታይም።{% else %}This removes your feedback and display name, including from the homepage.{% endif %}</p>
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="delete">
+                        <button class="button secondary danger" name="confirm" value="1">{% translate "Confirm deletion" %}</button>
+                    </form>
+                </details>
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

@@ -11,4 +11,6 @@
     <string name="unavailable">Couldn’t reach MEKES. Check your internet connection and try again.</string>
     <string name="retry">Try again</string>
     <string name="no_dialer">No phone app is available on this device.</string>
+    <string name="no_email">No email app is available. Copy the address from the contact section.</string>
+    <string name="no_messenger">No messaging app or browser could open this link.</string>
 </resources>

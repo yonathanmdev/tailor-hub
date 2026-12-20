@@ -1,18 +1,10 @@
-{% extends "shops/base.html" %}
+{% extends "shops/public.html" %}
 {% load i18n static %}
 {% block title %}{% if LANGUAGE_CODE == 'am' %}የልብስ ስፌት ሱቅ አስተዳደር{% else %}Tailor shop management{% endif %}{% endblock %}
-{% block extra_head %}
-<link rel="stylesheet" href="{% static 'shops/landing.css' %}?v=3">
+{% block extra_head %}{{ block.super }}
 <meta name="description" content="{% if LANGUAGE_CODE == 'am' %}በመቀስ የደንበኞችን ልኬት፣ ትዕዛዝ፣ ቀጠሮና ክፍያ በአንድ ቦታ ይቆጣጠሩ።{% else %}Bring measurements, orders, fittings and payments together in MEKES, a bilingual workspace for Ethiopian tailors.{% endif %}">
 {% endblock %}
-{% block layout %}
-{% with lang=LANGUAGE_CODE %}
-<div class="mekes">
-    <header class="wrap">
-        {% include "shops/brand.html" %}
-        <nav>{% include "shops/language.html" %}<a class="button primary" href="{% url 'login' %}">{% translate "Sign in" %}</a></nav>
-    </header>
-    <main>
+{% block public_content %}
         <section class="mk-hero wrap">
             <div>
                 <p class="mk-tag">{% if lang == "am" %}መቀስ · ለኢትዮጵያ ልብስ ሰፊዎች{% else %}መቀስ &nbsp; / &nbsp; Made for Ethiopian tailors{% endif %}</p>
@@ -27,16 +19,31 @@
                     <a class="button primary" href="{% url 'demo' %}">{% translate "Try the demo" %} {% include "shops/icon.html" with name="arrow" %}</a>
                     <a class="button outline" href="{% url 'trial' %}">{% translate "Start a 14-day free trial" %}</a>
                 </div>
-                <p class="mk-note">
-                    {% if lang == "am" %}በማሳያ ሱቁ ውስጥ ትዕዛዝ ይመዝግቡ፣ ክፍያ ይቀበሉ።<br>ሲዘጋጁ{% else %}Explore a sample shop without signing up.<br>Ready to get started?{% endif %}
-                    <a href="{% url 'register' %}">{% translate "Register a shop" %}</a>{% if lang == "am" %}።{% endif %}
-                </p>
+                <p class="mk-note">{% if lang == "am" %}በማሳያ ሱቁ ውስጥ ትዕዛዝ ይመዝግቡ፣ ክፍያ ይቀበሉ። ሲዘጋጁ ለሱቅዎ መለያ ይክፈቱ።{% else %}Explore a sample shop without signing up. Create an account for your shop when you’re ready.{% endif %}</p>
             </div>
             <div class="mk-art" aria-hidden="true">
                 <img src="{% static 'shops/machine.svg' %}" width="500" height="320" alt="">
                 <div class="ruler"></div>
             </div>
         </section>
+        {% if counts %}
+            <dl class="wrap mk-counts" id="usage-counts" aria-label="{% if lang == 'am' %}መቀስን የሚጠቀሙ{% else %}Using MEKES{% endif %}">
+                {% for metric, total in counts.items %}
+                    <div data-stat="{{ metric }}">
+                        <dt>
+                            {% if metric == "shops" %}
+                                {% if lang == "am" %}{{ total|pluralize:"ሱቅ,ሱቆች" }}{% else %}Shop{{ total|pluralize }}{% endif %}
+                            {% elif metric == "branches" %}
+                                {% if lang == "am" %}{{ total|pluralize:"ቅርንጫፍ,ቅርንጫፎች" }}{% else %}Branch{{ total|pluralize:"es" }}{% endif %}
+                            {% elif metric == "users" %}
+                                {% if lang == "am" %}{{ total|pluralize:"ተጠቃሚ,ተጠቃሚዎች" }}{% else %}User{{ total|pluralize }}{% endif %}
+                            {% endif %}
+                        </dt>
+                        <dd>{{ total|floatformat:"0g" }}</dd>
+                    </div>
+                {% endfor %}
+            </dl>
+        {% endif %}
         <section class="mk-features" id="features">
             <div class="wrap">
                 <article>{% include "shops/icon.html" with name="ruler" %}
@@ -66,11 +73,20 @@
                 <div><span>{% translate "Deposits" %} <b>500 {% translate "ETB" %}</b></span><span>{% translate "Payments at pickup" %} <b>1,600 {% translate "ETB" %}</b></span></div>
             </div>
         </section>
-    </main>
-    <footer class="wrap">
-        {% include "shops/brand.html" %}
-        <a href="{% url 'login' %}">{% translate "Sign in" %} →</a>
-    </footer>
-</div>
-{% endwith %}
+        {% if testimonials %}
+            <section id="user-feedback" class="wrap mk-feedback" aria-labelledby="feedback-heading">
+                <h2 id="feedback-heading">{% if lang == "am" %}ተጠቃሚዎቻችን ስለ መቀስ ምን ይላሉ?{% else %}What MEKES users say{% endif %}</h2>
+                <div>
+                    {% for quote in testimonials %}
+                        <figure>
+                            <blockquote dir="auto">{{ quote.message }}</blockquote>
+                            <figcaption>
+                                {% if quote.display_name %}<bdi>{{ quote.display_name }}</bdi>
+                                {% elif lang == "am" %}የመቀስ ተጠቃሚ{% else %}MEKES user{% endif %}
+                            </figcaption>
+                        </figure>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
 {% endblock %}

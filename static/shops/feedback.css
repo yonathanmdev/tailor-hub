@@ -1,0 +1,17 @@
+.feedback-consent {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 10px;
+    padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper);
+}
+.feedback-consent input[type="checkbox"] {
+    width: 20px; height: 20px; min-height: 0; margin: 2px 0 0; cursor: pointer; accent-color: var(--green);
+}
+.feedback-consent > label { margin: 0; cursor: pointer; }
+.feedback-consent > small, .feedback-credit { grid-column: 1 / -1; }
+.feedback-credit { margin-block: 6px; }
+.feedback-credit small { display: block; margin-top: 5px; }
+.feedback-consent input:not(:checked) ~ .feedback-credit { display: none; }
+@media (max-width: 850px) {
+    /* Keep the launcher below the form so it cannot cover the public name or consent text. */
+    .th-launch { position: static; display: flex; width: fit-content; margin: 0 5% 20px auto; }
+    body:has(.th-launch) .content { padding-bottom: 20px; }
+}

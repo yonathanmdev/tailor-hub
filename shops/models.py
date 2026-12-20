@@ -19,6 +19,97 @@ phone_number = RegexValidator(
     _("Enter a phone number, for example 0911 234 567."),
 )
 
+# One public profile for the entire MEKES site, independent of every shop.
+PUBLIC_CONTACT_ID = uuid.UUID("ad68e511-ca0f-4b0a-8f50-7ccac713ab30")
+
+
+class PublicContact(models.Model):
+    id = models.UUIDField(primary_key=True, default=PUBLIC_CONTACT_ID, editable=False)
+    phone = models.CharField(max_length=24, blank=True, validators=[phone_number])
+    telegram = models.CharField("Telegram username", max_length=33, blank=True, validators=[
+        RegexValidator(r"\A@?[A-Za-z][A-Za-z0-9_]{0,31}\Z", "Enter just the Telegram username, with or without @."),
+    ])
+    whatsapp = models.CharField("WhatsApp number", max_length=24, blank=True, validators=[phone_number])
+    email = models.EmailField(blank=True, validators=[
+        RegexValidator(r"\A[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}\Z",
+                       "Enter a public email address, for example support@example.com."),
+    ])
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(condition=models.Q(id=PUBLIC_CONTACT_ID), name="single_public_contact"),
+        ]
+
+    def clean(self):
+        super().clean()
+        if self.telegram:
+            self.telegram = self.telegram.removeprefix("@")
+        errors = {}
+        for field in ("phone", "whatsapp"):
+            value = getattr(self, field)
+            if not value:
+                continue
+            digits = phone_digits(value)
+            if not 7 <= len(digits) <= 15 or value.startswith("+0"):
+                errors[field] = "Enter a number with 7 to 15 digits, including any country code."
+            elif field == "whatsapp" and digits.startswith("0"):
+                if len(digits) != 10 or not digits.startswith(("07", "09")):
+                    errors[field] = "Enter an Ethiopian mobile number or include the country code."
+        if errors:
+            raise ValidationError(errors)
+
+    def save(self, *args, **kwargs):
+        self.full_clean(validate_unique=False, validate_constraints=False)
+        return super().save(*args, **kwargs)
+
+    @property
+    def has_contacts(self):
+        return any((self.phone, self.telegram, self.whatsapp, self.email))
+
+    @property
+    def phone_url(self):
+        if not self.phone:
+            return ""
+        digits = phone_digits(self.phone)
+        prefix = "+" if self.phone.startswith("+") else ""
+        return f"tel:{prefix}{digits}"
+
+    @property
+    def telegram_url(self):
+        return f"https://t.me/{self.telegram}" if self.telegram else ""
+
+    @property
+    def whatsapp_url(self):
+        if not self.whatsapp:
+            return ""
+        digits = phone_digits(self.whatsapp)
+        if digits.startswith("0"):
+            digits = "251" + digits[1:]
+        return f"https://wa.me/{digits}"
+
+    @property
+    def email_url(self):
+        return f"mailto:{self.email}" if self.email else ""
+
+
+LANDING_SETTINGS_ID = uuid.UUID("9e14c3ba-c79b-4952-9519-da42a9861fe2")
+
+
+class LandingSettings(models.Model):
+    """One Super Admin decision covers all totals and approved feedback."""
+
+    id = models.UUIDField(primary_key=True, default=LANDING_SETTINGS_ID, editable=False)
+    published = models.BooleanField(default=False)
+
+    @classmethod
+    def is_published(cls):
+        return cls.objects.filter(published=True).exists()
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(condition=models.Q(id=LANDING_SETTINGS_ID), name="single_landing_settings"),
+        ]
+
 
 class Shop(models.Model):
     """One business (tenant) in the shared database."""
@@ -278,6 +369,62 @@ class User(AbstractUser):
     def get_session_auth_hash(self):
         # Disabling an account invalidates old sessions, even after reactivation.
         return f"{super().get_session_auth_hash()}:{self.session_version}"
+
+
+def active_shops():
+    """Hosted shops with current access, including trials through their last day."""
+    return Shop.objects.filter(
+        models.Q(expires_on__gte=timezone.localdate()) | models.Q(expires_on__isnull=True, is_trial=False),
+        status=Shop.Status.ACTIVE,
+    )
+
+
+def landing_counts():
+    """The admin preview and published homepage use the same live totals."""
+    shops = active_shops()
+    return {
+        "shops": shops.count(),
+        "branches": Branch.objects.filter(shop__in=shops).count(),
+        "users": User.objects.filter(branch__shop__in=shops, is_active=True, is_superuser=False).count(),
+    }
+
+
+class Feedback(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    author = models.OneToOneField(User, on_delete=models.CASCADE, related_name="feedback")
+    message = models.CharField(max_length=500)
+    display_name = models.CharField(max_length=60, blank=True)
+    allow_public = models.BooleanField(default=False)
+    approved = models.BooleanField(default=False)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name_plural = "feedback"
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(approved=False) | models.Q(allow_public=True),
+                name="feedback_approval_requires_consent",
+            ),
+        ]
+
+    def save(self, *args, **kwargs):
+        # Approval is specific to the version the administrator reviewed.
+        fields = kwargs.get("update_fields")
+        if fields is None or set(fields) & {"author", "author_id", "message", "display_name", "allow_public"}:
+            self.approved = False
+            if fields is not None:
+                kwargs["update_fields"] = {*fields, "approved", "updated_at"}
+        return super().save(*args, **kwargs)
+
+    @classmethod
+    def public_quotes(cls):
+        return cls.objects.filter(
+            allow_public=True, approved=True, author__is_active=True, author__is_superuser=False,
+            author__branch__shop__in=active_shops(),
+        ).order_by("-updated_at", "-pk").values("message", "display_name")[:6]
+
+    def __str__(self):
+        return f"Feedback from {self.author.username}"
 
 
 class RecoveryCode(models.Model):

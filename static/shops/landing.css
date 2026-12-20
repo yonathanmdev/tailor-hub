@@ -21,23 +21,74 @@
 .mk-actions { justify-content: flex-start; flex-wrap: wrap; margin-top: 26px; gap: 12px; }
 .mk-actions .button { padding: 15px 19px; }
 .mk-note { color: var(--muted); font-size: .9rem; max-width: 51ch; margin-top: 13px; }
-.mk-note a { display: inline-block; padding-block: 5px; text-decoration: underline; text-underline-offset: 3px; }
 .mk-link { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; }
 .mk-art img { width: 100%; height: auto; display: block; }
 .mk-art .ruler { width: 100%; margin: 16px 0 0; }
+.mk-counts {
+    border-top: 1px dashed #b29872; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+    padding-block: clamp(26px, 4vw, 46px); color: var(--leaf); text-align: center;
+}
+.mk-counts > div { display: flex; flex-direction: column-reverse; justify-content: center; gap: 5px; }
+.mk-counts > div + div { border-left: 1px solid #17483d29; }
+.mk-counts dt { color: var(--ink); font-size: clamp(.86rem, 1.5vw, 1.12rem); font-weight: 600; }
+.mk-counts dd { margin: 0; font: 570 clamp(1.8rem, 4.3vw, 3.7rem)/1.15 var(--serif); font-variant-numeric: tabular-nums; }
 .mk-features { background: var(--green); color: white; }
 .mk-features .wrap { display: grid; grid-template-columns: repeat(3,1fr); gap: 6%; padding-block: 52px; }
 .mk-features svg { width: 30px; height: 30px; color: #f6c884; }
 .mk-features h2 { color: var(--ivory); margin: 16px 0 8px; font-size: 1.45rem; }
 .mk-features p { color: #d9e7df; line-height: 1.7; margin: 0; }
-.mk-demo h2 { font: 540 clamp(2rem,4vw,3.2rem)/1.2 var(--serif); margin: 16px 0; }
+.mk-demo h2, .mk-contact h2, .mk-feedback h2 { font: 540 clamp(2rem,4vw,3.2rem)/1.2 var(--serif); margin: 16px 0; }
 .mk-sample { padding: clamp(20px,3vw,36px); border: 1px dashed #b29872; background: #fffdf8; border-radius: 20px; }
 .mk-sample p { margin: 24px 0 24px auto; padding: 10px 16px; background: #e1eee7; border-radius: 16px 16px 0; }
 .mk-sample strong, .mk-sample span { display: flex; gap: 10px; align-items: center; }
 .mk-sample span { justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e6ddcd; }
-.mekes footer { border-top: 1px solid #17483d29; }
+.mk-feedback { border-top: 1px dashed #b29872; padding-block: clamp(40px, 5vw, 72px); }
+.mk-feedback h2 { margin: 0 auto 32px; text-align: center; }
+.mk-feedback > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+.mk-feedback figure {
+    display: flex; flex-direction: column; margin: 0; padding: 26px; min-width: 0;
+    background: #fffdf8; border: 1px solid #e2d7c3; border-radius: 18px;
+}
+.mk-feedback figure:only-child { width: min(100%, 680px); justify-self: center; }
+.mk-feedback figure::before { content: "“"; color: var(--copper); font: 4rem/.9 var(--serif); height: 40px; }
+.mk-feedback blockquote { margin: 0 0 24px; font-size: 1.08rem; line-height: 1.7; white-space: pre-line; }
+.mk-feedback figcaption { margin-top: auto; display: flex; align-items: center; gap: 12px; font-weight: 650; color: var(--leaf); }
+.mk-feedback figcaption::before { content: ""; width: 24px; border-top: 2px solid #b29872; flex: none; }
+.mk-contact { background: #e4ede4; border-block: 1px dashed #9cad99; }
+.mk-contact .wrap {
+    display: grid; grid-template-columns: 2fr 3fr; gap: 6%; align-items: center;
+    padding-block: clamp(40px, 5vw, 76px);
+}
+.mk-contact h2 + p { max-width: 38ch; line-height: 1.7; font-size: 1.05rem; }
+.mk-contact address {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+    gap: 12px; font-style: normal; min-width: 0;
+}
+.mk-contact address a {
+    display: flex; gap: 14px; align-items: center; padding: 18px;
+    border: 1px solid #bfd0c5; border-radius: 14px; color: var(--green); background: #fffdf7;
+}
+.mk-contact address a:hover, .mk-contact address a:focus-visible { border-color: var(--leaf); background: white; }
+.mk-contact address .icon:first-child { width: 24px; height: 24px; }
+.mk-contact address .icon:last-child { margin-left: auto; width: 17px; transform: rotate(-45deg); }
+.mk-contact small, .mekes footer small { display: block; color: var(--muted); font-weight: 450; font-size: .9rem; }
+.mk-contact small { margin-top: 3px; }
+.mekes footer { border-top: 1px solid #17483d29; padding-block: 34px; }
+.mekes footer small { margin-top: 8px; }
+.mekes footer nav { flex-wrap: wrap; gap: 8px 24px; }
+.mekes nav a:not(.button) { padding-block: 10px; }
+.mekes nav a:not(.button):hover, .mk-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mk-policy { max-width: 720px; padding-block: clamp(32px, 5vw, 72px); }
+.mk-back { display: inline-flex; gap: 8px; align-items: center; }
+.mk-policy h1 { margin: 30px 0 18px; }
+.mk-policy h2 { font-size: 1.45rem; margin-top: 32px; }
+.mk-policy p { margin-top: 12px; line-height: 1.8; font-size: 1.05rem; }
 @media (max-width: 760px) {
     .mekes header, .mekes footer, .mekes nav { gap: 8px; flex-wrap: wrap; }
+    .mekes footer { flex-direction: column; text-align: center; gap: 16px; }
+    .mekes footer nav { justify-content: center; font-size: .9rem; gap: 4px 16px; }
+    .mk-contact .wrap { grid-template-columns: 1fr; gap: 24px; }
+    .mk-contact h2 + p { max-width: none; }
     .mekes .brand { font-size: 1.14rem; gap: 5px; }
     .mekes .brand img { width: 30px; height: 30px; }
     .mekes header .button { padding: 9px 12px; }
@@ -47,9 +98,21 @@
     .mk-hero h1 { font-size: clamp(2.1rem,10vw,3.7rem); }
 }
 @media (max-width: 480px) {
+    .mekes header { padding-block: 16px; }
+    .mekes header nav, .mekes header .button, .mekes header .language-switch button { font-size: .86rem; }
+    .mekes header .language-switch .icon { display: none; }
+    .mekes header .language-switch button, .mekes header .button { min-height: 44px; padding-inline: 9px; }
     .mk-actions .button { width: 100%; }
     .mk-hero { padding-block: 32px; gap: 24px; }
     .mk-hero h1 { margin: 14px 0; }
     .mk-lead { font-size: 1rem; line-height: 1.6; }
     .mk-art { width: min(80%,300px); }
+}
+@media (max-width: 375px) {
+    .mekes header { width: 93%; }
+    .mekes header nav { gap: 6px; }
+    .mekes header .brand { font-size: 1rem; gap: 4px; }
+    .mekes header .brand img { width: 24px; height: 24px; }
+    .mekes header nav, .mekes header .button, .mekes header .language-switch button { font-size: .81rem; }
+    .mekes header .language-switch button, .mekes header .button { padding-inline: 6px; }
 }

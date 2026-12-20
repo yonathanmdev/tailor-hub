@@ -29,7 +29,10 @@ from .forms import (
     OrderForm, OrderProgressForm, ProfileForm, RegistrationForm, ShopForm, SubscriptionRequestForm,
 )
 from .limits import TRIAL_DAYS, TRIAL_QUESTIONS
-from .models import AssistantPolicy, Branch, Customer, Measurement, Order, Shop, User, phone_digits
+from .models import (
+    AssistantPolicy, Branch, Customer, Feedback, LandingSettings, Measurement, Order, PublicContact,
+    Shop, User, landing_counts, phone_digits,
+)
 from .order_filters import filter_orders
 from .tracking_dashboard import tracking_summary
 
@@ -148,10 +151,20 @@ def registration_pending(request):
 
 @login_not_required
 @require_http_methods(["GET", "HEAD"])
-def landing(request):
-    if request.user.is_authenticated:
+def public_page(request, page="landing"):
+    if settings.CUSTOMER_MODE:
+        raise Http404
+    if page == "landing" and request.user.is_authenticated:
         return redirect("dashboard")
-    return render(request, "shops/landing.html")
+    context = {
+        "contact": PublicContact.objects.first(),
+        "trial_days": TRIAL_DAYS,
+        "trial_questions": TRIAL_QUESTIONS,
+    }
+    if page == "landing" and LandingSettings.is_published():
+        context["counts"] = landing_counts()
+        context["testimonials"] = Feedback.public_quotes()
+    return render(request, f"shops/{page}.html", context)
 
 
 def dashboard(request):

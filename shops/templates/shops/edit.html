@@ -49,6 +49,15 @@
         {% endif %}
         {% if show_profile %}
             {% if user.branch_id %}
+                {% url 'feedback' as feedback_url %}
+                {% if feedback_url %}
+                    <div class="other-actions">
+                        <a class="button secondary" href="{{ feedback_url }}">
+                            {% include "shops/icon.html" with name="chat" %}
+                            {% if LANGUAGE_CODE == "am" %}አስተያየት{% else %}Feedback{% endif %}
+                        </a>
+                    </div>
+                {% endif %}
                 <section class="recovery">
                     <h2>{% translate "Password recovery" %}</h2>
                     {% if channels %}

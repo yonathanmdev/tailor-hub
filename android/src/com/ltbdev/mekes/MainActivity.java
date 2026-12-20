@@ -92,18 +92,45 @@ public final class MainActivity extends Activity {
         return "https".equals(url.getScheme()) && HOST.equalsIgnoreCase(url.getEncodedAuthority());
     }
 
+    private boolean launch(Intent intent) {
+        try {
+            startActivity(intent);
+            return true;
+        } catch (ActivityNotFoundException | SecurityException unavailable) {
+            return false;
+        }
+    }
+
+    private void openContact(Uri url) {
+        ContactLink link = ContactLink.match(url.toString());
+        if (link == null) return;
+        int message;
+        if (link == ContactLink.PHONE) {
+            if (launch(new Intent(Intent.ACTION_DIAL, url))) return;
+            message = R.string.no_dialer;
+        } else if (link == ContactLink.EMAIL) {
+            if (launch(new Intent(Intent.ACTION_SENDTO, url))) return;
+            message = R.string.no_email;
+        } else {
+            // Prefer the messenger, then let Android open the HTTPS link in a browser.
+            for (String app : link.packages) {
+                if (launch(new Intent(Intent.ACTION_VIEW, url).setPackage(app))) return;
+            }
+            if (launch(new Intent(Intent.ACTION_VIEW, url))) return;
+            message = R.string.no_messenger;
+        }
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+    }
+
     private final class ShopClient extends WebViewClient {
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             Uri url = request.getUrl();
             if (isShop(url)) return false;
-            if (request.isForMainFrame() && request.hasGesture() && "tel".equals(url.getScheme())
-                    && url.getSchemeSpecificPart().matches("\\+?[0-9]+")) {
-                try {
-                    startActivity(new Intent(Intent.ACTION_DIAL, url));
-                } catch (ActivityNotFoundException unavailable) {
-                    Toast.makeText(MainActivity.this, R.string.no_dialer, Toast.LENGTH_SHORT).show();
-                }
+            String source = view.getUrl();
+            if (source != null && isShop(Uri.parse(source))
+                    && request.isForMainFrame() && request.hasGesture() && !request.isRedirect()) {
+                openContact(url);
             }
             return true;
         }
@@ -123,8 +150,10 @@ public final class MainActivity extends Activity {
         public void onPageFinished(WebView view, String url) {
             loading.setVisibility(View.GONE);
             // Discard the previous account's pages and completed sign-in or trial forms.
-            String path = Uri.parse(url).getPath();
-            if ("/login/".equals(path) || "/".equals(path) || "/dashboard/".equals(path)) {
+            Uri page = Uri.parse(url);
+            String path = page.getPath();
+            if ("/login/".equals(path) || "/dashboard/".equals(path)
+                    || ("/".equals(path) && page.getFragment() == null)) {
                 view.clearHistory();
             }
         }
