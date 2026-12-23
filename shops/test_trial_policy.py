@@ -29,7 +29,7 @@ class TrialPolicyTests(TestCase):
 
     def test_expiry_is_inclusive_and_missing_trial_expiry_blocks_access(self):
         self.assertIsNone(Shop().trial_days_remaining)
-        self.assertEqual(self.shop.trial_days_remaining, 14)
+        self.assertEqual(self.shop.trial_days_remaining, 30)
         with patch("django.utils.timezone.localdate", return_value=self.shop.expires_on) as clock:
             self.assertEqual(self.shop.trial_days_remaining, 1)
             self.assertIsNone(subscription_error(self.shop))

@@ -504,8 +504,8 @@ msgstr "የደንበኝነት ጊዜዎ አልቋል። ለማደስ አስተ�
 msgid "Try the demo"
 msgstr "ያለ ምዝገባ ይሞክሩ"
 
-msgid "Start a 14-day free trial"
-msgstr "ለ14 ቀናት በነፃ ይጀምሩ"
+msgid "Start a 30-day free trial"
+msgstr "ለ30 ቀናት በነፃ ይጀምሩ"
 
 msgid "Start my free trial"
 msgstr "የነፃ ሙከራዬን ልጀምር"

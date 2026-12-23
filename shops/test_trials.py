@@ -55,7 +55,7 @@ class TrialJourneyTests(TestCase):
         self.assertEqual(self.shop.status, Shop.Status.ACTIVE)
         self.assertTrue(self.shop.is_trial)
         self.assertEqual(self.shop.plan, Shop.Plan.BASIC)
-        self.assertEqual(self.shop.expires_on, timezone.localdate() + timedelta(days=13))
+        self.assertEqual(self.shop.expires_on, timezone.localdate() + timedelta(days=29))
         self.assertEqual(self.shop.branches.get().name, "Bole")
         for name in ("landing", "demo", "trial"):
             self.assertRedirects(self.client.get(reverse(name)), self.dashboard, fetch_redirect_response=False)
@@ -77,7 +77,7 @@ class TrialJourneyTests(TestCase):
 
     def test_reminders_and_request_are_for_the_owner_only(self):
         self.start()
-        self.assertContains(self.client.get(self.dashboard), "Free trial · 14 days left")
+        self.assertContains(self.client.get(self.dashboard), "Free trial · 30 days left")
         Shop.objects.filter(pk=self.shop.pk).update(expires_on=timezone.localdate())
         last_day = self.client.get(self.dashboard)
         self.assertContains(last_day, "trial-ending")
