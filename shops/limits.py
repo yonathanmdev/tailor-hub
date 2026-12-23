@@ -13,7 +13,7 @@ PLANS = {
     "premium": (10, 30),
     "enterprise": (None, None),
 }
-TRIAL_DAYS = 14
+TRIAL_DAYS = 30
 TRIAL_QUESTIONS = 20
 
 BRANCH_FULL = _("Branch limit reached. Contact the administrator to increase your limit.")

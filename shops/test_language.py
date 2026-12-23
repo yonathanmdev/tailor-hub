@@ -25,14 +25,14 @@ class LanguageTests(TestCase):
         login = reverse("login") + "?next=/team/"
         page = self.client.get(login, HTTP_ACCEPT_LANGUAGE="en-US,en;q=0.9")
         self.assert_language(page, "am")
-        self.assertContains(page, "ለ14 ቀናት በነፃ ይጀምሩ")
+        self.assertContains(page, "ለ30 ቀናት በነፃ ይጀምሩ")
         self.assertContains(page, "English")
         self.assertNotContains(page, "Welcome back")
         self.assertRegex(str(page.context["form"]["username"].label), ETHIOPIC)
         self.assertContains(self.client.get(reverse("register")), "ሱቅዎን ይመዝግቡ")
         self.assertContains(self.switch("en", login), "Welcome back")
         self.assert_language(self.client.get(reverse("register")), "en")
-        self.assertContains(self.switch("am", login), "ለ14 ቀናት በነፃ ይጀምሩ")
+        self.assertContains(self.switch("am", login), "ለ30 ቀናት በነፃ ይጀምሩ")
 
     def test_trial_is_the_public_signup_path_in_both_languages(self):
         for language, invitation in (

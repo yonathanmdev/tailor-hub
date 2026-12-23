@@ -17,7 +17,7 @@
             <h1>{% if am %}ሳባ ልብስ ስፌት{% else %}Saba Tailoring{% endif %}</h1>
             <p class="subtitle">{% if am %}በእነዚህ የማሳያ ደንበኞች ትዕዛዝ ይመዝግቡ፣ ልብስ ያስረክቡ፣ የዛሬን ገቢ ይመልከቱ።{% else %}Create an order, hand over a garment and watch today’s payments change. All customers are fictional.{% endif %}</p>
         </div>
-        <a class="button primary" href="{% url 'trial' %}">{% translate "Start a 14-day free trial" %}{% include "shops/icon.html" with name="arrow" %}</a>
+        <a class="button primary" href="{% url 'trial' %}">{% translate "Start a 30-day free trial" %}{% include "shops/icon.html" with name="arrow" %}</a>
     </div>
 
     <section id="overview" class="demo-summary" aria-label="{% translate 'Finance' %}">
@@ -168,7 +168,7 @@
             <button class="text-button" name="action" value="reset">{% if am %}ማሳያውን እንደገና ጀምር{% else %}Reset demo{% endif %}</button>
             <small>{% if am %}ለ30 ደቂቃ ካልተጠቀሙበት የማሳያ መረጃው ወደ መጀመሪያው ይመለሳል።{% else %}Sample orders reset after 30 minutes of inactivity.{% endif %}</small>
         </form>
-        <a class="button primary" href="{% url 'trial' %}">{% translate "Start a 14-day free trial" %}{% include "shops/icon.html" with name="arrow" %}</a>
+        <a class="button primary" href="{% url 'trial' %}">{% translate "Start a 30-day free trial" %}{% include "shops/icon.html" with name="arrow" %}</a>
     </footer>
 </main>
 {% endblock %}

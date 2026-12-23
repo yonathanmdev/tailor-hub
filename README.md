@@ -20,7 +20,7 @@ On Windows run
 py -3 start.py
 ```
 
-Open **http://127.0.0.1:8000/**. Choose **Try the demo** to explore without an account, **Start a 14-day free trial** to create an account for your shop, or **Sign in** to return to work. To stop the server, press **Ctrl+C**. The same command starts it again. If the port is busy, use `python3 start.py --port 8001` and open the printed address.
+Open **http://127.0.0.1:8000/**. Choose **Try the demo** to explore without an account, **Start a 30-day free trial** to create an account for your shop, or **Sign in** to return to work. To stop the server, press **Ctrl+C**. The same command starts it again. If the port is busy, use `python3 start.py --port 8001` and open the printed address.
 
 The launcher creates `.venv` if needed, installs the packages from `wheels/` without contacting a package index, applies Django migrations, and runs Waitress. WhiteNoise serves local CSS, fonts, icons, and JavaScript. Use `python3 start.py --setup` to install without starting the server.
 
@@ -36,7 +36,7 @@ Saved shop names, branch names, and personal details stay as entered. Super Admi
 
 ### Try MEKES · መቀስን ይሞክሩ
 
-**ያለ ምዝገባ ይሞክሩ** የሚለውን ይጫኑ። በማሳያ ሱቁ ውስጥ የሰላምን ልብስ **አስረክብ** ብለው የዛሬው ገቢ እንዴት እንደሚጨምር ይመልከቱ። ለሱቅዎ መለያ ለመክፈት **ለ14 ቀናት በነፃ ይጀምሩ** ይምረጡ። የሙከራ ጊዜው ሲያልቅ መረጃዎ ተጠብቆ ይቆያል። ሥራዎን ለመቀጠል የደንበኝነት ጥያቄ ያቅርቡ።
+**ያለ ምዝገባ ይሞክሩ** የሚለውን ይጫኑ። በማሳያ ሱቁ ውስጥ የሰላምን ልብስ **አስረክብ** ብለው የዛሬው ገቢ እንዴት እንደሚጨምር ይመልከቱ። ለሱቅዎ መለያ ለመክፈት **ለ30 ቀናት በነፃ ይጀምሩ** ይምረጡ። የሙከራ ጊዜው ሲያልቅ መረጃዎ ተጠብቆ ይቆያል። ሥራዎን ለመቀጠል የደንበኝነት ጥያቄ ያቅርቡ።
 
 - **Demo** (`/demo/`). Explore fictional measurements, orders, deposits and pickups. Confirm Selam’s pickup to see today’s receipts change from 2,100 to 4,100 ETB. The demo answers five basic questions per browser per day without running Qwen. Signed cookies keep samples separate from shop records. Reset the samples manually or leave the demo idle for 30 minutes. Resetting orders keeps the daily question count.
 - **Free trial** (`/trial/`). Registration signs the owner in immediately. The shop starts empty with one branch and up to 20 assistant questions per shop per day. Registration day counts as day one. The owner sees the last day in MEKES, with a highlighted reminder during the final three days.
@@ -316,7 +316,7 @@ The phone can then open **http://192.168.1.20:8077/**. Activation stays on the P
   - [x] Owner finance summary and report by branch, period and order status
   - [x] Daily receipts in the report and assistant, with deposits on the order date and final payments on pickup
   - [x] Offline Qwen language model for free-form finance questions in English and Amharic, with customer balances and links to matching orders
-- [x] 9. Public demo, 14-day shop trial and Android welcome page
+- [x] 9. Public demo, 30-day shop trial and Android welcome page
   - [x] Super Admin controls for public phone, Telegram, WhatsApp and email links, Android contact actions and bilingual privacy and terms pages
   - [x] One Super Admin dashboard control to publish or hide shop, branch and user counts together with approved feedback, hidden by default
 
