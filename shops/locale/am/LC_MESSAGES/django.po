@@ -113,7 +113,7 @@ msgstr "ቅርንጫፎች"
 #: shops/templates/shops/base.html:29 shops/templates/shops/dashboard.html:36 shops/templates/shops/edit.html:7
 #: shops/templates/shops/team.html:3 shops/templates/shops/team.html:8
 msgid "Team"
-msgstr "ቡድን"
+msgstr "ሠራተኞች"
 
 #: shops/templates/shops/base.html:32
 msgid "Shop"
@@ -136,8 +136,8 @@ msgstr "ቅርንጫፍ ይጨምሩ"
 #, python-format
 msgid "%(count)s member"
 msgid_plural "%(count)s members"
-msgstr[0] "%(count)s አባል"
-msgstr[1] "%(count)s አባላት"
+msgstr[0] "%(count)s ሠራተኛ"
+msgstr[1] "%(count)s ሠራተኞች"
 
 #: shops/templates/shops/branches.html:20 shops/templates/shops/team.html:21
 msgid "Edit"
@@ -153,7 +153,7 @@ msgstr "የሠራተኛ ገጽ"
 
 #: shops/templates/shops/dashboard.html:11 shops/templates/shops/team.html:10 shops/views.py:153
 msgid "Add member"
-msgstr "አባል ይጨምሩ"
+msgstr "ሠራተኛ ይጨምሩ"
 
 #: shops/templates/shops/dashboard.html:22 shops/templates/shops/dashboard.html:37
 msgid "View all"
@@ -334,19 +334,19 @@ msgstr "የቅርንጫፍ መረጃ ያስተካክሉ"
 
 #: shops/views.py:147
 msgid "Could not save this member. Check the username and branch."
-msgstr "የአባሉን መረጃ ማስቀመጥ አልተቻለም። የተጠቃሚ ስሙንና ቅርንጫፉን ያረጋግጡ።"
+msgstr "የሠራተኛውን መረጃ ማስቀመጥ አልተቻለም። የተጠቃሚ ስሙንና ቅርንጫፉን ያረጋግጡ።"
 
 #: shops/views.py:149
 msgid "Team member saved."
-msgstr "የቡድን አባሉ መረጃ ተቀምጧል።"
+msgstr "የሠራተኛው መረጃ ተቀምጧል።"
 
 #: shops/views.py:152
 msgid "Edit team member"
-msgstr "የአባል መረጃ ያስተካክሉ"
+msgstr "የሠራተኛ መረጃ ያስተካክሉ"
 
 #: shops/views.py:152
 msgid "Add team member"
-msgstr "የቡድን አባል ይጨምሩ"
+msgstr "ሠራተኛ ይጨምሩ"
 
 #: shops/views.py:164
 msgid "Choose an account status."
@@ -362,7 +362,7 @@ msgstr "መለያው ታግዷል።"
 
 #: shops/views.py:181
 msgid "Team member password updated."
-msgstr "የቡድን አባሉ የይለፍ ቃል ተቀይሯል።"
+msgstr "የሠራተኛው የይለፍ ቃል ተቀይሯል።"
 
 #: shops/views.py:185
 #, python-format
